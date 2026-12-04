@@ -1,4 +1,5 @@
 //#define DEMO
+//#define ALWAYS_SHOW_SESSION_TAB_CONTEXT_MENU
 
 using Avalonia;
 using Avalonia.Controls;
@@ -220,7 +221,7 @@ namespace CarinaStudio.ULogViewer
 			// attach to self
 			this.GetObservable(IsActiveProperty).Subscribe(isActive =>
 			{
-				if (isActive && this.FocusManager?.GetFocusedElement() is not TextBox)
+				if (isActive && this.FocusManager.GetFocusedElement() is not TextBox)
 					((this.tabControl.SelectedItem as TabItem)?.Content as Control)?.Focus();
 			});
 			this.AddHandler(KeyDownEvent, this.OnPreviewKeyDown, RoutingStrategies.Tunnel);
@@ -356,12 +357,14 @@ namespace CarinaStudio.ULogViewer
 		{
 			// create header
 			var header = this.sessionTabItemHeaderTemplate.Build(session).AsNonNull();
+#if !ALWAYS_SHOW_SESSION_TAB_CONTEXT_MENU
 			if (Platform.IsMacOS)
 			{
 				header.ContextMenu = null;
 				(this.Application as App)?.Let(app =>
 					header.FindDescendantOfTypeAndName<Panel>("Content")?.Let(app.EnsureClosingToolTipIfWindowIsInactive));
 			}
+#endif
 			
 			// create session view
 			var sessionView = new SessionView
