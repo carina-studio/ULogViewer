@@ -94,8 +94,11 @@
 			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Yellow">#2fffff00</SolidColorBrush>
 			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Pressed" Color="{DynamicResource Color/Accent}" Opacity="0.3"/>
 			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Selected" Color="{DynamicResource Color/Accent}" Opacity="0.4"/>
+			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Selected.WindowInactive" Color="{DynamicResource Color/SessionView.LogListBox.Item.Background.Selected.WindowInactive}" Opacity="0.4"/>
 			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Selected.PointerOver" Color="{DynamicResource Color/Accent}" Opacity="0.6"/>
+			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Selected.PointerOver.WindowInactive" Color="{DynamicResource Color/SessionView.LogListBox.Item.Background.Selected.WindowInactive}" Opacity="0.6"/>
 			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.SelectedValue" Color="{DynamicResource Color/Accent}" Opacity="0.3"/>
+			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.SelectedValue.WindowInactive" Color="{DynamicResource Color/SessionView.LogListBox.Item.Background.Selected.WindowInactive}" Opacity="0.3"/>
 			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Column.Border.PointerOver">#7fffffff</SolidColorBrush>
 			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.SelectionIndicator.Background">#40ffffff</SolidColorBrush>
 			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Separator">#555555</SolidColorBrush>

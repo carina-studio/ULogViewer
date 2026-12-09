@@ -599,6 +599,12 @@
 		<Style Selector="ListBox.Log > ListBoxItem:selected:pressed /template/ ContentPresenter#PART_ContentPresenter">
 			<Setter Property="Background" Value="{DynamicResource Brush/SessionView.LogListBox.Item.Background.Pressed}"/>
 		</Style>
+		<Style Selector=":is(Window)[IsActive=False] ListBox.Log > ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+			<Setter Property="Background" Value="{DynamicResource Brush/SessionView.LogListBox.Item.Background.Selected.WindowInactive}"/>
+		</Style>
+		<Style Selector=":is(Window)[IsActive=False] ListBox.Log > ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+			<Setter Property="Background" Value="{DynamicResource Brush/SessionView.LogListBox.Item.Background.Selected.PointerOver.WindowInactive}"/>
+		</Style>
 		<Style Selector="Button.SuggestedLogProfile">
 			<Setter Property="Background" Value="{DynamicResource Brush/Toolbar.Button.Background.Transparent}"/>
 			<Setter Property="BorderThickness" Value="0"/>
@@ -1624,8 +1630,14 @@
 
 		<!-- Status bar -->
 		<Panel Grid.ColumnSpan="4" Grid.Row="2">
-			<Border Classes="StatusBar" Background="{Binding #root.StatusBarState, Converter={x:Static appControls:SessionView.StatusBarBackgroundConverter}}">
-				
+			<Border Classes="StatusBar">
+				<Border.Background>
+					<MultiBinding Converter="{x:Static appControls:SessionView.StatusBarBackgroundConverter}">
+						<Binding Path="#root.StatusBarState"/>
+						<Binding Path="$parent[Window].IsActive"/>
+					</MultiBinding>
+				</Border.Background>
+
 				<DockPanel>
 
 					<!-- Right part -->

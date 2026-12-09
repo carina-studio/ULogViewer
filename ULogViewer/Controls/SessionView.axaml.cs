@@ -105,18 +105,25 @@ namespace CarinaStudio.ULogViewer.Controls
 			return $" - {name}";
 		});
 		/// <summary>
-		/// <see cref="IValueConverter"/> to convert from state of status bar to background brush of status bar.
+		/// <see cref="IMultiValueConverter"/> to convert from state of status bar and activation state of window to background brush of status bar.
 		/// </summary>
-		public static readonly IValueConverter StatusBarBackgroundConverter = new FuncValueConverter<SessionViewStatusBarState, IBrush?>(state =>
+		public static readonly IMultiValueConverter StatusBarBackgroundConverter = new FuncMultiValueConverter<object?, IBrush?>(values =>
 		{
+			// get state
 			var app = CarinaStudio.Application.CurrentOrNull;
 			if (app is null)
 				return null;
+			var valueList = values as IList<object?> ?? values.ToArray();
+			if (valueList.IsEmpty() || valueList[0] is not SessionViewStatusBarState state)
+				return null;
+			var isWindowInactive = valueList.Count >= 2 && valueList[1] is false;
+
+			// select brush
 			IBrush? brush;
 			switch (state)
 			{
 				case SessionViewStatusBarState.Active:
-					app.TryGetResource("Brush/StatusBar.Background", out brush);
+					app.TryGetResource(isWindowInactive ? "Brush/StatusBar.Background.WindowInactive" : "Brush/StatusBar.Background", out brush);
 					break;
 				case SessionViewStatusBarState.Error:
 					app.TryGetResource("Brush/SessionView.StatusBar.Background.Error", out brush);
@@ -330,6 +337,7 @@ namespace CarinaStudio.ULogViewer.Controls
 		readonly ScheduledAction scrollToTargetLogRangeAction;
 		readonly MenuItem searchLogPropertyOnInternetMenuItem;
 		IBrush? selectableValueLogItemBackgroundBrush;
+		IBrush? selectableValueLogItemBackgroundBrushWindowInactive;
 		readonly IMultiValueConverter selectableValueLogItemBackgroundConverter;
 		readonly AsControls.SplitButton selectAndSetLogProfileButton;
 		readonly MenuItem showLogPropertyMenuItem;
@@ -489,6 +497,11 @@ namespace CarinaStudio.ULogViewer.Controls
 					&& list[0] /* IsValueSelected */ 
 					&& !list[1] /* IsListBoxItemSelected */)
 				{
+					if (list.Count >= 3 && !list[2] /* IsWindowActive */)
+					{
+						this.selectableValueLogItemBackgroundBrushWindowInactive ??= this.Application.FindResourceOrDefault<IBrush>("Brush/SessionView.LogListBox.Item.Background.SelectedValue.WindowInactive");
+						return this.selectableValueLogItemBackgroundBrushWindowInactive ?? Brushes.Transparent;
+					}
 					this.selectableValueLogItemBackgroundBrush ??= this.Application.FindResourceOrDefault<IBrush>("Brush/SessionView.LogListBox.Item.Background.SelectedValue");
 					return this.selectableValueLogItemBackgroundBrush ?? Brushes.Transparent;
 				}
@@ -2034,6 +2047,11 @@ namespace CarinaStudio.ULogViewer.Controls
 									Path = nameof(ListBoxItem.IsSelected), 
 									RelativeSource = new(RelativeSourceMode.FindAncestor) { AncestorType = typeof(ListBoxItem) } 
 								});
+								binding.Bindings.Add(new Binding
+								{
+									Path = nameof(Avalonia.Controls.Window.IsActive),
+									RelativeSource = new(RelativeSourceMode.FindAncestor) { AncestorType = typeof(Avalonia.Controls.Window) }
+								});
 							}));
 							break;
 						}
@@ -3206,6 +3224,7 @@ namespace CarinaStudio.ULogViewer.Controls
 			// invalidate resources
 			this.logPropertyViewBorderPointerOverBrush = null;
 			this.selectableValueLogItemBackgroundBrush = null;
+			this.selectableValueLogItemBackgroundBrushWindowInactive = null;
 			
 			// setup height og log item
 			this.updateLogItemHeightAction.Execute();
