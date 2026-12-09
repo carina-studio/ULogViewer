@@ -2,10 +2,10 @@
     <PropertyGroup>
 
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-        <AppSuiteVersion>4.0.5.1207-dev</AppSuiteVersion>
+        <AppSuiteVersion>4.0.6.1209-dev</AppSuiteVersion>
         <Authors>Carina Studio</Authors>
-        <AvaloniaVersion>12.1.6</AvaloniaVersion>
-        <AvaloniaXamlBehaviorsVersion>12.1.5</AvaloniaXamlBehaviorsVersion>
+        <AvaloniaVersion>12.2.1</AvaloniaVersion>
+        <AvaloniaXamlBehaviorsVersion>12.2.0</AvaloniaXamlBehaviorsVersion>
         <Company>Carina Studio</Company>
         <Copyright>© 2021-$([System.DateTime]::Now.Year) Carina Studio</Copyright>
         <DotNetLibVersion>11.0.0</DotNetLibVersion>
