@@ -777,17 +777,32 @@
 						<ToggleButton Name="logsSavingButton" 
 						              Command="{Binding #root.ShowLogsSavingMenu}" 
 						              IsVisible="{Binding HasLogProfile}" 
-						              asControls:ToolbarElement.Role="Button"
+						              asControls:ToolbarElement.Role="ButtonWithDropDownIcon"
 						              ToolTip.Tip="{asXaml:StringResource SessionView.SaveLogs}">
 							<ia:Interaction.Behaviors>
 								<iaCore:DataTriggerBehavior Binding="{Binding #logsSavingButton.IsChecked}" Value="True">
 									<iaCore:ChangePropertyAction PropertyName="ToolTip.Tip" Value="{x:Null}"/>
 								</iaCore:DataTriggerBehavior>
 							</ia:Interaction.Behaviors>
-							<Panel>
-								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.Save.Outline}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
-								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.Save.Outline.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
-							</Panel>
+							<Grid>
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="*"/>
+									<ColumnDefinition Width="{StaticResource GridLength/Toolbar.Button.DropDownIcon.Margin}"/>
+									<ColumnDefinition Width="Auto"/>
+								</Grid.ColumnDefinitions>
+								<Panel>
+									<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.Save.Outline}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+									<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.Save.Outline.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
+								</Panel>
+								<Image Grid.Column="2" 
+								       asControls:ToolbarElement.Role="DropDownIcon"
+								       IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"
+								       Source="{StaticResource Image/Icon.DropDown.Down}"/>
+								<Image Grid.Column="2" 
+								       asControls:ToolbarElement.Role="DropDownIcon"
+								       IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"
+								       Source="{StaticResource Image/Icon.DropDown.Down.Light}"/>
+							</Grid>
 						</ToggleButton>
 
 						<!-- Clear files -->
@@ -933,20 +948,35 @@
 						<ToggleButton Name="logFilterCombinationModeButton" 
 						              Command="{Binding #root.ShowLogFiltersCombinationModeMenu}" 
 						              IsVisible="{Binding #root.CanFilterLogsByNonTextFilters}" 
-						              asControls:ToolbarElement.Role="Button"
+						              asControls:ToolbarElement.Role="ButtonWithDropDownIcon"
 						              ToolTip.Tip="{asXaml:StringResource SessionView.LogFiltersCombinationMode}">
-							<Panel>
-								<asControls:Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}">
-									<DrawingImage>
-										<GeometryDrawing Brush="{DynamicResource Brush/Icon}" Geometry="{Binding LogFiltering.FiltersCombinationMode, Converter={x:Static appControls:SessionView.LogFilterCombinationModeIconConverter}}"/>
-									</DrawingImage>
-								</asControls:Image>
-								<asControls:Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}">
-									<DrawingImage>
-										<GeometryDrawing Brush="{DynamicResource Brush/Icon.Light}" Geometry="{Binding LogFiltering.FiltersCombinationMode, Converter={x:Static appControls:SessionView.LogFilterCombinationModeIconConverter}}"/>
-									</DrawingImage>
-								</asControls:Image>
-							</Panel>
+							<Grid>
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="*"/>
+									<ColumnDefinition Width="{StaticResource GridLength/Toolbar.Button.DropDownIcon.Margin}"/>
+									<ColumnDefinition Width="Auto"/>
+								</Grid.ColumnDefinitions>
+								<Panel>
+									<asControls:Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}">
+										<DrawingImage>
+											<GeometryDrawing Brush="{DynamicResource Brush/Icon}" Geometry="{Binding LogFiltering.FiltersCombinationMode, Converter={x:Static appControls:SessionView.LogFilterCombinationModeIconConverter}}"/>
+										</DrawingImage>
+									</asControls:Image>
+									<asControls:Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}">
+										<DrawingImage>
+											<GeometryDrawing Brush="{DynamicResource Brush/Icon.Light}" Geometry="{Binding LogFiltering.FiltersCombinationMode, Converter={x:Static appControls:SessionView.LogFilterCombinationModeIconConverter}}"/>
+										</DrawingImage>
+									</asControls:Image>
+								</Panel>
+								<Image Grid.Column="2" 
+								       asControls:ToolbarElement.Role="DropDownIcon"
+								       IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"
+								       Source="{StaticResource Image/Icon.DropDown.Down}"/>
+								<Image Grid.Column="2" 
+								       asControls:ToolbarElement.Role="DropDownIcon"
+								       IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"
+								       Source="{StaticResource Image/Icon.DropDown.Down.Light}"/>
+							</Grid>
 						</ToggleButton>
 						
 					</StackPanel>
@@ -991,18 +1021,33 @@
 						              Command="{Binding #root.ShowPredefinedLogTextFiltersPopup}"
 						              Grid.Column="1" 
 						              IsEnabled="{Binding #root.HasLogProfile}" 
-						              asControls:ToolbarElement.Role="Button"
+						              asControls:ToolbarElement.Role="ButtonWithDropDownIcon"
 						              ToolTip.Tip="{asXaml:StringResource SessionView.PredefinedLogTextFilters}">
-							<Panel>
-								<Panel IsVisible="{Binding !#root.HasSelectedPredefinedLogTextFilters}">
-									<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Filters.Outline}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
-									<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Filters.Outline.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
+							<Grid>
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="*"/>
+									<ColumnDefinition Width="{StaticResource GridLength/Toolbar.Button.DropDownIcon.Margin}"/>
+									<ColumnDefinition Width="Auto"/>
+								</Grid.ColumnDefinitions>
+								<Panel>
+									<Panel IsVisible="{Binding !#root.HasSelectedPredefinedLogTextFilters}">
+										<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Filters.Outline}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+										<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Filters.Outline.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
+									</Panel>
+									<Panel IsVisible="{Binding #root.HasSelectedPredefinedLogTextFilters}">
+										<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Filters.Active}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+										<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Filters.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
+									</Panel>
 								</Panel>
-								<Panel IsVisible="{Binding #root.HasSelectedPredefinedLogTextFilters}">
-									<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Filters.Active}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
-									<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Filters.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
-								</Panel>
-							</Panel>
+								<Image Grid.Column="2" 
+								       asControls:ToolbarElement.Role="DropDownIcon"
+								       IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"
+								       Source="{StaticResource Image/Icon.DropDown.Down}"/>
+								<Image Grid.Column="2" 
+								       asControls:ToolbarElement.Role="DropDownIcon"
+								       IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"
+								       Source="{StaticResource Image/Icon.DropDown.Down.Light}"/>
+							</Grid>
 						</ToggleButton>
 						<Popup Name="predefinedLogTextFiltersPopup" 
 						       IsLightDismissEnabled="True" 
