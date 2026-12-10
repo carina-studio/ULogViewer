@@ -25,12 +25,14 @@
     + `spdlog Log Files`
     + `Spring Boot Log Files`
     + `vLLM Server Log Files`
++ Added support for closing other tabs, tabs to the right or all tabs at once.
 + Added more log profile icons.
 + Added more log property names.
 + Added `Allow Data Across Multiple Datagrams` log data source option.
 
 ## Improvement
 + Added suggested log profiles to empty tabs for quick selection.
++ Added context menu of tabs on macOS.
 + Renamed `Apache Access Log Files` built-in log profile to `Apache/Nginx Access Log Files`.
 + Added support for running commands by PowerShell 7 and command-line shells installed by Homebrew.
 

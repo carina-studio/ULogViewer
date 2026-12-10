@@ -52,6 +52,21 @@
 								<Image Classes="MenuItem_Icon" Source="{StaticResource Image/Icon.CloseTab.Outline}"/>
 							</MenuItem.Icon>
 						</MenuItem>
+						<MenuItem Command="{Binding #window.CloseSessionTabItemsOtherThanCommand}" CommandParameter="{Binding $parent[TabItem]}" Header="{asXaml:StringResource Common.CloseOtherTabs}" IsEnabled="{Binding #window.HasMultipleSessions}">
+							<MenuItem.Icon>
+								<Image Classes="MenuItem_Icon" Source="{StaticResource Image/Icon.CloseOtherTabs.Outline}"/>
+							</MenuItem.Icon>
+						</MenuItem>
+						<MenuItem Name="closeTabsRightMenuItem" Command="{Binding #window.CloseSessionTabItemsRightOfCommand}" CommandParameter="{Binding $parent[TabItem]}" Header="{asXaml:StringResource Common.CloseTabsRight}">
+							<MenuItem.Icon>
+								<Image Classes="MenuItem_Icon" Source="{StaticResource Image/Icon.CloseTabsRight.Outline}"/>
+							</MenuItem.Icon>
+						</MenuItem>
+						<MenuItem Command="{Binding #window.CloseAllSessionTabItems}" Header="{asXaml:StringResource Common.CloseAllTabs}">
+							<MenuItem.Icon>
+								<Image Classes="MenuItem_Icon" Source="{StaticResource Image/Icon.CloseAllTabs.Outline}"/>
+							</MenuItem.Icon>
+						</MenuItem>
 					</ContextMenu>
 				</Grid.ContextMenu>
 				<Grid Name="Content" ColumnDefinitions="Auto,*" HorizontalAlignment="Stretch">
@@ -142,6 +157,9 @@
 						<NativeMenuItem Command="{Binding #window.MoveCurrentSessionToNewWorkspace}" Header="{asXaml:StringResource Common.OpenInNewWindow}" IsEnabled="{Binding #window.HasMultipleSessions}"/>
 						<NativeMenuItemSeparator/>
 						<NativeMenuItem Command="{Binding #window.CloseCurrentSessionTabItem}" Header="{asXaml:StringResource Common.CloseTab}" Gesture="Cmd+W"/>
+						<NativeMenuItem Command="{Binding #window.CloseSessionTabItemsOtherThanCurrent}" Header="{asXaml:StringResource Common.CloseOtherTabs}" IsEnabled="{Binding #window.HasMultipleSessions}"/>
+						<NativeMenuItem Command="{Binding #window.CloseSessionTabItemsRightOfCurrent}" Header="{asXaml:StringResource Common.CloseTabsRight}" IsEnabled="{Binding #window.CanCloseSessionTabItemsRightOfCurrent}"/>
+						<NativeMenuItem Command="{Binding #window.CloseAllSessionTabItems}" Header="{asXaml:StringResource Common.CloseAllTabs}"/>
 					</NativeMenu>
 				</NativeMenuItem.Menu>
 			</NativeMenuItem>

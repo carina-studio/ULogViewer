@@ -1,5 +1,4 @@
 //#define DEMO
-//#define ALWAYS_SHOW_SESSION_TAB_CONTEXT_MENU
 
 using Avalonia;
 using Avalonia.Controls;
@@ -42,6 +41,7 @@ namespace CarinaStudio.ULogViewer
 	class MainWindow : MainWindow<IULogViewerApplication, Workspace>, INotificationPresenter
 	{
 		// Static fields.
+		static readonly StyledProperty<bool> CanCloseSessionTabItemsRightOfCurrentProperty = AvaloniaProperty.Register<MainWindow, bool>(nameof(CanCloseSessionTabItemsRightOfCurrent));
 		static readonly DataFormat<byte[]> DraggingSessionFormat = DataFormat.CreateBytesApplicationFormat("DraggingSession");
 		static readonly StyledProperty<bool> HasMultipleSessionsProperty = AvaloniaProperty.Register<MainWindow, bool>(nameof(HasMultipleSessions));
 		static readonly SettingKey<bool> IsBuiltInFontSuggestionShownKey = new("MainWindow.IsBuiltInFontSuggestionShown");
@@ -85,6 +85,8 @@ namespace CarinaStudio.ULogViewer
 			// create commands
 			this.ClearCustomSessionTitleCommand = new Command<TabItem>(this.ClearCustomSessionTitle);
 			this.CloseSessionTabItemCommand = new Command<TabItem>(this.CloseSessionTabItem);
+			this.CloseSessionTabItemsOtherThanCommand = new Command<TabItem>(this.CloseSessionTabItemsOtherThan);
+			this.CloseSessionTabItemsRightOfCommand = new Command<TabItem>(this.CloseSessionTabItemsRightOf);
 			this.MoveSessionToNewWorkspaceCommand = new Command<TabItem>(this.MoveSessionToNewWorkspace);
 			this.SetCustomSessionTitleCommand = new Command<TabItem>(this.SetCustomSessionTitle);
 			
@@ -260,6 +262,12 @@ namespace CarinaStudio.ULogViewer
 
 
 		/// <summary>
+		/// Check whether at least one tab item is at the right of current tab item or not.
+		/// </summary>
+		public bool CanCloseSessionTabItemsRightOfCurrent => this.GetValue(CanCloseSessionTabItemsRightOfCurrentProperty);
+
+
+		/// <summary>
 		/// Reset title of current session.
 		/// </summary>
 		public void ClearCurrentCustomSessionTitle() =>
@@ -280,6 +288,16 @@ namespace CarinaStudio.ULogViewer
 		/// Command to reset title of session.
 		/// </summary>
 		public ICommand ClearCustomSessionTitleCommand { get; }
+
+
+		/// <summary>
+		/// Close all session tab items.
+		/// </summary>
+		public void CloseAllSessionTabItems()
+		{
+			foreach (var tabItem in this.tabItems.Where(it => it.DataContext is Session).ToArray())
+				this.CloseSessionTabItem(tabItem);
+		}
 
 
 		// Close current session tab item.
@@ -333,6 +351,51 @@ namespace CarinaStudio.ULogViewer
 		public ICommand CloseSessionTabItemCommand { get; }
 
 
+		// Close all session tab items except for given one.
+		void CloseSessionTabItemsOtherThan(TabItem tabItem)
+		{
+			foreach (var otherTabItem in this.tabItems.Where(it => it != tabItem && it.DataContext is Session).ToArray())
+				this.CloseSessionTabItem(otherTabItem);
+		}
+
+
+		/// <summary>
+		/// Command to close all session tab items except for given one.
+		/// </summary>
+		public ICommand CloseSessionTabItemsOtherThanCommand { get; }
+
+
+		/// <summary>
+		/// Close all session tab items except for current one.
+		/// </summary>
+		public void CloseSessionTabItemsOtherThanCurrent() =>
+			(this.tabControl.SelectedItem as TabItem)?.Let(this.CloseSessionTabItemsOtherThan);
+
+
+		// Close all session tab items at the right of given one.
+		void CloseSessionTabItemsRightOf(TabItem tabItem)
+		{
+			var index = this.tabItems.IndexOf(tabItem);
+			if (index < 0)
+				return;
+			foreach (var rightTabItem in this.tabItems.Skip(index + 1).Where(it => it.DataContext is Session).ToArray())
+				this.CloseSessionTabItem(rightTabItem);
+		}
+
+
+		/// <summary>
+		/// Command to close all session tab items at the right of given one.
+		/// </summary>
+		public ICommand CloseSessionTabItemsRightOfCommand { get; }
+
+
+		/// <summary>
+		/// Close all session tab items at the right of current one.
+		/// </summary>
+		public void CloseSessionTabItemsRightOfCurrent() =>
+			(this.tabControl.SelectedItem as TabItem)?.Let(this.CloseSessionTabItemsRightOf);
+
+
 		/// <summary>
 		/// Show new main window.
 		/// </summary>
@@ -357,14 +420,17 @@ namespace CarinaStudio.ULogViewer
 		{
 			// create header
 			var header = this.sessionTabItemHeaderTemplate.Build(session).AsNonNull();
-#if !ALWAYS_SHOW_SESSION_TAB_CONTEXT_MENU
 			if (Platform.IsMacOS)
 			{
-				header.ContextMenu = null;
 				(this.Application as App)?.Let(app =>
 					header.FindDescendantOfTypeAndName<Panel>("Content")?.Let(app.EnsureClosingToolTipIfWindowIsInactive));
 			}
-#endif
+
+			// setup context menu of header
+			header.ContextMenu?.Let(contextMenu =>
+			{
+				contextMenu.Opening += (_, _) => this.UpdateCloseTabsRightMenuItem(contextMenu, session);
+			});
 			
 			// create session view
 			var sessionView = new SessionView
@@ -664,6 +730,7 @@ namespace CarinaStudio.ULogViewer
 			else
 				this.SelectActiveSessionIfNeeded();
 			this.SetValue(HasMultipleSessionsProperty, workspace.Sessions.Count > 1);
+			this.UpdateCanCloseSessionTabItemsRightOfCurrent();
 
 			// attach to active session
 			workspace.ActiveSession?.Let(this.AttachToActiveSession);
@@ -736,6 +803,7 @@ namespace CarinaStudio.ULogViewer
 				this.tabItems.RemoveAt(i);
 			}
 			this.SetValue(HasMultipleSessionsProperty, false);
+			this.SetValue(CanCloseSessionTabItemsRightOfCurrentProperty, false);
 
 			// update system taskbar
 			this.updateSysTaskBarAction.Execute();
@@ -1149,6 +1217,7 @@ namespace CarinaStudio.ULogViewer
 					throw new InvalidOperationException($"Unsupported changed of list of Sessions: {e.Action}.");
 			}
 			this.SetValue(HasMultipleSessionsProperty, workspace.Sessions.Count > 1);
+			this.UpdateCanCloseSessionTabItemsRightOfCurrent();
 		}
 
 
@@ -1166,6 +1235,7 @@ namespace CarinaStudio.ULogViewer
 				workspace.ActiveSession = (Session)(this.tabItems[index].AsNonNull()).DataContext.AsNonNull();
 			}
 			this.focusOnTabItemContentAction.Schedule();
+			this.UpdateCanCloseSessionTabItemsRightOfCurrent();
 			this.UpdateToolMenuItems();
 		}
 
@@ -1498,6 +1568,26 @@ namespace CarinaStudio.ULogViewer
 		/// </summary>
 		public void TakeMemorySnapshot() =>
 			_ = ((App) this.Application).TakeMemorySnapshotAsync(this);
+
+
+		// Update whether at least one tab item is at the right of current tab item or not, the last tab item is the one for creating tab item.
+		void UpdateCanCloseSessionTabItemsRightOfCurrent()
+		{
+			var index = this.tabControl.SelectedIndex;
+			this.SetValue(CanCloseSessionTabItemsRightOfCurrentProperty, index >= 0 && index < this.tabItems.Count - 2);
+		}
+
+
+		// Update whether the menu item of closing tab items at the right of the tab item of given session is enabled or not.
+		void UpdateCloseTabsRightMenuItem(ContextMenu contextMenu, Session session)
+		{
+			var index = this.FindSessionTabItem(session) is { } tabItem ? this.tabItems.IndexOf(tabItem) : -1;
+			foreach (var menuItem in contextMenu.Items.OfType<MenuItem>())
+			{
+				if (menuItem.Name == "closeTabsRightMenuItem")
+					menuItem.IsEnabled = index >= 0 && index < this.tabItems.Count - 2;
+			}
+		}
 
 
 		// Update menu items of tools.
