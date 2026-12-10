@@ -35,32 +35,32 @@
 					<!-- User interface -->
 					<ToggleButton Name="userInterfacePanelButton" asControls:ToolbarElement.Role="Button" ToolTip.ShowDelay="0" ToolTip.Tip="{asXaml:StringResource ApplicationOptions.UserInterface}">
 						<Panel>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{DynamicResource Image/Icon.UserInterface.Outline}"/>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{DynamicResource Image/Icon.UserInterface.Outline.Light}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{DynamicResource Image/Icon.UserInterface.Outline}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{DynamicResource Image/Icon.UserInterface.Outline.Light}"/>
 						</Panel>
 					</ToggleButton>
 					
 					<!-- Log operations -->
 					<ToggleButton Name="logOperationsPanelButton" asControls:ToolbarElement.Role="Button" ToolTip.ShowDelay="0" ToolTip.Tip="{asXaml:StringResource AppOptionsDialog.LogOperations}">
 						<Panel>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{StaticResource Image/LogProfile.Outline}"/>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{StaticResource Image/LogProfile.Outline.Light}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/LogProfile.Outline}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/LogProfile.Outline.Light}"/>
 						</Panel>
 					</ToggleButton>
 					
 					<!-- Log filtering -->
 					<ToggleButton Name="logFilteringPanelButton" asControls:ToolbarElement.Role="Button" ToolTip.ShowDelay="0" ToolTip.Tip="{asXaml:StringResource AppOptionsDialog.LogFiltering}">
 						<Panel>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Filter.Outline}"/>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Filter.Outline.Light}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Filter.Outline}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Filter.Outline.Light}"/>
 						</Panel>
 					</ToggleButton>
 					
 					<!-- Others -->
 					<ToggleButton Name="othersPanelButton" asControls:ToolbarElement.Role="Button" ToolTip.ShowDelay="0" ToolTip.Tip="{asXaml:StringResource ApplicationOptions.Others}">
 						<Panel>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{DynamicResource Image/Icon.Tool.Outline}"/>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{DynamicResource Image/Icon.Tool.Outline.Light}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{DynamicResource Image/Icon.Tool.Outline}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{DynamicResource Image/Icon.Tool.Outline.Light}"/>
 						</Panel>
 					</ToggleButton>
 					
@@ -75,14 +75,14 @@
 
 					<!-- User interface -->
 					<StackPanel Name="userInterfacePanel">
-						<TextBlock Text="{asXaml:StringResource ApplicationOptions.UserInterface}" asControls:DialogElement.TextRole="ItemsGroupHeader"/>
+						<TextBlock Text="{asXaml:StringResource ApplicationOptions.UserInterface}" asControls:TextElement.Role="DialogItemsGroupHeader"/>
 						<Border Classes="Dialog_ItemsGroup_Container">
 							<StackPanel>
 						
 								<!-- Theme mode -->
 								<asControls:DialogItem>
 									<StackPanel>
-										<TextBlock Text="{asXaml:StringResource ApplicationOptions.ThemeMode}" asControls:DialogElement.TextRole="Label"/>
+										<TextBlock Text="{asXaml:StringResource ApplicationOptions.ThemeMode}" asControls:TextElement.Role="Label"/>
 										<Panel>
 											<Panel.IsVisible>
 												<MultiBinding Converter="{x:Static aConverters:BoolConverters.And}">
@@ -90,8 +90,8 @@
 													<Binding Path="IsThemeModeChanged"/>
 												</MultiBinding>
 											</Panel.IsVisible>
-											<TextBlock IsVisible="{Binding !HasMainWindows}" Text="{asXaml:StringResource ApplicationOptions.WillCloseAllWindowsToTakeEffect}" asControls:DialogElement.TextRole="WarningDescriptionBelowLabel"/>
-											<TextBlock IsVisible="{Binding HasMainWindows}" Text="{asXaml:StringResource ApplicationOptions.WillRestartMainWindowsToTakeEffect}" asControls:DialogElement.TextRole="WarningDescriptionBelowLabel"/>
+											<TextBlock IsVisible="{Binding !HasMainWindows}" Text="{asXaml:StringResource ApplicationOptions.WillCloseAllWindowsToTakeEffect}" asControls:TextElement.Role="WarningDescriptionBelowLabel"/>
+											<TextBlock IsVisible="{Binding HasMainWindows}" Text="{asXaml:StringResource ApplicationOptions.WillRestartMainWindowsToTakeEffect}" asControls:TextElement.Role="WarningDescriptionBelowLabel"/>
 										</Panel>
 									</StackPanel>
 									<ComboBox asControls:DialogElement.IsDialogItemInput="True" ItemsSource="{Binding ThemeModes, Mode=OneTime}" SelectedItem="{Binding ThemeMode, Mode=TwoWay}">
@@ -106,7 +106,7 @@
 								
 								<!-- Culture -->
 								<asControls:DialogItem>
-									<TextBlock Text="{asXaml:StringResource ApplicationOptions.Culture}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource ApplicationOptions.Culture}" asControls:TextElement.Role="Label"/>
 									<ComboBox asControls:DialogElement.IsDialogItemInput="True" ItemsSource="{Binding Cultures}" SelectedItem="{Binding Culture, Mode=TwoWay}">
 										<ComboBox.DataTemplates>
 											<DataTemplate x:DataType="{x:Type as:ApplicationCulture}">
@@ -121,8 +121,8 @@
 								<StackPanel IsVisible="{Binding IsApplyingSystemTextScaleFactorSupported}">
 									<asControls:DialogItem>
 										<StackPanel>
-											<TextBlock Text="{asXaml:StringResource ApplicationOptions.ApplySystemTextScaleFactor}" asControls:DialogElement.TextRole="Label"/>
-											<TextBlock Text="{asXaml:StringResource ApplicationOptions.ApplySystemTextScaleFactor.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+											<TextBlock Text="{asXaml:StringResource ApplicationOptions.ApplySystemTextScaleFactor}" asControls:TextElement.Role="Label"/>
+											<TextBlock Text="{asXaml:StringResource ApplicationOptions.ApplySystemTextScaleFactor.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 										</StackPanel>
 										<ToggleSwitch IsChecked="{Binding ApplySystemTextScaleFactor, Mode=TwoWay}" asControls:DialogElement.IsDialogItemInput="True"/>
 									</asControls:DialogItem>
@@ -131,7 +131,7 @@
 
 								<!-- Log font -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.LogFont}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.LogFont}" asControls:TextElement.Role="Label"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
 								<Grid ColumnDefinitions="*,Auto,*">
@@ -160,8 +160,8 @@
 								<!-- Pattern font -->
 								<asControls:DialogItem>
 									<StackPanel>
-										<TextBlock Text="{asXaml:StringResource AppOptionsDialog.PatternFont}" asControls:DialogElement.TextRole="Label"/>
-										<TextBlock Text="{asXaml:StringResource AppOptionsDialog.PatternFont.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+										<TextBlock Text="{asXaml:StringResource AppOptionsDialog.PatternFont}" asControls:TextElement.Role="Label"/>
+										<TextBlock Text="{asXaml:StringResource AppOptionsDialog.PatternFont.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 									</StackPanel>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
@@ -186,7 +186,7 @@
 								
 								<!-- Log separators -->
 								<asControls:DialogItem>
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.LogSeparators}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.LogSeparators}" asControls:TextElement.Role="Label"/>
 									<asControls:EnumComboBox EnumType="{x:Type appControls:LogSeparatorType}" asControls:DialogElement.IsDialogItemInput="True" SelectedItem="{Binding LogSeparators, Mode=TwoWay}"/>
 								</asControls:DialogItem>
 								
@@ -196,13 +196,13 @@
 									<asControls:DialogItem>
 										<StackPanel>
 											<WrapPanel>
-												<TextBlock Text="{asXaml:StringResource ApplicationOptions.DisableAngle}" asControls:DialogElement.TextRole="Label"/>
+												<TextBlock Text="{asXaml:StringResource ApplicationOptions.DisableAngle}" asControls:TextElement.Role="Label"/>
 												<Button asControls:DialogElement.ButtonRole="ShowInformation" Command="{x:Static app:Utility.OpenLinkCommand}" CommandParameter="{x:Static app:Uris.Angle}" ToolTip.Tip="{asXaml:StringResource Common.Help}">
 													<Image Classes="Icon" Source="{DynamicResource Image/Icon.Question.Outline}"/>
 												</Button>
 											</WrapPanel>
-											<TextBlock IsVisible="{Binding !IsDisableAngleChanged}" Text="{asXaml:StringResource ApplicationOptions.DisableAngle.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
-											<TextBlock IsVisible="{Binding IsDisableAngleChanged}" Text="{asXaml:StringResource ApplicationOptions.WillRestartApplicationToTakeEffect}" asControls:DialogElement.TextRole="WarningDescriptionBelowLabel"/>
+											<TextBlock IsVisible="{Binding !IsDisableAngleChanged}" Text="{asXaml:StringResource ApplicationOptions.DisableAngle.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
+											<TextBlock IsVisible="{Binding IsDisableAngleChanged}" Text="{asXaml:StringResource ApplicationOptions.WillRestartApplicationToTakeEffect}" asControls:TextElement.Role="WarningDescriptionBelowLabel"/>
 										</StackPanel>
 										<ToggleSwitch IsChecked="{Binding DisableAngle, Mode=TwoWay}" asControls:DialogElement.IsDialogItemInput="True"/>
 									</asControls:DialogItem>
@@ -215,13 +215,13 @@
 
 					<!-- Log operations -->
 					<StackPanel Name="logOperationsPanel">
-						<TextBlock Text="{asXaml:StringResource AppOptionsDialog.LogOperations}" asControls:DialogElement.TextRole="ItemsGroupHeader"/>
+						<TextBlock Text="{asXaml:StringResource AppOptionsDialog.LogOperations}" asControls:TextElement.Role="DialogItemsGroupHeader"/>
 						<Border Classes="Dialog_ItemsGroup_Container">
 							<StackPanel>
 
 								<!-- Initial log profile -->
 								<asControls:DialogItem>
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.InitialLogProfile}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.InitialLogProfile}" asControls:TextElement.Role="Label"/>
 									<ToggleButton Name="initLogProfileButton" HorizontalContentAlignment="Stretch" asControls:DialogElement.IsDialogItemInput="True" MinWidth="{StaticResource Double/Dialog.Control.MinWidth}">
 										<Grid ColumnDefinitions="Auto,*,Auto" DataContext="{Binding InitialLogProfile}">
 											<Panel Classes="Button_Icon">
@@ -237,8 +237,8 @@
 											</Panel>
 											<TextBlock Classes="Button_TextBlock" Grid.Column="1" Text="{Binding Name}"/>
 											<Panel Grid.Column="2">
-												<Image Classes="Button_DropDownIcon" IsVisible="{Binding !#initLogProfileButton.IsChecked}" Source="{StaticResource Image/Icon.DropDown.Down}"/>
-												<Image Classes="Button_DropDownIcon" IsVisible="{Binding #initLogProfileButton.IsChecked}" Source="{StaticResource Image/Icon.DropDown.Down.Light}"/>
+												<Image Classes="Button_DropDownIcon" IsVisible="{asXaml:OrBindings {Binding !#initLogProfileButton.IsChecked}, {Binding !#initLogProfileButton.IsEnabled}}" Source="{StaticResource Image/Icon.DropDown.Down}"/>
+												<Image Classes="Button_DropDownIcon" IsVisible="{asXaml:AndBindings {Binding #initLogProfileButton.IsChecked}, {Binding #initLogProfileButton.IsEnabled}}" Source="{StaticResource Image/Icon.DropDown.Down.Light}"/>
 											</Panel>
 										</Grid>
 									</ToggleButton>
@@ -247,70 +247,70 @@
 
 								<!-- Mode of selecting log profile for session without log profile -->
 								<asControls:DialogItem Name="sessionInitLogProfileSelectionModeItem">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SessionInitLogProfileSelectionMode}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SessionInitLogProfileSelectionMode}" asControls:TextElement.Role="Label"/>
 									<asControls:EnumComboBox EnumType="{x:Type app:SessionInitLogProfileSelectionMode}" asControls:DialogElement.IsDialogItemInput="True" SelectedItem="{Binding SessionInitLogProfileSelectionMode, Mode=TwoWay}"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Select files when needed -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SelectLogFilesWhenNeeded}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SelectLogFilesWhenNeeded}" asControls:TextElement.Role="Label"/>
 									<ToggleSwitch IsChecked="{Binding SelectLogFilesWhenNeeded, Mode=TwoWay}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 								
 								<!-- Select command when needed -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SelectCommandWhenNeeded}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SelectCommandWhenNeeded}" asControls:TextElement.Role="Label"/>
 									<ToggleSwitch IsChecked="{Binding SelectCommandWhenNeeded, Mode=TwoWay}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Select IP endpoint when needed -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SelectIPEndPointWhenNeeded}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SelectIPEndPointWhenNeeded}" asControls:TextElement.Role="Label"/>
 									<ToggleSwitch IsChecked="{Binding SelectIPEndPointWhenNeeded, Mode=TwoWay}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Set URI when needed -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SelectUriWhenNeeded}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SelectUriWhenNeeded}" asControls:TextElement.Role="Label"/>
 									<ToggleSwitch IsChecked="{Binding SelectUriWhenNeeded, Mode=TwoWay}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Select working directory when needed -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SelectWorkingDirectoryWhenNeeded}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SelectWorkingDirectoryWhenNeeded}" asControls:TextElement.Role="Label"/>
 									<ToggleSwitch IsChecked="{Binding SelectWorkingDirectoryWhenNeeded, Mode=TwoWay}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 								
 								<!-- Select PID when needed -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SelectProcessIdWhenNeeded}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SelectProcessIdWhenNeeded}" asControls:TextElement.Role="Label"/>
 									<ToggleSwitch IsChecked="{Binding SelectProcessIdWhenNeeded, Mode=TwoWay}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 								
 								<!-- Select process name when needed -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SelectProcessNameWhenNeeded}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SelectProcessNameWhenNeeded}" asControls:TextElement.Role="Label"/>
 									<ToggleSwitch IsChecked="{Binding SelectProcessNameWhenNeeded, Mode=TwoWay}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Select reading precondition for files -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SelectLogReadingPreconditionForFiles}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SelectLogReadingPreconditionForFiles}" asControls:TextElement.Role="Label"/>
 									<ToggleSwitch IsChecked="{Binding SelectLogReadingPreconditionForFiles, Mode=TwoWay}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 								
 								<!-- Switch to marked logs panel -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SwitchToMarkedLogsPanelAfterMarkingLogs}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.SwitchToMarkedLogsPanelAfterMarkingLogs}" asControls:TextElement.Role="Label"/>
 									<ToggleSwitch IsChecked="{Binding SwitchToMarkedLogsPanelAfterMarkingLogs, Mode=TwoWay}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
@@ -318,8 +318,8 @@
 								<!-- Enable scrolling to latest logs automatically -->
 								<asControls:DialogItem>
 									<StackPanel>
-										<TextBlock Text="{asXaml:StringResource AppOptionsDialog.EnableScrollingToLatestLogAfterReloadingLogs}" asControls:DialogElement.TextRole="Label"/>
-										<TextBlock Text="{asXaml:StringResource AppOptionsDialog.EnableScrollingToLatestLogAfterReloadingLogs.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+										<TextBlock Text="{asXaml:StringResource AppOptionsDialog.EnableScrollingToLatestLogAfterReloadingLogs}" asControls:TextElement.Role="Label"/>
+										<TextBlock Text="{asXaml:StringResource AppOptionsDialog.EnableScrollingToLatestLogAfterReloadingLogs.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 									</StackPanel>
 									<ToggleSwitch IsChecked="{Binding EnableScrollingToLatestLogAfterReloadingLogs, Mode=TwoWay}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
@@ -327,14 +327,14 @@
 
 								<!-- Max log count -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.MaxContinuousLogCount}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.MaxContinuousLogCount}" asControls:TextElement.Role="Label"/>
 									<abControls:IntegerTextBox Name="maxContinuousLogCountTextBox" asControls:DialogElement.IsDialogItemInput="True" IsNullValueAllowed="False" Maximum="10000000" Minimum="10000" Value="{Binding MaxContinuousLogCount, Mode=TwoWay}"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Update interval -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.ContinuousLogReadingUpdateInterval}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.ContinuousLogReadingUpdateInterval}" asControls:TextElement.Role="Label"/>
 									<abControls:IntegerTextBox Name="continuousReadingUpdateIntervalTextBox" asControls:DialogElement.IsDialogItemInput="True" IsNullValueAllowed="False" Maximum="1000" Minimum="50" Value="{Binding ContinuousLogReadingUpdateInterval, Mode=TwoWay}"/>
 								</asControls:DialogItem>
 
@@ -345,27 +345,27 @@
 
 					<!-- Log filtering -->
 					<StackPanel Name="logFilteringPanel">
-						<TextBlock Text="{asXaml:StringResource AppOptionsDialog.LogFiltering}" asControls:DialogElement.TextRole="ItemsGroupHeader"/>
+						<TextBlock Text="{asXaml:StringResource AppOptionsDialog.LogFiltering}" asControls:TextElement.Role="DialogItemsGroupHeader"/>
 						<Border Classes="Dialog_ItemsGroup_Container">
 							<StackPanel>
 
 								<!-- Ignore case -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.IgnoreCaseOfLogTextFilter}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.IgnoreCaseOfLogTextFilter}" asControls:TextElement.Role="Label"/>
 									<ToggleSwitch IsChecked="{Binding IgnoreCaseOfLogTextFilter, Mode=TwoWay}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Show help button -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.ShowHelpButtonOnLogTextFilter}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.ShowHelpButtonOnLogTextFilter}" asControls:TextElement.Role="Label"/>
 									<ToggleSwitch IsChecked="{Binding ShowHelpButtonOnLogTextFilter, Mode=TwoWay}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Log filter update delay -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.UpdateLogFilterDelay}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.UpdateLogFilterDelay}" asControls:TextElement.Role="Label"/>
 									<abControls:IntegerTextBox Name="updateLogFilterDelayTextBox" asControls:DialogElement.IsDialogItemInput="True" IsNullValueAllowed="False" Maximum="1500" Minimum="300" Value="{Binding UpdateLogFilterDelay, Mode=TwoWay}"/>
 								</asControls:DialogItem>
 
@@ -376,13 +376,13 @@
 
 					<!-- Others -->
 					<StackPanel Name="othersPanel">
-						<TextBlock Text="{asXaml:StringResource ApplicationOptions.Others}" asControls:DialogElement.TextRole="ItemsGroupHeader"/>
+						<TextBlock Text="{asXaml:StringResource ApplicationOptions.Others}" asControls:TextElement.Role="DialogItemsGroupHeader"/>
 						<Border Classes="Dialog_ItemsGroup_Container">
 							<StackPanel>
 
 								<!-- Default text shell -->
 								<asControls:DialogItem Name="defaultTextShellItem">
-									<TextBlock Text="{asXaml:StringResource ApplicationOptions.DefaultTextShell}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource ApplicationOptions.DefaultTextShell}" asControls:TextElement.Role="Label"/>
 									<ComboBox asControls:DialogElement.IsDialogItemInput="True" ItemsSource="{Binding InstalledTextShells}" SelectedItem="{Binding DefaultTextShell, Mode=TwoWay}">
 										<ComboBox.ItemTemplate>
 											<DataTemplate x:DataType="as:TextShell" DataType="{x:Type as:TextShell}">
@@ -395,14 +395,14 @@
 
 								<!-- Show process info -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.ShowProcessInfo}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.ShowProcessInfo}" asControls:TextElement.Role="Label"/>
 									<ToggleSwitch IsChecked="{Binding ShowProcessInfo, Mode=TwoWay}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Memory usage policy -->
 								<asControls:DialogItem>
-									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.MemoryUsagePolicy}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource AppOptionsDialog.MemoryUsagePolicy}" asControls:TextElement.Role="Label"/>
 									<asControls:EnumComboBox EnumType="{x:Type app:MemoryUsagePolicy}" asControls:DialogElement.IsDialogItemInput="True" SelectedItem="{Binding MemoryUsagePolicy, Mode=TwoWay}"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item" IsVisible="{Binding PrivateMemoryUsageToStopReadingLogs}"/>
@@ -410,8 +410,8 @@
 								<!-- Physical memory usage percentage to stop reading logs -->
 								<asControls:DialogItem IsVisible="{Binding PrivateMemoryUsageToStopReadingLogs}">
 									<StackPanel>
-										<abControls:FormattedTextBlock Arg1="{Binding PrivateMemoryUsageToStopReadingLogs, Converter={x:Static asConverters:FileSizeConverter.Default}}" Arg2="{Binding PhysicalMemoryUsagePercentageToStopReadingLogs}" Format="{asXaml:StringResource AppOptionsDialog.PhysicalMemoryUsagePercentageToStopReadingLogs}" asControls:DialogElement.TextRole="Label"/>
-										<TextBlock Text="{asXaml:StringResource AppOptionsDialog.PhysicalMemoryUsagePercentageToStopReadingLogs.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+										<abControls:FormattedTextBlock Arg1="{Binding PrivateMemoryUsageToStopReadingLogs, Converter={x:Static asConverters:FileSizeConverter.Default}}" Arg2="{Binding PhysicalMemoryUsagePercentageToStopReadingLogs}" Format="{asXaml:StringResource AppOptionsDialog.PhysicalMemoryUsagePercentageToStopReadingLogs}" asControls:TextElement.Role="Label"/>
+										<TextBlock Text="{asXaml:StringResource AppOptionsDialog.PhysicalMemoryUsagePercentageToStopReadingLogs.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 									</StackPanel>
 									<Slider asControls:DialogElement.IsDialogItemInput="True" IsSnapToTickEnabled="True" Maximum="{Binding MaxPhysicalMemoryUsagePercentageToStopReadingLogs, Mode=OneTime}" Minimum="{Binding MinPhysicalMemoryUsagePercentageToStopReadingLogs, Mode=OneTime}" TickFrequency="5" Value="{Binding PhysicalMemoryUsagePercentageToStopReadingLogs, Mode=TwoWay}"/>
 								</asControls:DialogItem>
@@ -421,8 +421,8 @@
 									<Separator asControls:DialogElement.SeparatorType="Item"/>
 									<asControls:DialogItem ItemSize="Small">
 										<StackPanel>
-											<TextBlock Text="{asXaml:StringResource ApplicationOptions.IsUsageDataCollectionAllowed}" asControls:DialogElement.TextRole="Label"/>
-											<TextBlock Text="{asXaml:StringResource ApplicationOptions.IsUsageDataCollectionAllowed.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+											<TextBlock Text="{asXaml:StringResource ApplicationOptions.IsUsageDataCollectionAllowed}" asControls:TextElement.Role="Label"/>
+											<TextBlock Text="{asXaml:StringResource ApplicationOptions.IsUsageDataCollectionAllowed.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 										</StackPanel>
 										<ToggleSwitch IsChecked="{Binding IsUsageDataCollectionAllowed, Mode=TwoWay}" asControls:DialogElement.IsDialogItemInput="True"/>
 									</asControls:DialogItem>

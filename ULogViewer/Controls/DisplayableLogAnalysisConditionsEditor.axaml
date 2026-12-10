@@ -55,8 +55,8 @@
 			<Grid ColumnDefinitions="*,Auto">
 				<TextBlock Classes="Button_TextBlock" Text="{asXaml:StringResource Common.Add}"/>
 				<Panel Grid.Column="1">
-					<Image Classes="Button_DropDownIcon" IsVisible="{Binding !#addConditionButton.IsChecked}" Source="{StaticResource Image/Icon.DropDown.Down}"/>
-					<Image Classes="Button_DropDownIcon" IsVisible="{Binding #addConditionButton.IsChecked}" Source="{StaticResource Image/Icon.DropDown.Down.Light}"/>
+					<Image Classes="Button_DropDownIcon" IsVisible="{asXaml:OrBindings {Binding !#addConditionButton.IsChecked}, {Binding !#addConditionButton.IsEnabled}}" Source="{StaticResource Image/Icon.DropDown.Down}"/>
+					<Image Classes="Button_DropDownIcon" IsVisible="{asXaml:AndBindings {Binding #addConditionButton.IsChecked}, {Binding #addConditionButton.IsEnabled}}" Source="{StaticResource Image/Icon.DropDown.Down.Light}"/>
 				</Panel>
 			</Grid>
 		</ToggleButton>

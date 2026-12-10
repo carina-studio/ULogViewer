@@ -56,7 +56,7 @@
 						<!-- Display Name -->
 						<StackPanel IsVisible="{Binding !$parent[appControls:ScriptLogDataSourceProviderEditorDialog].IsEmbeddedProvider}">
 							<asControls:DialogItem Name="displayNameItem" ItemSize="Small">
-								<TextBlock Text="{asXaml:StringResource ScriptLogDataSourceProviderEditorDialog.DisplayName}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource ScriptLogDataSourceProviderEditorDialog.DisplayName}" asControls:TextElement.Role="Label"/>
 								<TextBox Name="displayNameTextBox" asControls:DialogElement.IsDialogItemInput="True" MaxLength="256" PlaceholderText="{asXaml:StringResource Common.Required}"/>
 							</asControls:DialogItem>
 							<Separator asControls:DialogElement.SeparatorType="Item"/>
@@ -64,8 +64,8 @@
 
 						<!-- Supported source options -->
 						<asControls:DialogItem ItemSize="Small">
-							<TextBlock Text="{asXaml:StringResource ScriptLogDataSourceProviderEditorDialog.SupportedSourceOptions}" asControls:DialogElement.TextRole="Label"/>
-							<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !$parent[appControls:ScriptLogDataSourceProviderEditorDialog].SupportedSourceOptions.Count}" Text="{asXaml:StringResource Common.None}" asControls:DialogElement.TextRole="Default"/>
+							<TextBlock Text="{asXaml:StringResource ScriptLogDataSourceProviderEditorDialog.SupportedSourceOptions}" asControls:TextElement.Role="Label"/>
+							<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !$parent[appControls:ScriptLogDataSourceProviderEditorDialog].SupportedSourceOptions.Count}" Text="{asXaml:StringResource Common.None}" asControls:TextElement.Role="DialogBody"/>
 						</asControls:DialogItem>
 						<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
 						<ListBox Name="supportedSourceOptionListBox" asControls:DialogElement.IsDialogItemInput="True" ItemsSource="{Binding $parent[appControls:ScriptLogDataSourceProviderEditorDialog].SupportedSourceOptions}">
@@ -76,7 +76,7 @@
 							</ListBox.ItemsPanel>
 							<ListBox.ItemTemplate>
 								<DataTemplate x:DataType="appControls:ScriptLogDataSourceProviderEditorDialog+SupportedSourceOption">
-									<Grid ColumnDefinitions="*,*">
+									<Grid Name="itemRoot" ColumnDefinitions="*,*">
 										<TextBlock Classes="ListBoxItem_TextBlock" Text="{Binding Name, Converter={x:Static appConverters:LogDataSourceOptionConverter.Default}}"/>
 										<Border Classes="InPlaceAction_Reserved"/>
 										<Grid Grid.Column="1" ColumnDefinitions="*,Auto" VerticalAlignment="Center">
@@ -87,7 +87,7 @@
 												<Button Classes="InPlaceAction_Button" Command="{Binding $parent[appControls:ScriptLogDataSourceProviderEditorDialog].RemoveSupportedSourceOptionCommand}" CommandParameter="{Binding $parent[ListBoxItem].DataContext}" ToolTip.Tip="{asXaml:StringResource Common.Delete}">
 													<asControls:Image Classes="InPlaceAction_Icon">
 														<DrawingImage>
-															<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
+															<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
 														</DrawingImage>
 													</asControls:Image>
 												</Button>
@@ -101,8 +101,8 @@
 						<ToggleButton Name="addSupportedSourceOptionButton" Command="{Binding $parent[appControls:ScriptLogDataSourceProviderEditorDialog].ShowAddSupportedSourceOptionMenu}" HorizontalAlignment="Right" asControls:DialogElement.IsDialogItemInput="True" IsEnabled="{Binding $parent[appControls:ScriptLogDataSourceProviderEditorDialog].UnsupportedSourceOptions.Count}">
 							<Grid ColumnDefinitions="*,Auto">
 								<TextBlock Classes="Button_TextBlock" Text="{asXaml:StringResource Common.Add}"/>
-								<Image Classes="Button_DropDownIcon" Grid.Column="1" IsVisible="{Binding !#addSupportedSourceOptionButton.IsChecked}" Source="{StaticResource Image/Icon.DropDown.Down}"/>
-								<Image Classes="Button_DropDownIcon" Grid.Column="1" IsVisible="{Binding #addSupportedSourceOptionButton.IsChecked}" Source="{StaticResource Image/Icon.DropDown.Down.Light}"/>
+								<Image Classes="Button_DropDownIcon" Grid.Column="1" IsVisible="{asXaml:OrBindings {Binding !#addSupportedSourceOptionButton.IsChecked}, {Binding !#addSupportedSourceOptionButton.IsEnabled}}" Source="{StaticResource Image/Icon.DropDown.Down}"/>
+								<Image Classes="Button_DropDownIcon" Grid.Column="1" IsVisible="{asXaml:AndBindings {Binding #addSupportedSourceOptionButton.IsChecked}, {Binding #addSupportedSourceOptionButton.IsEnabled}}" Source="{StaticResource Image/Icon.DropDown.Down.Light}"/>
 							</Grid>
 						</ToggleButton>
 					</StackPanel>
@@ -116,7 +116,7 @@
 						<!-- Opening reader script -->
 						<asControls:DialogItem>
 							<WrapPanel VerticalAlignment="Center">
-								<TextBlock Text="{asXaml:StringResource ScriptLogDataSourceProviderEditorDialog.OpeningReaderScript}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource ScriptLogDataSourceProviderEditorDialog.OpeningReaderScript}" asControls:TextElement.Role="Label"/>
 								<Button asControls:DialogElement.ButtonRole="ShowInformation" Command="{x:Static app:Utility.OpenLinkCommand}" CommandParameter="{x:Null}" ToolTip.Tip="{asXaml:StringResource Common.Help}">
 									<Image Classes="Icon" Source="{DynamicResource Image/Icon.Question.Outline}"/>
 								</Button>
@@ -124,13 +124,13 @@
 							<asControls:EnumComboBox EnumType="{x:Type asScripting:ScriptLanguage}" asControls:DialogElement.IsDialogItemInput="True" SelectedItem="{ReflectionBinding #openingReaderScriptEditor.ScriptLanguage, Mode=TwoWay}"/>
 						</asControls:DialogItem>
 						<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
-						<SelectableTextBlock Text="{asXaml:StringResource ScriptLogDataSourceProviderEditorDialog.OpeningReaderScript.Description}" asControls:DialogElement.TextRole="Description"/>
+						<SelectableTextBlock Text="{asXaml:StringResource ScriptLogDataSourceProviderEditorDialog.OpeningReaderScript.Description}" asControls:TextElement.Role="Description"/>
 						<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 						<!-- Reading line script -->
 						<asControls:DialogItem>
 							<WrapPanel VerticalAlignment="Center">
-								<TextBlock Text="{asXaml:StringResource ScriptLogDataSourceProviderEditorDialog.ReadingLineScript}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource ScriptLogDataSourceProviderEditorDialog.ReadingLineScript}" asControls:TextElement.Role="Label"/>
 								<Button asControls:DialogElement.ButtonRole="ShowInformation" Command="{x:Static app:Utility.OpenLinkCommand}" CommandParameter="{x:Null}" ToolTip.Tip="{asXaml:StringResource Common.Help}">
 									<Image Classes="Icon" Source="{DynamicResource Image/Icon.Question.Outline}"/>
 								</Button>
@@ -138,13 +138,13 @@
 							<asControls:EnumComboBox EnumType="{x:Type asScripting:ScriptLanguage}" asControls:DialogElement.IsDialogItemInput="True" SelectedItem="{ReflectionBinding #readingLineScriptEditor.ScriptLanguage, Mode=TwoWay}"/>
 						</asControls:DialogItem>
 						<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
-						<SelectableTextBlock Text="{asXaml:StringResource ScriptLogDataSourceProviderEditorDialog.ReadingLineScript.Description}" asControls:DialogElement.TextRole="Description"/>
+						<SelectableTextBlock Text="{asXaml:StringResource ScriptLogDataSourceProviderEditorDialog.ReadingLineScript.Description}" asControls:TextElement.Role="Description"/>
 						<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 						<!-- Closing reader script -->
 						<asControls:DialogItem>
 							<WrapPanel VerticalAlignment="Center">
-								<TextBlock Text="{asXaml:StringResource ScriptLogDataSourceProviderEditorDialog.ClosingReaderScript}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource ScriptLogDataSourceProviderEditorDialog.ClosingReaderScript}" asControls:TextElement.Role="Label"/>
 								<Button asControls:DialogElement.ButtonRole="ShowInformation" Command="{x:Static app:Utility.OpenLinkCommand}" CommandParameter="{x:Null}" ToolTip.Tip="{asXaml:StringResource Common.Help}">
 									<Image Classes="Icon" Source="{DynamicResource Image/Icon.Question.Outline}"/>
 								</Button>
@@ -152,7 +152,7 @@
 							<asControls:EnumComboBox EnumType="{x:Type asScripting:ScriptLanguage}" asControls:DialogElement.IsDialogItemInput="True" SelectedItem="{ReflectionBinding #closingReaderScriptEditor.ScriptLanguage, Mode=TwoWay}"/>
 						</asControls:DialogItem>
 						<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
-						<SelectableTextBlock Text="{asXaml:StringResource ScriptLogDataSourceProviderEditorDialog.ClosingReaderScript.Description}" asControls:DialogElement.TextRole="Description"/>
+						<SelectableTextBlock Text="{asXaml:StringResource ScriptLogDataSourceProviderEditorDialog.ClosingReaderScript.Description}" asControls:TextElement.Role="Description"/>
 						
 					</StackPanel>
 				</Border>

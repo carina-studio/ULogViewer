@@ -62,32 +62,32 @@
 					<!-- Common -->
 					<ToggleButton Name="commonPanelButton" asControls:ToolbarElement.Role="Button" ToolTip.ShowDelay="0" ToolTip.Tip="{asXaml:StringResource LogProfileEditorDialog.Common}">
 						<Panel>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{DynamicResource Image/Icon.Settings.Outline}"/>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{DynamicResource Image/Icon.Settings.Outline.Light}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{DynamicResource Image/Icon.Settings.Outline}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{DynamicResource Image/Icon.Settings.Outline.Light}"/>
 						</Panel>
 					</ToggleButton>
 					
 					<!-- Log reading -->
 					<ToggleButton Name="logReadingPanelButton" asControls:ToolbarElement.Role="Button" ToolTip.ShowDelay="0" ToolTip.Tip="{asXaml:StringResource LogProfileEditorDialog.LogReading}">
 						<Panel>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{DynamicResource Image/Icon.Import}"/>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{DynamicResource Image/Icon.Import.Light}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{DynamicResource Image/Icon.Import}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{DynamicResource Image/Icon.Import.Light}"/>
 						</Panel>
 					</ToggleButton>
 					
 					<!-- Log displaying -->
 					<ToggleButton Name="logDisplayingPanelButton" asControls:ToolbarElement.Role="Button" ToolTip.ShowDelay="0" ToolTip.Tip="{asXaml:StringResource LogProfileEditorDialog.LogDisplaying}">
 						<Panel>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Screen.Outline}"/>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Screen.Outline.Light}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Screen.Outline}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Screen.Outline.Light}"/>
 						</Panel>
 					</ToggleButton>
 					
 					<!-- Log writing -->
 					<ToggleButton Name="logWritingPanelButton" asControls:ToolbarElement.Role="Button" ToolTip.ShowDelay="0" ToolTip.Tip="{asXaml:StringResource LogProfileEditorDialog.LogWriting}">
 						<Panel>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{DynamicResource Image/Icon.Export}"/>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{DynamicResource Image/Icon.Export.Light}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{DynamicResource Image/Icon.Export}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{DynamicResource Image/Icon.Export.Light}"/>
 						</Panel>
 					</ToggleButton>
 					
@@ -102,34 +102,34 @@
 
 					<!-- Common -->
 					<StackPanel Name="commonPanel">
-						<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.Common}" asControls:DialogElement.TextRole="ItemsGroupHeader"/>
+						<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.Common}" asControls:TextElement.Role="DialogItemsGroupHeader"/>
 						<Border Classes="Dialog_ItemsGroup_Container">
 							<StackPanel>
 						
 								<!-- Name -->
 								<asControls:DialogItem Name="nameItem" ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.Name}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.Name}" asControls:TextElement.Role="Label"/>
 									<TextBox Name="nameTextBox" asControls:DialogElement.IsDialogItemInput="True" MaxLength="256" PropertyChanged="OnEditorControlPropertyChanged" PlaceholderText="{asXaml:StringResource Common.Required}"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Description -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.Description}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.Description}" asControls:TextElement.Role="Label"/>
 									<TextBox Name="descriptionTextBox" asControls:DialogElement.IsDialogItemInput="True" MaxLength="1024" PlaceholderText="{asXaml:StringResource Common.None}"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Icon -->
 								<asControls:DialogItem>
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.Icon}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.Icon}" asControls:TextElement.Role="Label"/>
 									<appControls:LogProfileIconComboBox Name="iconComboBox" IconColor="{Binding #iconColorComboBox.SelectedItem}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Icon color -->
 								<asControls:DialogItem>
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.IconColor}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.IconColor}" asControls:TextElement.Role="Label"/>
 									<appControls:LogProfileIconColorComboBox Name="iconColorComboBox" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
@@ -137,8 +137,8 @@
 								<!-- Is template -->
 								<asControls:DialogItem>
 									<StackPanel>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.IsTemplate}" asControls:DialogElement.TextRole="Label"/>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.IsTemplate.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.IsTemplate}" asControls:TextElement.Role="Label"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.IsTemplate.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 									</StackPanel>
 									<ToggleSwitch Name="isTemplateSwitch" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
@@ -150,7 +150,7 @@
 
 					<!-- Log reading -->
 					<StackPanel Name="logReadingPanel">
-						<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogReading}" asControls:DialogElement.TextRole="ItemsGroupHeader"/>
+						<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogReading}" asControls:TextElement.Role="DialogItemsGroupHeader"/>
 						<Border Classes="Dialog_ItemsGroup_Container">
 							<StackPanel>
 
@@ -159,21 +159,21 @@
 									<asControls:DialogItem>
 										<StackPanel>
 											<WrapPanel>
-												<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.DataSourceProvider}" asControls:DialogElement.TextRole="Label"/>
+												<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.DataSourceProvider}" asControls:TextElement.Role="Label"/>
 												<Button asControls:DialogElement.ButtonRole="ShowInformation" Command="{x:Static app:Utility.OpenLinkCommand}" CommandParameter="{x:Static app:Uris.LogDataSourcesDocument}" ToolTip.Tip="{asXaml:StringResource Common.Help}">
 													<Image Classes="Icon" Source="{DynamicResource Image/Icon.Question.Outline}"/>
 												</Button>
 											</WrapPanel>
 											<TextBlock Name="proVersionOnlyDataSourceProvider" Classes="Dialog_TextBlock_Description_Warning" IsVisible="{asXaml:AndBindings {Binding !#window.IsProVersionActivated}, {Binding #dataSourceProviderComboBox.((appDataSources:ILogDataSourceProvider)SelectedItem).IsProVersionOnly, FallbackValue=False}}" Text="{asXaml:StringResource LogProfileEditorDialog.ProVersionOnly}"/>
-											<TextBlock IsVisible="{asXaml:AndBindings {Binding !#window.IsValidDataSourceOptions}, {Binding !#proVersionOnlyDataSourceProvider.IsVisible}}" Text="{asXaml:StringResource LogProfileEditorDialog.InvalidDataSourceOptions}" asControls:DialogElement.TextRole="ErrorDescriptionBelowLabel"/>
+											<TextBlock IsVisible="{asXaml:AndBindings {Binding !#window.IsValidDataSourceOptions}, {Binding !#proVersionOnlyDataSourceProvider.IsVisible}}" Text="{asXaml:StringResource LogProfileEditorDialog.InvalidDataSourceOptions}" asControls:TextElement.Role="ErrorDescriptionBelowLabel"/>
 										</StackPanel>
 										<ComboBox Name="dataSourceProviderComboBox" HorizontalAlignment="Right" asControls:DialogElement.IsDialogItemInput="True" ItemsPanel="{StaticResource ItemsPanelTemplate/StackPanel}" ItemsSource="{Binding #window.DataSourceProviders}" VerticalAlignment="Center">
 											<ComboBox.ItemTemplate>
 												<DataTemplate x:DataType="appDataSources:ILogDataSourceProvider">
 													<Grid ColumnDefinitions="Auto,Auto,Auto,*">
 														<Panel Classes="ComboBoxItem_Icon">
-															<Image Classes="Icon" IsVisible="{Binding $parent[ComboBoxItem].IsSelected}" Source="{Binding Converter={x:Static appConverters:LogDataSourceProviderIconConverter.Default}, ConverterParameter=Light}"/>
-															<Image Classes="Icon" IsVisible="{Binding !$parent[ComboBoxItem].IsSelected}" Source="{Binding Converter={x:Static appConverters:LogDataSourceProviderIconConverter.Default}}"/>
+															<Image Classes="Icon" IsVisible="{Binding $self.(asControls:SelectionElement.IsLightContentNeeded)}" Source="{Binding Converter={x:Static appConverters:LogDataSourceProviderIconConverter.Default}, ConverterParameter=Light}"/>
+															<Image Classes="Icon" IsVisible="{Binding !$self.(asControls:SelectionElement.IsLightContentNeeded)}" Source="{Binding Converter={x:Static appConverters:LogDataSourceProviderIconConverter.Default}}"/>
 														</Panel>
 														<TextBlock Classes="ComboBoxItem_TextBlock" Text="{Binding DisplayName}" Grid.Column="1"/>
 														<Separator Grid.Column="2" IsVisible="{Binding #proVersionOnly.IsVisible}" asControls:DialogElement.SeparatorType="Small"/>
@@ -209,7 +209,7 @@
 								<!-- Allow multiple files -->
 								<StackPanel Name="allowMultipleFilesPanel" HorizontalAlignment="Stretch" Orientation="Vertical">
 									<asControls:DialogItem ItemSize="Small">
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.AllowMultipleFiles}" asControls:DialogElement.TextRole="Label"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.AllowMultipleFiles}" asControls:TextElement.Role="Label"/>
 										<ToggleSwitch Name="allowMultipleFilesSwitch" asControls:DialogElement.IsDialogItemInput="True"/>
 									</asControls:DialogItem>
 									<Separator asControls:DialogElement.SeparatorType="Item"/>
@@ -218,7 +218,7 @@
 								<!-- Working directory requirement -->
 								<StackPanel HorizontalAlignment="Stretch" IsEnabled="{Binding #window.IsWorkingDirectorySupported}" Orientation="Vertical">
 									<asControls:DialogItem>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.WorkingDirectoryRequirement}" asControls:DialogElement.TextRole="Label"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.WorkingDirectoryRequirement}" asControls:TextElement.Role="Label"/>
 										<asControls:EnumComboBox Name="workingDirPriorityComboBox" EnumType="{x:Type appLogProfiles:LogProfilePropertyRequirement}" asControls:DialogElement.IsDialogItemInput="True"/>
 									</asControls:DialogItem>
 									<Separator asControls:DialogElement.SeparatorType="Item"/>
@@ -227,7 +227,7 @@
 								<!-- Is administrator needed -->
 								<StackPanel Name="isAdminNeededPanel" HorizontalAlignment="Stretch" Orientation="Vertical">
 									<asControls:DialogItem ItemSize="Small">
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.IsAdministratorNeeded}" asControls:DialogElement.TextRole="Label"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.IsAdministratorNeeded}" asControls:TextElement.Role="Label"/>
 										<ToggleSwitch Name="adminNeededSwitch" asControls:DialogElement.IsDialogItemInput="True"/>
 									</asControls:DialogItem>
 									<Separator asControls:DialogElement.SeparatorType="Item"/>
@@ -236,8 +236,8 @@
 								<!-- Is continuous reading -->
 								<asControls:DialogItem>
 									<StackPanel>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.IsContinuousReading}" asControls:DialogElement.TextRole="Label"/>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.IsContinuousReading.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.IsContinuousReading}" asControls:TextElement.Role="Label"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.IsContinuousReading.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 									</StackPanel>
 									<ToggleSwitch Name="continuousReadingSwitch" asControls:DialogElement.IsDialogItemInput="True">
 										<ia:Interaction.Behaviors>
@@ -255,7 +255,7 @@
 
 								<!-- Restart reading delay -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.RestartReadingDelay}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.RestartReadingDelay}" asControls:TextElement.Role="Label"/>
 									<abControls:IntegerTextBox Name="restartReadingDelayTextBox" asControls:DialogElement.IsDialogItemInput="True" IsEnabled="{Binding #continuousReadingSwitch.IsChecked}" IsNullValueAllowed="False" Maximum="3600000" Minimum="0"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
@@ -263,8 +263,8 @@
 								<!-- Raw log level property -->
 								<asControls:DialogItem>
 									<StackPanel>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.RawLogLevelPropertyName}" asControls:DialogElement.TextRole="Label"/>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.RawLogLevelPropertyName.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.RawLogLevelPropertyName}" asControls:TextElement.Role="Label"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.RawLogLevelPropertyName.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 									</StackPanel>
 									<ComboBox Name="rawLogLevelPropertyComboBox" HorizontalAlignment="Right" asControls:DialogElement.IsDialogItemInput="True" ItemsPanel="{StaticResource ItemsPanelTemplate/StackPanel}" ItemsSource="{x:Static appLogs:Log.PropertyNames}">
 										<ComboBox.ItemTemplate>
@@ -282,15 +282,15 @@
 								<!-- Default log level -->
 								<asControls:DialogItem>
 									<StackPanel>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.DefaultLogLevel}" asControls:DialogElement.TextRole="Label"/>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.DefaultLogLevel.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.DefaultLogLevel}" asControls:TextElement.Role="Label"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.DefaultLogLevel.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 									</StackPanel>
 									<ComboBox Name="defaultLogLevelComboBox" asControls:DialogElement.IsDialogItemInput="True" ItemsPanel="{StaticResource ItemsPanelTemplate/StackPanel}" ItemsSource="{Binding #window.LogLevels}">
 										<ComboBox.ItemTemplate>
 											<DataTemplate>
 												<Grid ColumnDefinitions="Auto,*">
 													<Border Classes="ListBoxItem_Icon" 
-													        BorderBrush="{DynamicResource ComboBoxItemForeground}" 
+													        BorderBrush="{Binding $self.(TextElement.Foreground)}" 
 													        BorderThickness="1"
 													        CornerRadius="1"
 													        Padding="1">
@@ -308,16 +308,16 @@
 								<StackPanel Name="logLevelMapForReadingContainer">
 									<asControls:DialogItem>
 										<StackPanel>
-											<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogLevelMapForReading}" asControls:DialogElement.TextRole="Label"/>
-											<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogLevelMapForReading.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+											<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogLevelMapForReading}" asControls:TextElement.Role="Label"/>
+											<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogLevelMapForReading.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 										</StackPanel>
-										<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !#logLevelMapForReadingListBox.IsVisible}" Text="{asXaml:StringResource Common.None}" asControls:DialogElement.TextRole="Default"/>
+										<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !#logLevelMapForReadingListBox.IsVisible}" Text="{asXaml:StringResource Common.None}" asControls:TextElement.Role="DialogBody"/>
 									</asControls:DialogItem>
 									<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
 									<asControls:ListBox Name="logLevelMapForReadingListBox" DoubleClickOnItem="OnListBoxDoubleClickOnItem" asControls:DialogElement.IsDialogItemInput="True" IsVisible="{Binding #window.LogLevelMapEntriesForReading.Count}" ItemsSource="{Binding #window.LogLevelMapEntriesForReading}" LostFocus="OnListBoxLostFocus" SelectionChanged="OnListBoxSelectionChanged">
 										<asControls:ListBox.ItemTemplate>
 											<DataTemplate x:DataType="{x:Type sysCollections:KeyValuePair, x:TypeArguments='x:String, appLogs:LogLevel'}">
-												<Grid ColumnDefinitions="*,*">
+												<Grid Name="itemRoot" ColumnDefinitions="*,*">
 													<TextBlock Classes="ListBoxItem_TextBlock" Text="{Binding Key}"/>
 													<Border Classes="InPlaceAction_Reserved"/>
 													<DockPanel Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
@@ -325,21 +325,21 @@
 															<Button Classes="InPlaceAction_Button" Command="{Binding #window.RemoveLogLevelMapEntryCommand}" CommandParameter="{Binding $parent[ListBoxItem].DataContext}" ToolTip.Tip="{asXaml:StringResource Common.Delete}">
 																<asControls:Image Classes="InPlaceAction_Icon">
 																	<DrawingImage>
-																		<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
+																		<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
 																	</DrawingImage>
 																</asControls:Image>
 															</Button>
 															<Button Classes="InPlaceAction_Button" Command="{Binding #window.EditLogLevelMapEntryForReadingCommand}" CommandParameter="{Binding $parent[ListBoxItem].DataContext}" ToolTip.Tip="{asXaml:StringResource Common.Edit}">
 																<asControls:Image Classes="InPlaceAction_Icon">
 																	<DrawingImage>
-																		<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
+																		<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
 																	</DrawingImage>
 																</asControls:Image>
 															</Button>
 														</StackPanel>
 														<Grid ColumnDefinitions="Auto,*">
 															<Border Classes="ListBoxItem_Icon" 
-															        BorderBrush="{DynamicResource ComboBoxItemForeground}" 
+															        BorderBrush="{Binding $self.(TextElement.Foreground)}" 
 															        BorderThickness="1"
 															        CornerRadius="1"
 															        Padding="1">
@@ -362,20 +362,20 @@
 									<asControls:DialogItem>
 										<StackPanel>
 											<WrapPanel>
-												<TextBlock Name="logPatternsTextBlock" Text="{asXaml:StringResource LogProfileEditorDialog.LogPatterns}" asControls:DialogElement.TextRole="Label"/>
+												<TextBlock Name="logPatternsTextBlock" Text="{asXaml:StringResource LogProfileEditorDialog.LogPatterns}" asControls:TextElement.Role="Label"/>
 												<Button asControls:DialogElement.ButtonRole="ShowInformation" Command="{x:Static app:Utility.OpenLinkCommand}" CommandParameter="{x:Static app:Uris.LogPatternsDocument}" ToolTip.Tip="{asXaml:StringResource Common.Help}">
 													<Image Classes="Icon" Source="{DynamicResource Image/Icon.Question.Outline}"/>
 												</Button>
 											</WrapPanel>
-											<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogPatterns.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+											<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogPatterns.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 										</StackPanel>
-										<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !#logPatternListBox.IsVisible}" Text="{asXaml:StringResource Common.None}" asControls:DialogElement.TextRole="Default"/>
+										<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !#logPatternListBox.IsVisible}" Text="{asXaml:StringResource Common.None}" asControls:TextElement.Role="DialogBody"/>
 									</asControls:DialogItem>
 									<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
 									<asControls:ListBox Name="logPatternListBox" DoubleClickOnItem="OnListBoxDoubleClickOnItem" asControls:DialogElement.IsDialogItemInput="True" Grid.IsSharedSizeScope="True" IsVisible="{Binding #window.LogPatterns.Count}" ItemsPanel="{StaticResource ItemsPanelTemplate/StackPanel}" ItemsSource="{Binding #window.LogPatterns}" LostFocus="OnListBoxLostFocus" SelectionChanged="OnListBoxSelectionChanged">
                             			<asControls:ListBox.ItemTemplate>
                             				<DataTemplate DataType="{x:Type appLogs:LogPattern}">
-                            					<Grid RowDefinitions="Auto,*">
+                            					<Grid Name="itemRoot" RowDefinitions="Auto,*">
 			                                        <Grid.ColumnDefinitions>
 				                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Icon1"/>
 				                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Icon2"/>
@@ -384,12 +384,12 @@
 			                                        </Grid.ColumnDefinitions>
 						                            <Image Classes="ListBoxItem_Icon" IsVisible="{Binding IsRepeatable}">
 							                            <DrawingImage>
-								                            <GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Repeatable}"/>
+								                            <GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Repeatable}"/>
 							                            </DrawingImage>
 						                            </Image>
 						                            <Image Classes="ListBoxItem_Icon" Grid.Column="1" IsVisible="{Binding IsSkippable}">
 							                            <DrawingImage>
-								                            <GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Skippable}"/>
+								                            <GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Skippable}"/>
 							                            </DrawingImage>
 						                            </Image>
 			                                        <asControls:SyntaxHighlightingTextBlock DefinitionSet="{Binding #window.RegexSyntaxHighlightingDefinitionSet}" FontFamily="{Binding PatternFontFamily, Source={x:Static appControls:ControlFonts.Default}}" Grid.Column="2" Text="{Binding Regex}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
@@ -399,21 +399,21 @@
                             							<Button Classes="InPlaceAction_Button" Command="{Binding #window.RemoveLogPatternCommand}" CommandParameter="{Binding $parent[ListBoxItem]}" ToolTip.Tip="{asXaml:StringResource Common.Delete}">
                             								<asControls:Image Classes="InPlaceAction_Icon">
                             									<DrawingImage>
-                            										<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
+                            										<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
                             									</DrawingImage>
                             								</asControls:Image>
                             							</Button>
                             							<Button Classes="InPlaceAction_Button" Command="{Binding #window.CopyLogPattern}" CommandParameter="{Binding $parent[ListBoxItem].DataContext}" ToolTip.Tip="{asXaml:StringResource Common.Copy}">
                             								<asControls:Image Classes="InPlaceAction_Icon">
                             									<DrawingImage>
-                            										<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Copy.Outline}"/>
+                            										<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Copy.Outline}"/>
                             									</DrawingImage>
                             								</asControls:Image>
                             							</Button>
                             							<Button Classes="InPlaceAction_Button" Command="{Binding #window.EditLogPatternCommand}" CommandParameter="{Binding $parent[ListBoxItem]}" ToolTip.Tip="{asXaml:StringResource Common.Edit}">
                             								<asControls:Image Classes="InPlaceAction_Icon">
                             									<DrawingImage>
-                            										<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
+                            										<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
                             									</DrawingImage>
                             								</asControls:Image>
                             							</Button>
@@ -430,7 +430,7 @@
 								<!-- Log pattern matching mode -->
 								<asControls:DialogItem>
 									<WrapPanel VerticalAlignment="Center">
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogPatternMatchingMode}" asControls:DialogElement.TextRole="Label"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogPatternMatchingMode}" asControls:TextElement.Role="Label"/>
 										<Button asControls:DialogElement.ButtonRole="ShowInformation" Command="{x:Static app:Utility.OpenLinkCommand}" CommandParameter="{x:Static app:Uris.LogPatternMatchingModeDocument}" ToolTip.Tip="{asXaml:StringResource Common.Help}">
 											<Image Classes="Icon" Source="{DynamicResource Image/Icon.Question.Outline}"/>
 										</Button>
@@ -441,29 +441,29 @@
 
 								<!-- Log string encoding for reading -->
 								<asControls:DialogItem>
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogStringEncodingForReading}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogStringEncodingForReading}" asControls:TextElement.Role="Label"/>
 									<asControls:EnumComboBox Name="logStringEncodingForReadingComboBox" EnumType="{x:Type appLogs:LogStringEncoding}" HorizontalAlignment="Right" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Timestamp encoding for reading -->
 								<asControls:DialogItem>
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimestampEncodingForReading}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimestampEncodingForReading}" asControls:TextElement.Role="Label"/>
 									<asControls:EnumComboBox Name="timestampEncodingForReadingComboBox" EnumType="{x:Type appLogs:LogTimestampEncoding}" HorizontalAlignment="Right" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 								
 								<!-- Timestamp culture info for reading -->
 								<asControls:DialogItem>
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimestampCultureInfoForReading}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimestampCultureInfoForReading}" asControls:TextElement.Role="Label"/>
 									<appControls:CultureInfoComboBox Name="timestampCultureInfoForReadingComboBox" HorizontalAlignment="Right" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Timestamp format for reading -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimestampFormatsForReading}" asControls:DialogElement.TextRole="Label"/>
-									<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !#timestampFormatsForReadingListBox.IsVisible}" Text="{asXaml:StringResource Common.None}" asControls:DialogElement.TextRole="Default"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimestampFormatsForReading}" asControls:TextElement.Role="Label"/>
+									<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !#timestampFormatsForReadingListBox.IsVisible}" Text="{asXaml:StringResource Common.None}" asControls:TextElement.Role="DialogBody"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
 								<StackPanel>
@@ -478,21 +478,21 @@
 									<asControls:ListBox Name="timestampFormatsForReadingListBox" DoubleClickOnItem="OnListBoxDoubleClickOnItem" asControls:DialogElement.IsDialogItemInput="True" IsVisible="{Binding #window.TimestampFormatsForReading.Count}" ItemsSource="{Binding #window.TimestampFormatsForReading}" LostFocus="OnListBoxLostFocus" SelectionChanged="OnListBoxSelectionChanged">
 										<asControls:ListBox.ItemTemplate>
 											<DataTemplate>
-												<Grid ColumnDefinitions="*,Auto">
+												<Grid Name="itemRoot" ColumnDefinitions="*,Auto">
 													<asControls:SyntaxHighlightingTextBlock DefinitionSet="{Binding #window.DateTimeFormatSyntaxHighlightingDefinitionSet}" FontFamily="{Binding PatternFontFamily, Source={x:Static appControls:ControlFonts.Default}}" Text="{Binding}" TextTrimming="CharacterEllipsis"/>
 													<Border Classes="InPlaceAction_Reserved"/>
 													<StackPanel Grid.Column="1" IsVisible="{Binding $parent[ListBoxItem].IsPointerOver}" Orientation="Horizontal">
 														<Button Classes="InPlaceAction_Button" Command="{Binding #window.RemoveTimestampFormatForReadingCommand}" CommandParameter="{Binding $parent[ListBoxItem]}" ToolTip.Tip="{asXaml:StringResource Common.Delete}">
 															<asControls:Image Classes="InPlaceAction_Icon">
 																<DrawingImage>
-																	<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
+																	<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
 																</DrawingImage>
 															</asControls:Image>
 														</Button>
 														<Button Classes="InPlaceAction_Button" Command="{Binding #window.EditTimestampFormatForReadingCommand}" CommandParameter="{Binding $parent[ListBoxItem]}" ToolTip.Tip="{asXaml:StringResource Common.Edit}">
 															<asControls:Image Classes="InPlaceAction_Icon">
 																<DrawingImage>
-																	<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
+																	<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
 																</DrawingImage>
 															</asControls:Image>
 														</Button>
@@ -509,8 +509,8 @@
 								<!-- Time span encoding for reading -->
 								<asControls:DialogItem>
 									<StackPanel>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimeSpanEncodingForReading}" asControls:DialogElement.TextRole="Label"/>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimeSpanEncodingForReading.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimeSpanEncodingForReading}" asControls:TextElement.Role="Label"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimeSpanEncodingForReading.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 									</StackPanel>
 									<asControls:EnumComboBox Name="timeSpanEncodingForReadingComboBox" EnumType="{x:Type appLogs:LogTimeSpanEncoding}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
@@ -518,15 +518,15 @@
 								
 								<!-- Time span culture info for reading -->
 								<asControls:DialogItem>
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimeSpanCultureInfoForReading}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimeSpanCultureInfoForReading}" asControls:TextElement.Role="Label"/>
 									<appControls:CultureInfoComboBox Name="timeSpanCultureInfoForReadingComboBox" HorizontalAlignment="Right" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Time span format for reading -->
 								<asControls:DialogItem ItemSize="Small">
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimeSpanFormatsForReading}" asControls:DialogElement.TextRole="Label"/>
-									<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !#timeSpanFormatsForReadingListBox.IsVisible}" Text="{asXaml:StringResource Common.None}" asControls:DialogElement.TextRole="Default"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimeSpanFormatsForReading}" asControls:TextElement.Role="Label"/>
+									<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !#timeSpanFormatsForReadingListBox.IsVisible}" Text="{asXaml:StringResource Common.None}" asControls:TextElement.Role="DialogBody"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
 								<StackPanel>
@@ -541,21 +541,21 @@
 									<asControls:ListBox Name="timeSpanFormatsForReadingListBox" DoubleClickOnItem="OnListBoxDoubleClickOnItem" asControls:DialogElement.IsDialogItemInput="True" IsVisible="{Binding #window.TimeSpanFormatsForReading.Count}" ItemsSource="{Binding #window.TimeSpanFormatsForReading}" LostFocus="OnListBoxLostFocus" SelectionChanged="OnListBoxSelectionChanged">
 										<asControls:ListBox.ItemTemplate>
 											<DataTemplate>
-												<Grid ColumnDefinitions="*,Auto">
+												<Grid Name="itemRoot" ColumnDefinitions="*,Auto">
 													<asControls:SyntaxHighlightingTextBlock DefinitionSet="{Binding #window.TimeSpanFormatSyntaxHighlightingDefinitionSet}" FontFamily="{Binding PatternFontFamily, Source={x:Static appControls:ControlFonts.Default}}" Text="{Binding}" TextTrimming="CharacterEllipsis"/>
 													<Border Classes="InPlaceAction_Reserved"/>
 													<StackPanel Grid.Column="1" IsVisible="{Binding $parent[ListBoxItem].IsPointerOver}" Orientation="Horizontal">
 														<Button Classes="InPlaceAction_Button" Command="{Binding #window.RemoveTimeSpanFormatForReadingCommand}" CommandParameter="{Binding $parent[ListBoxItem]}" ToolTip.Tip="{asXaml:StringResource Common.Delete}">
 															<asControls:Image Classes="InPlaceAction_Icon">
 																<DrawingImage>
-																	<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
+																	<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
 																</DrawingImage>
 															</asControls:Image>
 														</Button>
 														<Button Classes="InPlaceAction_Button" Command="{Binding #window.EditTimeSpanFormatForReadingCommand}" CommandParameter="{Binding $parent[ListBoxItem]}" ToolTip.Tip="{asXaml:StringResource Common.Edit}">
 															<asControls:Image Classes="InPlaceAction_Icon">
 																<DrawingImage>
-																	<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
+																	<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
 																</DrawingImage>
 															</asControls:Image>
 														</Button>
@@ -575,7 +575,7 @@
 
 					<!-- Log displaying -->
 					<StackPanel Name="logDisplayingPanel">
-						<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogDisplaying}" asControls:DialogElement.TextRole="ItemsGroupHeader"/>
+						<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogDisplaying}" asControls:TextElement.Role="DialogItemsGroupHeader"/>
 						<Border Classes="Dialog_ItemsGroup_Container">
 							<StackPanel>
 						
@@ -583,16 +583,16 @@
 								<StackPanel Name="visibleLogPropertiesContainer">
 									<asControls:DialogItem>
 										<StackPanel>
-											<TextBlock Name="visiblePropertiesTextBlock" Text="{asXaml:StringResource LogProfileEditorDialog.VisibleLogProperties}" asControls:DialogElement.TextRole="Label"/>
-											<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.VisibleLogProperties.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+											<TextBlock Name="visiblePropertiesTextBlock" Text="{asXaml:StringResource LogProfileEditorDialog.VisibleLogProperties}" asControls:TextElement.Role="Label"/>
+											<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.VisibleLogProperties.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 										</StackPanel>
-										<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !#visibleLogPropertyListBox.IsVisible}" Text="{asXaml:StringResource Common.None}" asControls:DialogElement.TextRole="Default"/>
+										<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !#visibleLogPropertyListBox.IsVisible}" Text="{asXaml:StringResource Common.None}" asControls:TextElement.Role="DialogBody"/>
 									</asControls:DialogItem>
 									<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
 									<asControls:ListBox Name="visibleLogPropertyListBox" DoubleClickOnItem="OnListBoxDoubleClickOnItem" asControls:DialogElement.IsDialogItemInput="True" Grid.IsSharedSizeScope="True" IsVisible="{Binding #window.VisibleLogProperties.Count}" ItemsSource="{Binding #window.VisibleLogProperties}" ItemsPanel="{StaticResource ItemsPanelTemplate/StackPanel}" LostFocus="OnListBoxLostFocus" SelectionChanged="OnListBoxSelectionChanged">
 										<asControls:ListBox.ItemTemplate>
 											<DataTemplate DataType="{x:Type appLogProfiles:LogProperty}">
-												<Grid>
+												<Grid Name="itemRoot">
 													<Grid.ColumnDefinitions>
 														<ColumnDefinition Width="Auto" SharedSizeGroup="DisplayName"/>
 														<ColumnDefinition Width="Auto" SharedSizeGroup="Name"/>
@@ -612,14 +612,14 @@
 														<Button Classes="InPlaceAction_Button" Command="{Binding #window.RemoveVisibleLogPropertyCommand}" CommandParameter="{Binding $parent[ListBoxItem]}" ToolTip.Tip="{asXaml:StringResource Common.Delete}">
 															<asControls:Image Classes="InPlaceAction_Icon">
 																<DrawingImage>
-																	<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
+																	<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
 																</DrawingImage>
 															</asControls:Image>
 														</Button>
 														<Button Classes="InPlaceAction_Button" Command="{Binding #window.EditVisibleLogPropertyCommand}" CommandParameter="{Binding $parent[ListBoxItem]}" ToolTip.Tip="{asXaml:StringResource Common.Edit}">
 															<asControls:Image Classes="InPlaceAction_Icon">
 																<DrawingImage>
-																	<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
+																	<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
 																</DrawingImage>
 															</asControls:Image>
 														</Button>
@@ -636,7 +636,7 @@
 								<!-- Timestamp format for displaying -->
 								<asControls:DialogItem ItemSize="Small">
 									<WrapPanel VerticalAlignment="Center">
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimestampFormatForDisplaying}" asControls:DialogElement.TextRole="Label"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimestampFormatForDisplaying}" asControls:TextElement.Role="Label"/>
 										<Button asControls:DialogElement.ButtonRole="ShowInformation" Command="{x:Static app:Utility.OpenLinkCommand}" CommandParameter="{x:Static app:Uris.DateTimeFormatReference}" ToolTip.Tip="{asXaml:StringResource LogProfileEditorDialog.FormatDescription}">
 											<Image Classes="Icon" Source="{DynamicResource Image/Icon.Question.Outline}"/>
 										</Button>
@@ -648,7 +648,7 @@
 								<!-- Time span format for displaying -->
 								<asControls:DialogItem ItemSize="Small">
 									<WrapPanel VerticalAlignment="Center">
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimeSpanFormatForDisplaying}" asControls:DialogElement.TextRole="Label"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimeSpanFormatForDisplaying}" asControls:TextElement.Role="Label"/>
 										<Button asControls:DialogElement.ButtonRole="ShowInformation" Command="{x:Static app:Utility.OpenLinkCommand}" CommandParameter="{x:Static app:Uris.TimeSpanFormatReference}" ToolTip.Tip="{asXaml:StringResource LogProfileEditorDialog.FormatDescription}">
 											<Image Classes="Icon" Source="{DynamicResource Image/Icon.Question.Outline}"/>
 										</Button>
@@ -660,8 +660,8 @@
 								<!-- Color indicator -->
 								<asControls:DialogItem>
 									<StackPanel>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.ColorIndicator}" asControls:DialogElement.TextRole="Label"/>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.ColorIndicator.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.ColorIndicator}" asControls:TextElement.Role="Label"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.ColorIndicator.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 									</StackPanel>
 									<asControls:EnumComboBox Name="colorIndicatorComboBox" EnumType="{x:Type appLogProfiles:LogColorIndicator}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
@@ -669,21 +669,21 @@
 
 								<!-- Sort key -->
 								<asControls:DialogItem>
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.SortKey}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.SortKey}" asControls:TextElement.Role="Label"/>
 									<asControls:EnumComboBox Name="sortKeyComboBox" EnumType="{x:Type appLogProfiles:LogSortKey}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Sort direction -->
 								<asControls:DialogItem>
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.SortDirection}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.SortDirection}" asControls:TextElement.Role="Label"/>
 									<asControls:EnumComboBox Name="sortDirectionComboBox" EnumType="{x:Type app:SortDirection}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 								<!-- Timestamp category granularity -->
 								<asControls:DialogItem>
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimestampCategoryGranularity}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimestampCategoryGranularity}" asControls:TextElement.Role="Label"/>
 									<asControls:EnumComboBox Name="timestampCategoryGranularityComboBox" EnumType="{x:Type appCategorizing:TimestampDisplayableLogCategoryGranularity}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 
@@ -694,37 +694,37 @@
 
 					<!-- Log writing -->
 					<StackPanel Name="logWritingPanel">
-						<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogWriting}" asControls:DialogElement.TextRole="ItemsGroupHeader"/>
+						<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogWriting}" asControls:TextElement.Role="DialogItemsGroupHeader"/>
 						<Border Classes="Dialog_ItemsGroup_Container">
 							<StackPanel>
 						
 								<!-- Log writing formats -->
 								<asControls:DialogItem>
 									<StackPanel>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogWritingFormats}" asControls:DialogElement.TextRole="Label"/>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogWritingFormats.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogWritingFormats}" asControls:TextElement.Role="Label"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogWritingFormats.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 									</StackPanel>
-									<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !#logWritingFormatListBox.IsVisible}" Text="{asXaml:StringResource Common.None}" asControls:DialogElement.TextRole="Default"/>
+									<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !#logWritingFormatListBox.IsVisible}" Text="{asXaml:StringResource Common.None}" asControls:TextElement.Role="DialogBody"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
 								<asControls:ListBox Name="logWritingFormatListBox" DoubleClickOnItem="OnListBoxDoubleClickOnItem" asControls:DialogElement.IsDialogItemInput="True" IsVisible="{Binding #window.LogWritingFormats.Count}" ItemsSource="{Binding #window.LogWritingFormats}" LostFocus="OnListBoxLostFocus" SelectionChanged="OnListBoxSelectionChanged">
 									<asControls:ListBox.ItemTemplate>
 										<DataTemplate>
-											<Grid ColumnDefinitions="*,Auto">
+											<Grid Name="itemRoot" ColumnDefinitions="*,Auto">
 												<asControls:SyntaxHighlightingTextBlock DefinitionSet="{Binding #window.LogWritingFormatSyntaxHighlightingDefinitionSet}" FontFamily="{Binding PatternFontFamily, Source={x:Static appControls:ControlFonts.Default}}" Text="{Binding}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
 												<Border Classes="InPlaceAction_Reserved"/>
 												<StackPanel Grid.Column="1" IsVisible="{Binding $parent[ListBoxItem].IsPointerOver}" Orientation="Horizontal">
 													<Button Classes="InPlaceAction_Button" Command="{Binding #window.RemoveLogWritingFormatCommand}" CommandParameter="{Binding $parent[ListBoxItem]}" ToolTip.Tip="{asXaml:StringResource Common.Delete}">
 														<asControls:Image Classes="InPlaceAction_Icon">
 															<DrawingImage>
-																<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
+																<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
 															</DrawingImage>
 														</asControls:Image>
 													</Button>
 													<Button Classes="InPlaceAction_Button" Command="{Binding #window.EditLogWritingFormatCommand}" CommandParameter="{Binding $parent[ListBoxItem]}" ToolTip.Tip="{asXaml:StringResource Common.Edit}">
 														<asControls:Image Classes="InPlaceAction_Icon">
 															<DrawingImage>
-																<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
+																<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
 															</DrawingImage>
 														</asControls:Image>
 													</Button>
@@ -740,19 +740,19 @@
 								<!-- Log level map -->
 								<asControls:DialogItem>
 									<StackPanel>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogLevelMapForWriting}" asControls:DialogElement.TextRole="Label"/>
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogLevelMapForWriting.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogLevelMapForWriting}" asControls:TextElement.Role="Label"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogLevelMapForWriting.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 									</StackPanel>
-									<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !#logLevelMapForWritingListBox.IsVisible}" Text="{asXaml:StringResource Common.None}" asControls:DialogElement.TextRole="Default"/>
+									<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !#logLevelMapForWritingListBox.IsVisible}" Text="{asXaml:StringResource Common.None}" asControls:TextElement.Role="DialogBody"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
 								<asControls:ListBox Name="logLevelMapForWritingListBox" DoubleClickOnItem="OnListBoxDoubleClickOnItem" asControls:DialogElement.IsDialogItemInput="True" IsVisible="{Binding #window.LogLevelMapEntriesForWriting.Count}" ItemsSource="{Binding #window.LogLevelMapEntriesForWriting}" LostFocus="OnListBoxLostFocus" SelectionChanged="OnListBoxSelectionChanged">
 									<asControls:ListBox.ItemTemplate>
 										<DataTemplate x:DataType="{x:Type sysCollections:KeyValuePair, x:TypeArguments='appLogs:LogLevel, x:String'}">
-											<Grid ColumnDefinitions="*,*">
+											<Grid Name="itemRoot" ColumnDefinitions="*,*">
 												<Grid ColumnDefinitions="Auto,*">
 													<Border Classes="ListBoxItem_Icon" 
-													        BorderBrush="{DynamicResource ComboBoxItemForeground}" 
+													        BorderBrush="{Binding $self.(TextElement.Foreground)}" 
 													        BorderThickness="1"
 													        CornerRadius="1"
 													        Padding="1">
@@ -766,14 +766,14 @@
 														<Button Classes="InPlaceAction_Button" Command="{Binding #window.RemoveLogLevelMapEntryCommand}" CommandParameter="{Binding $parent[ListBoxItem].DataContext}" ToolTip.Tip="{asXaml:StringResource Common.Delete}">
 															<asControls:Image Classes="InPlaceAction_Icon">
 																<DrawingImage>
-																	<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
+																	<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
 																</DrawingImage>
 															</asControls:Image>
 														</Button>
 														<Button Classes="InPlaceAction_Button" Command="{Binding #window.EditLogLevelMapEntryForWritingCommand}" CommandParameter="{Binding $parent[ListBoxItem].DataContext}" ToolTip.Tip="{asXaml:StringResource Common.Edit}">
 															<asControls:Image Classes="InPlaceAction_Icon">
 																<DrawingImage>
-																	<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
+																	<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
 																</DrawingImage>
 															</asControls:Image>
 														</Button>
@@ -790,14 +790,14 @@
 
 								<!-- Log string format for writing -->
 								<asControls:DialogItem>
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogStringEncodingForWriting}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.LogStringEncodingForWriting}" asControls:TextElement.Role="Label"/>
 									<asControls:EnumComboBox Name="logStringEncodingForWritingComboBox"  EnumType="{x:Type appLogs:LogStringEncoding}" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
 								
 								<!-- Timestamp culture info for writing -->
 								<asControls:DialogItem>
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimestampCultureInfoForWriting}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimestampCultureInfoForWriting}" asControls:TextElement.Role="Label"/>
 									<appControls:CultureInfoComboBox Name="timestampCultureInfoForWritingComboBox" HorizontalAlignment="Right" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
@@ -805,7 +805,7 @@
 								<!-- Timestamp format for writing -->
 								<asControls:DialogItem ItemSize="Small">
 									<WrapPanel VerticalAlignment="Center">
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimestampFormatForWriting}" asControls:DialogElement.TextRole="Label"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimestampFormatForWriting}" asControls:TextElement.Role="Label"/>
 										<Button asControls:DialogElement.ButtonRole="ShowInformation" Command="{x:Static app:Utility.OpenLinkCommand}" CommandParameter="{x:Static app:Uris.DateTimeFormatReference}" ToolTip.Tip="{asXaml:StringResource LogProfileEditorDialog.FormatDescription}">
 											<Image Classes="Icon" Source="{DynamicResource Image/Icon.Question.Outline}"/>
 										</Button>
@@ -816,7 +816,7 @@
 								
 								<!-- Time span culture info for writing -->
 								<asControls:DialogItem>
-									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimeSpanCultureInfoForWriting}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimeSpanCultureInfoForWriting}" asControls:TextElement.Role="Label"/>
 									<appControls:CultureInfoComboBox Name="timeSpanCultureInfoForWritingComboBox" HorizontalAlignment="Right" asControls:DialogElement.IsDialogItemInput="True"/>
 								</asControls:DialogItem>
 								<Separator asControls:DialogElement.SeparatorType="Item"/>
@@ -824,7 +824,7 @@
 								<!-- Time span format for writing -->
 								<asControls:DialogItem ItemSize="Small">
 									<WrapPanel VerticalAlignment="Center">
-										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimeSpanFormatForWriting}" asControls:DialogElement.TextRole="Label"/>
+										<TextBlock Text="{asXaml:StringResource LogProfileEditorDialog.TimeSpanFormatForWriting}" asControls:TextElement.Role="Label"/>
 										<Button asControls:DialogElement.ButtonRole="ShowInformation" Command="{x:Static app:Utility.OpenLinkCommand}" CommandParameter="{x:Static app:Uris.TimeSpanFormatReference}" ToolTip.Tip="{asXaml:StringResource LogProfileEditorDialog.FormatDescription}">
 											<Image Classes="Icon" Source="{DynamicResource Image/Icon.Question.Outline}"/>
 										</Button>

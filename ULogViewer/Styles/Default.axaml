@@ -1,5 +1,6 @@
 ﻿<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:asControls="using:CarinaStudio.AppSuite.Controls">
 
 	<!-- Resources -->
 	<Styles.Resources>
@@ -415,6 +416,9 @@
 		<Setter Property="CornerRadius" Value="{DynamicResource CornerRadius/LogProfileSelectionDialog.Label}"/>
 		<Setter Property="Margin" Value="{DynamicResource Thickness/LogProfileSelectionDialog.LogProfile.Label.Margin}"/>
 		<Setter Property="Padding" Value="{DynamicResource Thickness/LogProfileSelectionDialog.LogProfile.Label.Padding}"/>
+	</Style>
+	<Style Selector="Border.LogProfileSelectionDialog_LogProfile_Label[(asControls|SelectionElement.IsLightContentNeeded)=True], Border.LogProfileSelectionDialog_LogProfile_Label_Pro[(asControls|SelectionElement.IsLightContentNeeded)=True]">
+		<Setter Property="BorderBrush" Value="{DynamicResource Brush/Selection.Foreground}"/>
 	</Style>
 	<Style Selector="TextBlock.LogProfileSelectionDialog_LogProfile_Label">
 		<Setter Property="FontSize" Value="{DynamicResource Double/LogProfileSelectionDialog.LogProfile.Label.FontSize}"/>

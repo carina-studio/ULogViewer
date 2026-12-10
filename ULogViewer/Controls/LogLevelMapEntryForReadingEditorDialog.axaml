@@ -28,14 +28,14 @@
 		<StackPanel Classes="Dialog_ContentPanel">
 
 			<!-- Text -->
-			<TextBlock Text="{DynamicResource String/LogLevelMapEntryEditor.Reading.Text}" asControls:DialogElement.TextRole="LabelAboveInputControl"/>
+			<TextBlock Text="{DynamicResource String/LogLevelMapEntryEditor.Reading.Text}" asControls:TextElement.Role="LabelAboveInputControl"/>
 			<TextBox Name="textBox" Classes="Dialog_TextBox" MaxLength="256" PropertyChanged="OnTextBoxPropertyChanged"/>
 			<Separator asControls:DialogElement.SeparatorType="Small"/>
-			<TextBlock Text="{asXaml:StringResource LogLevelMapEntryEditor.Reading.Text.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+			<TextBlock Text="{asXaml:StringResource LogLevelMapEntryEditor.Reading.Text.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 			<Separator asControls:DialogElement.SeparatorType="Default"/>
 
 			<!-- Log level -->
-			<TextBlock Text="{DynamicResource String/LogLevelMapEntryEditor.Reading.LogLevel}" asControls:DialogElement.TextRole="LabelAboveInputControl"/>
+			<TextBlock Text="{DynamicResource String/LogLevelMapEntryEditor.Reading.LogLevel}" asControls:TextElement.Role="LabelAboveInputControl"/>
 			<ComboBox Name="logLevelComboBox" Classes="Dialog_ComboBox">
 				<appLogs:LogLevel>Info</appLogs:LogLevel>
 				<appLogs:LogLevel>Success</appLogs:LogLevel>
@@ -50,7 +50,7 @@
 					<DataTemplate>
 						<Grid ColumnDefinitions="Auto,*">
 							<Border Classes="ListBoxItem_Icon" 
-							        BorderBrush="{DynamicResource ComboBoxItemForeground}" 
+							        BorderBrush="{Binding $self.(TextElement.Foreground)}" 
 							        BorderThickness="1"
 							        CornerRadius="1"
 							        Padding="1">

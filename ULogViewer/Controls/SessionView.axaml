@@ -364,7 +364,7 @@
 					<Image Classes="MenuItem_Icon" Source="{DynamicResource Image/Icon.Information.Outline}"/>
 				</MenuItem.Icon>
 				<MenuItem.Header>
-					<TextBlock FontSize="{StaticResource Double/Dialog.TextBlock.FontSize.Description}" Text="{asXaml:StringResource SessionView.LogLevelFilters.Description.ProVersion}"/>
+					<TextBlock FontSize="{StaticResource Double/TextBlock.FontSize.Description}" Text="{asXaml:StringResource SessionView.LogLevelFilters.Description.ProVersion}"/>
 				</MenuItem.Header>
 			</MenuItem>
 		</ContextMenu>
@@ -592,12 +592,18 @@
 		</Style>
 		<Style Selector="ListBox.Log > ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
 			<Setter Property="Background" Value="{DynamicResource Brush/SessionView.LogListBox.Item.Background.Selected}"/>
+			<Setter Property="Foreground" Value="{DynamicResource SystemControlHighlightAltBaseHighBrush}"/>
+			<Setter Property="asControls:SelectionElement.IsLightContentNeeded" Value="False"/>
 		</Style>
 		<Style Selector="ListBox.Log > ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
 			<Setter Property="Background" Value="{DynamicResource Brush/SessionView.LogListBox.Item.Background.Selected.PointerOver}"/>
+			<Setter Property="Foreground" Value="{DynamicResource SystemControlHighlightAltBaseHighBrush}"/>
+			<Setter Property="asControls:SelectionElement.IsLightContentNeeded" Value="False"/>
 		</Style>
 		<Style Selector="ListBox.Log > ListBoxItem:selected:pressed /template/ ContentPresenter#PART_ContentPresenter">
 			<Setter Property="Background" Value="{DynamicResource Brush/SessionView.LogListBox.Item.Background.Pressed}"/>
+			<Setter Property="Foreground" Value="{DynamicResource SystemControlHighlightAltBaseHighBrush}"/>
+			<Setter Property="asControls:SelectionElement.IsLightContentNeeded" Value="False"/>
 		</Style>
 		<Style Selector=":is(Window)[IsActive=False] ListBox.Log > ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
 			<Setter Property="Background" Value="{DynamicResource Brush/SessionView.LogListBox.Item.Background.Selected.WindowInactive}"/>
@@ -779,8 +785,8 @@
 								</iaCore:DataTriggerBehavior>
 							</ia:Interaction.Behaviors>
 							<Panel>
-								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.Save.Outline}" IsVisible="{Binding !$parent[ToggleButton].IsChecked}"/>
-								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.Save.Outline.Light}" IsVisible="{Binding $parent[ToggleButton].IsChecked}"/>
+								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.Save.Outline}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.Save.Outline.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
 							</Panel>
 						</ToggleButton>
 
@@ -865,7 +871,7 @@
 								</Grid.ColumnDefinitions>
 								<Image Opacity="0" Source="{StaticResource Image/Icon.Information}"/> <!-- To reserve space -->
 								<Border Classes="Icon" 
-								        BorderBrush="{DynamicResource ComboBoxItemForeground}"
+								        BorderBrush="{Binding $self.(TextElement.Foreground)}"
 								        BorderThickness="1.2"
 								        CornerRadius="1"
 								        Padding="1">
@@ -873,7 +879,12 @@
 								</Border>
 								<Image Grid.Column="2" 
 								       asControls:ToolbarElement.Role="DropDownIcon"
+								       IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"
 								       Source="{StaticResource Image/Icon.DropDown.Down}"/>
+								<Image Grid.Column="2" 
+								       asControls:ToolbarElement.Role="DropDownIcon"
+								       IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"
+								       Source="{StaticResource Image/Icon.DropDown.Down.Light}"/>
 							</Grid>
 						</ToggleButton>
 
@@ -925,12 +936,12 @@
 						              asControls:ToolbarElement.Role="Button"
 						              ToolTip.Tip="{asXaml:StringResource SessionView.LogFiltersCombinationMode}">
 							<Panel>
-								<asControls:Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}">
+								<asControls:Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}">
 									<DrawingImage>
 										<GeometryDrawing Brush="{DynamicResource Brush/Icon}" Geometry="{Binding LogFiltering.FiltersCombinationMode, Converter={x:Static appControls:SessionView.LogFilterCombinationModeIconConverter}}"/>
 									</DrawingImage>
 								</asControls:Image>
-								<asControls:Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}">
+								<asControls:Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}">
 									<DrawingImage>
 										<GeometryDrawing Brush="{DynamicResource Brush/Icon.Light}" Geometry="{Binding LogFiltering.FiltersCombinationMode, Converter={x:Static appControls:SessionView.LogFilterCombinationModeIconConverter}}"/>
 									</DrawingImage>
@@ -964,8 +975,8 @@
 									</Button>
 									<ToggleButton Name="ignoreLogTextFilterCaseButton" Classes="TextBox_InPlaceAction" IsChecked="{Binding LogFiltering.IgnoreTextFilterCase, Mode=TwoWay}" IsEnabled="{Binding #root.HasLogProfile}" ToolTip.Tip="{asXaml:StringResource SessionView.IgnoreLogTextFilterCase}">
 										<Panel>
-											<Image Classes="Icon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{StaticResource Image/IgnoreCase}"/>
-											<Image Classes="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{StaticResource Image/IgnoreCase.Light}"/>
+											<Image Classes="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/IgnoreCase}"/>
+											<Image Classes="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/IgnoreCase.Light}"/>
 										</Panel>
 									</ToggleButton>
 									<Button Name="logFilteringHelpButton" Classes="TextBox_InPlaceAction" Command="{Binding #root.OpenLogFilteringDocumentation}" IsVisible="{Binding #root.ShowHelpButtonOnLogTextFilter}" ToolTip.Tip="{asXaml:StringResource Common.Help}">
@@ -984,12 +995,12 @@
 						              ToolTip.Tip="{asXaml:StringResource SessionView.PredefinedLogTextFilters}">
 							<Panel>
 								<Panel IsVisible="{Binding !#root.HasSelectedPredefinedLogTextFilters}">
-									<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Filters.Outline}" IsVisible="{Binding !$parent[ToggleButton].IsChecked}"/>
-									<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Filters.Outline.Light}" IsVisible="{Binding $parent[ToggleButton].IsChecked}"/>
+									<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Filters.Outline}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+									<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Filters.Outline.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
 								</Panel>
 								<Panel IsVisible="{Binding #root.HasSelectedPredefinedLogTextFilters}">
-									<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Filters.Active}" IsVisible="{Binding !$parent[ToggleButton].IsChecked}"/>
-									<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Filters.Light}" IsVisible="{Binding $parent[ToggleButton].IsChecked}"/>
+									<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Filters.Active}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+									<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Filters.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
 								</Panel>
 							</Panel>
 						</ToggleButton>
@@ -1009,14 +1020,14 @@
 											<StackPanel Name="predefinedLogTextFiltersAndGroupsPanel">
 												<StackPanel.DataTemplates>
 													<DataTemplate DataType="{x:Type appViewModels:PredefinedLogTextFilter}">
-														<Border Background="{x:Static Brushes.Transparent}" Padding="{StaticResource Thickness/SessionView.PredefinedLogTextFilterListBox.Item.Padding}">
+														<Border Name="itemRoot" Background="{x:Static Brushes.Transparent}" Padding="{StaticResource Thickness/SessionView.PredefinedLogTextFilterListBox.Item.Padding}">
 															<ToolTip.Tip>
 																<asControls:SyntaxHighlightingTextBlock DefinitionSet="{Binding #root.RegexSyntaxHighlightingDefinitionSet}" FontFamily="{Binding PatternFontFamily, Source={x:Static appControls:ControlFonts.Default}}" Text="{Binding Regex}"/>
 															</ToolTip.Tip>
 															<Grid ColumnDefinitions="Auto,*,Auto">
 																<Panel Height="{StaticResource Double/SessionView.PredefinedLogTextFilterListBox.Icon.Size}" Margin="{StaticResource Thickness/SessionView.PredefinedLogTextFilterListBox.Icon.Margin}" Width="{StaticResource Double/SessionView.PredefinedLogTextFilterListBox.Icon.Size}">
-																	<Image Classes="Icon" IsVisible="{Binding !$parent[ListBoxItem].IsSelected}" Source="{Binding Mode, Converter={x:Static appControls:SessionView.PredefinedLogTextFilterIconConverter}}"/>
-																	<Image Classes="Icon" IsVisible="{Binding $parent[ListBoxItem].IsSelected}" Source="{Binding Mode, Converter={x:Static appControls:SessionView.PredefinedLogTextFilterIconConverter}, ConverterParameter=Selected}"/>
+																	<Image Classes="Icon" IsVisible="{Binding !$self.(asControls:SelectionElement.IsLightContentNeeded)}" Source="{Binding Mode, Converter={x:Static appControls:SessionView.PredefinedLogTextFilterIconConverter}}"/>
+																	<Image Classes="Icon" IsVisible="{Binding $self.(asControls:SelectionElement.IsLightContentNeeded)}" Source="{Binding Mode, Converter={x:Static appControls:SessionView.PredefinedLogTextFilterIconConverter}, ConverterParameter=Selected}"/>
 																</Panel>
 																<TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center"/>
 																<Border Classes="InPlaceAction_Reserved" Grid.Column="1"/>
@@ -1024,21 +1035,21 @@
 																	<Button Classes="InPlaceAction_Button" Command="{Binding #root.RemovePredefinedLogTextFilterCommand}" CommandParameter="{Binding $parent[ListBoxItem].DataContext}" ToolTip.Tip="{asXaml:StringResource Common.Delete}">
 																		<asControls:Image Classes="InPlaceAction_Icon">
 																			<DrawingImage>
-																				<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
+																				<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
 																			</DrawingImage>
 																		</asControls:Image>
 																	</Button>
 																	<Button Classes="InPlaceAction_Button" Command="{Binding #root.CopyPredefinedLogTextFilterCommand}" CommandParameter="{Binding $parent[ListBoxItem].DataContext}" ToolTip.Tip="{asXaml:StringResource Common.Copy}">
 																		<asControls:Image Classes="InPlaceAction_Icon">
 																			<DrawingImage>
-																				<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Copy.Outline}"/>
+																				<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Copy.Outline}"/>
 																			</DrawingImage>
 																		</asControls:Image>
 																	</Button>
 																	<Button Classes="InPlaceAction_Button" Command="{Binding #root.EditPredefinedLogTextFilterCommand}" CommandParameter="{Binding $parent[ListBoxItem].DataContext}" ToolTip.Tip="{asXaml:StringResource Common.Edit}">
 																		<asControls:Image Classes="InPlaceAction_Icon">
 																			<DrawingImage>
-																				<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
+																				<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
 																			</DrawingImage>
 																		</asControls:Image>
 																	</Button>
@@ -1137,8 +1148,8 @@
 						              asControls:ToolbarElement.Role="Button"
 						              ToolTip.Tip="{asXaml:StringResource SessionView.ShowMarkedLogsTemporarily}">
 							<Panel>
-								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/MarkedOnly.Outline}" IsVisible="{Binding !$parent[ToggleButton].IsChecked}"/>
-								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/MarkedOnly.Outline.Light}" IsVisible="{Binding $parent[ToggleButton].IsChecked}"/>
+								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/MarkedOnly.Outline}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/MarkedOnly.Outline.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
 							</Panel>
 						</ToggleButton>
 						
@@ -1149,8 +1160,8 @@
 						              asControls:ToolbarElement.Role="Button"
 						              ToolTip.Tip="{asXaml:StringResource SessionView.ShowAllLogsTemporarily}">
 							<Panel>
-								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Visibility.Outline}" IsVisible="{Binding !$parent[ToggleButton].IsChecked}"/>
-								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Visibility.Outline.Light}" IsVisible="{Binding $parent[ToggleButton].IsChecked}"/>
+								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Visibility.Outline}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Visibility.Outline.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
 							</Panel>
 						</ToggleButton>
 
@@ -1185,8 +1196,8 @@
 						              asControls:ToolbarElement.Role="Button"
 						              ToolTip.Tip="{asXaml:StringResource SessionView.OtherActions}">
 							<Panel>
-								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.More}" IsVisible="{Binding !$parent[ToggleButton].IsChecked}"/>
-								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.More.Light}" IsVisible="{Binding $parent[ToggleButton].IsChecked}"/>
+								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.More}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+								<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.More.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
 							</Panel>
 						</ToggleButton>
 
@@ -1279,12 +1290,12 @@
 						              ToolTip.Tip="{asXaml:StringResource SessionView.ScrollToLatestLog}">
 							<Panel>
 								<Panel Name="scrollToBottomLogIconPanel" IsVisible="{Binding LogProfile.SortDirection, Converter={x:Static abConverters:ObjectConverters.IsEquivalentTo}, ConverterParameter={x:Static app:SortDirection.Ascending}}">
-									<Image asControls:ToolbarElement.Role="SmallIcon" Source="{StaticResource Image/ToBottom}" IsVisible="{Binding !$parent[ToggleButton].IsChecked}"/>
-									<Image asControls:ToolbarElement.Role="SmallIcon" Source="{StaticResource Image/ToBottom.Light}" IsVisible="{Binding $parent[ToggleButton].IsChecked}"/>
+									<Image asControls:ToolbarElement.Role="SmallIcon" Source="{StaticResource Image/ToBottom}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+									<Image asControls:ToolbarElement.Role="SmallIcon" Source="{StaticResource Image/ToBottom.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
 								</Panel>
 								<Panel IsVisible="{Binding !#scrollToBottomLogIconPanel.IsVisible}">
-									<Image asControls:ToolbarElement.Role="SmallIcon" Source="{StaticResource Image/ToTop}" IsVisible="{Binding !$parent[ToggleButton].IsChecked}"/>
-									<Image asControls:ToolbarElement.Role="SmallIcon" Source="{StaticResource Image/ToTop.Light}" IsVisible="{Binding $parent[ToggleButton].IsChecked}"/>
+									<Image asControls:ToolbarElement.Role="SmallIcon" Source="{StaticResource Image/ToTop}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+									<Image asControls:ToolbarElement.Role="SmallIcon" Source="{StaticResource Image/ToTop.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
 								</Panel>
 							</Panel>
 						</ToggleButton>
@@ -1488,12 +1499,12 @@
 						              ToolTip.Tip="{asXaml:StringResource SessionView.VisibleLogChartSeries}">
 							<Panel>
 								<Panel IsVisible="{Binding LogChart.AreAllSeriesSourcesVisible}">
-									<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Filter.Outline}"/>
-									<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Filter.Outline.Light}"/>
+									<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Filter.Outline}"/>
+									<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Filter.Outline.Light}"/>
 								</Panel>
 								<Panel IsVisible="{Binding !LogChart.AreAllSeriesSourcesVisible}">
-									<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Filter.Active}"/>
-									<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Filter.Light}"/>
+									<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Filter.Active}"/>
+									<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Filter.Light}"/>
 								</Panel>
 							</Panel>
 						</ToggleButton>
@@ -1503,8 +1514,8 @@
 						              asControls:ToolbarElement.Role="SmallButton"
 						              ToolTip.Tip="{asXaml:StringResource SessionView.SetLogChartType}">
 							<Panel>
-								<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{Binding LogChart.ChartType, Converter={x:Static appConverters:LogChartTypeIconConverter.Outline}}"/>
-								<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{Binding LogChart.ChartType, Converter={x:Static appConverters:LogChartTypeIconConverter.Outline}, ConverterParameter=Light}"/>
+								<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{Binding LogChart.ChartType, Converter={x:Static appConverters:LogChartTypeIconConverter.Outline}}"/>
+								<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{Binding LogChart.ChartType, Converter={x:Static appConverters:LogChartTypeIconConverter.Outline}, ConverterParameter=Light}"/>
 							</Panel>
 						</ToggleButton>
 						
@@ -1998,8 +2009,8 @@
 				              asControls:ToolbarElement.Role="Button"
 				              ToolTip.Tip="Test">
 					<Panel>
-						<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.Lab}" IsVisible="{Binding !$parent[ToggleButton].IsChecked}"/>
-						<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}">
+						<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.Lab}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+						<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}">
 							<DrawingImage>
 								<GeometryDrawing Brush="{DynamicResource Brush/Icon.Light}" Geometry="{StaticResource Geometry/Icon.Lab}"/>
 							</DrawingImage>
@@ -2013,8 +2024,8 @@
 				              asControls:ToolbarElement.Role="Button"
 				              ToolTip.Tip="{asXaml:StringResource SessionView.MarkedLogsPanel}">
 					<Panel>
-						<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Marks.Outline}" IsVisible="{Binding !$parent[ToggleButton].IsChecked}"/>
-						<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Marks.Outline.Light}" IsVisible="{Binding $parent[ToggleButton].IsChecked}"/>
+						<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Marks.Outline}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+						<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Marks.Outline.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
 					</Panel>
 				</ToggleButton>
 
@@ -2024,8 +2035,8 @@
 				              asControls:ToolbarElement.Role="Button"
 				              ToolTip.Tip="{asXaml:StringResource SessionView.TimestampCategoriesPanel}">
 					<Panel>
-						<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Calendar}" IsVisible="{Binding !$parent[ToggleButton].IsChecked}"/>
-						<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}">
+						<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Calendar}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+						<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}">
 							<DrawingImage>
 								<GeometryDrawing Brush="{DynamicResource Brush/Icon.Light}" Geometry="{StaticResource Geometry/Calendar}"/>
 							</DrawingImage>
@@ -2045,8 +2056,8 @@
 						</StackPanel>
 					</ToolTip.Tip>
 					<Panel>
-						<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.Analysis.Outline}" IsVisible="{Binding !$parent[ToggleButton].IsChecked}"/>
-						<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.Analysis.Outline.Light}" IsVisible="{Binding $parent[ToggleButton].IsChecked}"/>
+						<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.Analysis.Outline}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+						<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.Analysis.Outline.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
 						<Border IsVisible="{Binding LogAnalysis.HasNewAnalysisResultsInBackground}" asControls:ToolbarElement.Role="Badge">
 							<Image asControls:ToolbarElement.Role="Badge" Source="{StaticResource Image/Icon.NotificationIndicator.Information}"/>
 						</Border>
@@ -2060,8 +2071,8 @@
 				              asControls:ToolbarElement.Role="Button"
 				              ToolTip.Tip="{asXaml:StringResource SessionView.LogFilesPanel}">
 					<Panel>
-						<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.File.Text.Outline}" IsVisible="{Binding !$parent[ToggleButton].IsChecked}"/>
-						<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}">
+						<Image asControls:ToolbarElement.Role="Icon" Source="{StaticResource Image/Icon.File.Text.Outline}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+						<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}">
 							<DrawingImage>
 								<GeometryDrawing Brush="{DynamicResource Brush/Icon.Light}" Geometry="{StaticResource Geometry/Icon.File.Text.Outline}"/>
 							</DrawingImage>
@@ -2160,12 +2171,12 @@
 							              ToolTip.Tip="{asXaml:StringResource SessionView.ScrollToLatestLogAnalysisResult}">
 								<Panel>
 									<Panel Name="scrollToBottomLogAnalysisResultIconPanel" IsVisible="{Binding LogProfile.SortDirection, Converter={x:Static abConverters:ObjectConverters.IsEquivalentTo}, ConverterParameter={x:Static app:SortDirection.Ascending}}">
-										<Image asControls:ToolbarElement.Role="SmallIcon" Source="{StaticResource Image/ToBottom}" IsVisible="{Binding !$parent[ToggleButton].IsChecked}"/>
-										<Image asControls:ToolbarElement.Role="SmallIcon" Source="{StaticResource Image/ToBottom.Light}" IsVisible="{Binding $parent[ToggleButton].IsChecked}"/>
+										<Image asControls:ToolbarElement.Role="SmallIcon" Source="{StaticResource Image/ToBottom}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+										<Image asControls:ToolbarElement.Role="SmallIcon" Source="{StaticResource Image/ToBottom.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
 									</Panel>
 									<Panel IsVisible="{Binding !#scrollToBottomLogAnalysisResultIconPanel.IsVisible}">
-										<Image asControls:ToolbarElement.Role="SmallIcon" Source="{StaticResource Image/ToTop}" IsVisible="{Binding !$parent[ToggleButton].IsChecked}"/>
-										<Image asControls:ToolbarElement.Role="SmallIcon" Source="{StaticResource Image/ToTop.Light}" IsVisible="{Binding $parent[ToggleButton].IsChecked}"/>
+										<Image asControls:ToolbarElement.Role="SmallIcon" Source="{StaticResource Image/ToTop}" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}"/>
+										<Image asControls:ToolbarElement.Role="SmallIcon" Source="{StaticResource Image/ToTop.Light}" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}"/>
 									</Panel>
 								</Panel>
 							</ToggleButton>
@@ -2176,8 +2187,8 @@
 							              ToolTip.Tip="{asXaml:StringResource SessionView.LogAnalysisRuleSets}">
 								<Panel>
 									<Panel IsVisible="{Binding !#activeLogAnalysisRuleSetsIconPanel.IsVisible}">
-										<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Checklist.Outline}"/>
-										<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Checklist.Outline.Light}"/>
+										<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Checklist.Outline}"/>
+										<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Checklist.Outline.Light}"/>
 									</Panel>
 									<Panel Name="activeLogAnalysisRuleSetsIconPanel">
 										<Panel.IsVisible>
@@ -2194,8 +2205,8 @@
 												</MultiBinding>
 											</MultiBinding>
 										</Panel.IsVisible>
-										<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Checklist.Active}"/>
-										<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Checklist.Light}"/>
+										<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Checklist.Active}"/>
+										<Image asControls:ToolbarElement.Role="SmallIcon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Checklist.Light}"/>
 									</Panel>
 								</Panel>
 							</ToggleButton>
@@ -2236,8 +2247,8 @@
 												<ToggleButton Name="importExistingCooperativeLogAnalysisScriptSetButton" Classes="Dialog_Item_Button" Command="{Binding #root.ImportExistingCooperativeLogAnalysisScript}">
 													<Grid ColumnDefinitions="*,Auto">
 														<TextBlock Classes="Button_Text" Text="{asXaml:StringResource LogProfileEditorDialog.CooperativeLogAnalysisScriptSet.ImportExisting}"/>
-														<Image Classes="Button_DropDownIcon" Grid.Column="1" IsVisible="{Binding !#importExistingCooperativeLogAnalysisScriptSetButton.IsChecked}" Source="{StaticResource Image/Icon.DropDown.Down}"/>
-														<Image Classes="Button_DropDownIcon" Grid.Column="1" IsVisible="{Binding #importExistingCooperativeLogAnalysisScriptSetButton.IsChecked}" Source="{StaticResource Image/Icon.DropDown.Down.Light}"/>
+														<Image Classes="Button_DropDownIcon" Grid.Column="1" IsVisible="{asXaml:OrBindings {Binding !#importExistingCooperativeLogAnalysisScriptSetButton.IsChecked}, {Binding !#importExistingCooperativeLogAnalysisScriptSetButton.IsEnabled}}" Source="{StaticResource Image/Icon.DropDown.Down}"/>
+														<Image Classes="Button_DropDownIcon" Grid.Column="1" IsVisible="{asXaml:AndBindings {Binding #importExistingCooperativeLogAnalysisScriptSetButton.IsChecked}, {Binding #importExistingCooperativeLogAnalysisScriptSetButton.IsEnabled}}" Source="{StaticResource Image/Icon.DropDown.Down.Light}"/>
 													</Grid>
 												</ToggleButton>
 												<Separator Classes="Dialog_Separator_Small"/>
@@ -2300,7 +2311,7 @@
 																		<Grid Name="itemRoot" ColumnDefinitions="Auto,*,Auto">
 																			<Panel Height="{StaticResource Double/SessionView.LogAnalysisRuleSetListBox.Icon.Size}" Margin="{StaticResource Thickness/SessionView.LogAnalysisRuleSetListBox.Icon.Margin}" VerticalAlignment="Center" Width="{StaticResource Double/SessionView.LogAnalysisRuleSetListBox.Icon.Size}">
 																				<Image Classes="Icon" 
-																					IsVisible="{Binding $parent[ListBoxItem].IsSelected}"
+																					IsVisible="{Binding $self.(asControls:SelectionElement.IsLightContentNeeded)}"
 																					Source="{asXaml:MultiBinding
 																					    {Binding Icon},
 																					    {Binding IconColor},
@@ -2308,7 +2319,7 @@
 																					    ConverterParameter=Light
 																					}"/>
 																				<Image Classes="Icon" 
-																					IsVisible="{Binding !$parent[ListBoxItem].IsSelected}"
+																					IsVisible="{Binding !$self.(asControls:SelectionElement.IsLightContentNeeded)}"
 																					Source="{asXaml:MultiBinding
 																					    {Binding Icon},
 																					    {Binding IconColor},
@@ -2372,7 +2383,7 @@
 																		<Grid Name="itemRoot" ColumnDefinitions="Auto,*,Auto">
 																			<Panel Height="{StaticResource Double/SessionView.LogAnalysisRuleSetListBox.Icon.Size}" Margin="{StaticResource Thickness/SessionView.LogAnalysisRuleSetListBox.Icon.Margin}" VerticalAlignment="Center" Width="{StaticResource Double/SessionView.LogAnalysisRuleSetListBox.Icon.Size}">
 																				<Image Classes="Icon" 
-																					IsVisible="{Binding $parent[ListBoxItem].IsSelected}"
+																					IsVisible="{Binding $self.(asControls:SelectionElement.IsLightContentNeeded)}"
 																					Source="{asXaml:MultiBinding
 																					    {Binding Icon},
 																					    {Binding IconColor},
@@ -2380,7 +2391,7 @@
 																					    ConverterParameter=Light
 																					}"/>
 																				<Image Classes="Icon" 
-																					IsVisible="{Binding !$parent[ListBoxItem].IsSelected}"
+																					IsVisible="{Binding !$self.(asControls:SelectionElement.IsLightContentNeeded)}"
 																					Source="{asXaml:MultiBinding
 																					    {Binding Icon},
 																					    {Binding IconColor},
@@ -2444,7 +2455,7 @@
 																		<Grid Name="itemRoot" ColumnDefinitions="Auto,*,Auto">
 																			<Panel Height="{StaticResource Double/SessionView.LogAnalysisRuleSetListBox.Icon.Size}" Margin="{StaticResource Thickness/SessionView.LogAnalysisRuleSetListBox.Icon.Margin}" VerticalAlignment="Center" Width="{StaticResource Double/SessionView.LogAnalysisRuleSetListBox.Icon.Size}">
 																				<Image Classes="Icon" 
-																					IsVisible="{Binding $parent[ListBoxItem].IsSelected}"
+																					IsVisible="{Binding $self.(asControls:SelectionElement.IsLightContentNeeded)}"
 																					Source="{asXaml:MultiBinding
 																					    {Binding Icon},
 																					    {Binding IconColor},
@@ -2452,7 +2463,7 @@
 																					    ConverterParameter=Light
 																					}"/>
 																				<Image Classes="Icon" 
-																					IsVisible="{Binding !$parent[ListBoxItem].IsSelected}"
+																					IsVisible="{Binding !$self.(asControls:SelectionElement.IsLightContentNeeded)}"
 																					Source="{asXaml:MultiBinding
 																					    {Binding Icon},
 																					    {Binding IconColor},
@@ -2519,7 +2530,7 @@
 																		<Grid Name="itemRoot" ColumnDefinitions="Auto,*,Auto">
 																			<Panel Height="{StaticResource Double/SessionView.LogAnalysisRuleSetListBox.Icon.Size}" Margin="{StaticResource Thickness/SessionView.LogAnalysisRuleSetListBox.Icon.Margin}" VerticalAlignment="Center" Width="{StaticResource Double/SessionView.LogAnalysisRuleSetListBox.Icon.Size}">
 																				<Image Classes="Icon" 
-																					IsVisible="{Binding $parent[ListBoxItem].IsSelected}"
+																					IsVisible="{Binding $self.(asControls:SelectionElement.IsLightContentNeeded)}"
 																					Source="{asXaml:MultiBinding
 																					    {Binding Icon},
 																					    {Binding IconColor},
@@ -2527,7 +2538,7 @@
 																					    ConverterParameter=Light
 																					}"/>
 																				<Image Classes="Icon" 
-																					IsVisible="{Binding !$parent[ListBoxItem].IsSelected}"
+																					IsVisible="{Binding !$self.(asControls:SelectionElement.IsLightContentNeeded)}"
 																					Source="{asXaml:MultiBinding
 																					    {Binding Icon},
 																					    {Binding IconColor},
@@ -2617,8 +2628,8 @@
 														<Grid ColumnDefinitions="*,Auto">
 															<TextBlock Classes="Button_TextBlock" Text="{asXaml:StringResource Common.Create}"/>
 															<Panel Grid.Column="1">
-																<Image Classes="Button_DropDownIcon" IsVisible="{Binding !#createLogAnalysisRuleSetButton.IsChecked}" Source="{StaticResource Image/Icon.DropDown.Down}"/>
-																<Image Classes="Button_DropDownIcon" IsVisible="{Binding #createLogAnalysisRuleSetButton.IsChecked}" Source="{StaticResource Image/Icon.DropDown.Down.Light}"/>
+																<Image Classes="Button_DropDownIcon" IsVisible="{asXaml:OrBindings {Binding !#createLogAnalysisRuleSetButton.IsChecked}, {Binding !#createLogAnalysisRuleSetButton.IsEnabled}}" Source="{StaticResource Image/Icon.DropDown.Down}"/>
+																<Image Classes="Button_DropDownIcon" IsVisible="{asXaml:AndBindings {Binding #createLogAnalysisRuleSetButton.IsChecked}, {Binding #createLogAnalysisRuleSetButton.IsEnabled}}" Source="{StaticResource Image/Icon.DropDown.Down.Light}"/>
 															</Panel>
 														</Grid>
 													</ToggleButton>
@@ -2700,12 +2711,7 @@
 										       Classes="Icon"
 										       Height="{StaticResource Double/SessionView.LogAnalysisResult.Icon.Size}" 
 										       Margin="{StaticResource Thickness/SessionView.LogAnalysisResult.Icon.Margin}"
-										       Source="{asXaml:MultiBinding
-										           {Binding Type, FallbackValue={x:Static appAnalysis:DisplayableLogAnalysisResultType.Debug}},
-										           {Binding IsPointerOver, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}, FallbackValue=False},
-										           {Binding IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}, FallbackValue=False},
-										           Converter={x:Static appControls:SessionView.LogAnalysisResultIconConverter}
-										       }"
+										       Source="{Binding Type, Converter={x:Static appConverters:DisplayableLogAnalysisResultIconConverter.Default}, FallbackValue={x:Null}}"
 										       Width="{StaticResource Double/SessionView.LogAnalysisResult.Icon.Size}"
 										       VerticalAlignment="Top"/>
 										
@@ -2920,39 +2926,14 @@
 									<Border Background="{Binding ColorIndicatorBrush}" BorderBrush="{DynamicResource Brush/WorkingArea.Panel.Background}" BorderThickness="{StaticResource Thickness/SessionView.LogListBox.ColorIndicator.Border}" DockPanel.Dock="Left" IsVisible="{Binding #root.DataContext.HasLogColorIndicatorByFileName, FallbackValue=False}" Width="{StaticResource Double/SessionView.LogListBox.ColorIndicator.Width}"/>
 									<Grid ColumnDefinitions="Auto,*,Auto" Margin="{StaticResource Thickness/SessionView.LogFileListBox.Item.Padding}">
 										<Panel Grid.Column="0" Height="{StaticResource Double/SessionView.LogFileInfo.Icon.Size}" Margin="{StaticResource Thickness/SessionView.LogFileInfo.Icon.Margin}" VerticalAlignment="Top" Width="{StaticResource Double/SessionView.LogFileInfo.Icon.Size}">
-											<Panel IsVisible="{Binding !#lightLogFileIconsContainer.IsVisible}">
-												<Image Classes="Icon" IsVisible="{Binding IsLogsReadingCompleted}" Source="{StaticResource Image/Icon.File.Text.Outline}"/>
-												<Image Classes="Icon" IsVisible="{Binding IsReadingLogs}" Source="{StaticResource Image/Icon.Waiting.Outline}"/>
-												<Image Classes="Icon" IsVisible="{Binding IsRemoving}" Source="{StaticResource Image/Icon.Delete.Outline}"/>
-												<Image Classes="Icon" IsVisible="{Binding HasError}" Source="{StaticResource Image/Icon.Error.Outline}"/>
-											</Panel>
-											<Panel Name="lightLogFileIconsContainer"
-											       IsVisible="{asXaml:AndBindings {Binding IsPointerOver, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}, {Binding IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}}">
-												<Image Classes="Icon" IsVisible="{Binding IsLogsReadingCompleted}">
-													<DrawingImage>
-														<GeometryDrawing Brush="{DynamicResource Brush/Icon.Light}" Geometry="{StaticResource Geometry/Icon.File.Text.Outline}"/>
-													</DrawingImage>
-												</Image>
-												<Image Classes="Icon" IsVisible="{Binding IsReadingLogs}">
-													<DrawingImage>
-														<GeometryDrawing Brush="{DynamicResource Brush/Icon.Light}" Geometry="{StaticResource Geometry/Icon.Waiting.Outline}"/>
-													</DrawingImage>
-												</Image>
-												<Image Classes="Icon" IsVisible="{Binding IsRemoving}">
-													<DrawingImage>
-														<GeometryDrawing Brush="{DynamicResource Brush/Icon.Light}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
-													</DrawingImage>
-												</Image>
-												<Image Classes="Icon" IsVisible="{Binding HasError}">
-													<DrawingImage>
-														<GeometryDrawing Brush="{DynamicResource Brush/Icon.Light}" Geometry="{StaticResource Geometry/Icon.Error.Outline}"/>
-													</DrawingImage>
-												</Image>
-											</Panel>
+											<Image Classes="Icon" IsVisible="{Binding IsLogsReadingCompleted}" Source="{StaticResource Image/Icon.File.Text.Outline}"/>
+											<Image Classes="Icon" IsVisible="{Binding IsReadingLogs}" Source="{StaticResource Image/Icon.Waiting.Outline}"/>
+											<Image Classes="Icon" IsVisible="{Binding IsRemoving}" Source="{StaticResource Image/Icon.Delete.Outline}"/>
+											<Image Classes="Icon" IsVisible="{Binding HasError}" Source="{StaticResource Image/Icon.Error.Outline}"/>
 										</Panel>
 										<StackPanel Grid.Column="1">
 											<TextBlock Background="{x:Static Brushes.Transparent}" FontSize="{StaticResource Double/SessionView.LogFileInfo.FileName.FontSize}" FontWeight="Bold" Margin="{StaticResource Thickness/SessionView.LogFileInfo.FileName.Margin}" Text="{Binding FileName, Converter={x:Static abConverters:FilePathConverters.FileName}}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding FileName}"/>
-											<abControls:FormattedTextBlock Arg1="{Binding LogCount}" FontSize="{StaticResource Double/Dialog.TextBlock.FontSize.Description}" Format="{asXaml:StringResource SessionView.LogCountInLogFile}" Margin="{StaticResource Thickness/SessionView.LogFileInfo.Summary.Margin}" TextTrimming="CharacterEllipsis"/>
+											<abControls:FormattedTextBlock Arg1="{Binding LogCount}" FontSize="{StaticResource Double/TextBlock.FontSize.Description}" Format="{asXaml:StringResource SessionView.LogCountInLogFile}" Margin="{StaticResource Thickness/SessionView.LogFileInfo.Summary.Margin}" TextTrimming="CharacterEllipsis"/>
 										</StackPanel>
 										<StackPanel Grid.Column="2" HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
 											<Border Background="{x:Static Brushes.Transparent}" IsVisible="{Binding !LogReadingPrecondition.IsEmpty}" ToolTip.Tip="{asXaml:StringResource SessionView.HasLogReadingPrecondition}">

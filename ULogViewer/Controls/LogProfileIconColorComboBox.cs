@@ -1,13 +1,16 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Documents;
 using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using Avalonia.Data.Converters;
 using Avalonia.Media;
 using CarinaStudio.AppSuite.Converters;
+using CarinaStudio.Collections;
 using CarinaStudio.Controls;
 using CarinaStudio.ULogViewer.Logs.Profiles;
 using System;
+using System.Collections.Generic;
 
 namespace CarinaStudio.ULogViewer.Controls;
 
@@ -17,10 +20,16 @@ namespace CarinaStudio.ULogViewer.Controls;
 class LogProfileIconColorComboBox : ComboBox
 {
     // Static fields.
-    static readonly IValueConverter BackgroundConverter = new FuncValueConverter<LogProfileIconColor, IBrush?>(color =>
+    static readonly IMultiValueConverter BackgroundConverter = new FuncMultiValueConverter<object?, IBrush?>(values =>
     {
+        // get color
+        var valueList = values as IList<object?> ?? [ ..values ];
+        if (valueList.IsEmpty() || valueList[0] is not LogProfileIconColor color)
+            return null;
+
+        // select brush
         if (color == LogProfileIconColor.Default)
-            return App.Current.FindResourceOrDefault<IBrush?>("ComboBoxItemForeground");
+            return valueList.Count >= 2 ? valueList[1] as IBrush : null;
         return App.Current.FindResourceOrDefault<IBrush?>($"Brush/LogProfileIconColor.{color}");
     });
     static readonly IValueConverter NameConverter = new EnumConverter(App.CurrentOrNull, typeof(LogProfileIconColor));
@@ -41,8 +50,16 @@ class LogProfileIconColorComboBox : ComboBox
             new Border().Also(border =>
             {
                 border.Classes.Add("ComboBoxItem_Icon");
-                border.Bind(Border.BackgroundProperty, new Binding { Converter = BackgroundConverter });
-                border.Bind(Border.BorderBrushProperty, this.GetResourceObservable("ComboBoxItemForeground"));
+                border.Bind(Border.BackgroundProperty, new MultiBinding
+                {
+                    Bindings =
+                    {
+                        new Binding(),
+                        border.GetObservable(TextElement.ForegroundProperty).ToBinding(),
+                    },
+                    Converter = BackgroundConverter,
+                });
+                border.Bind(Border.BorderBrushProperty, border.GetObservable(TextElement.ForegroundProperty));
                 border.Bind(Border.BorderThicknessProperty, this.GetResourceObservable("Thickness/LogProfileIconColorComboBox.Icon.Border"));
                 border.Bind(Border.CornerRadiusProperty, this.GetResourceObservable("CornerRadius/LogProfileIconColorComboBox.Icon"));
                 rootPanel.Children.Add(border);

@@ -34,14 +34,14 @@
 		<StackPanel Classes="Dialog_ContentPanel">
 
 			<!-- Address -->
-			<TextBlock Text="{asXaml:StringResource IPEndPointInputDialog.Address}" asControls:DialogElement.TextRole="LabelAboveInputControl"/>
+			<TextBlock Text="{asXaml:StringResource IPEndPointInputDialog.Address}" asControls:TextElement.Role="LabelAboveInputControl"/>
 			<abControls:IPAddressTextBox Name="ipAddressTextBox" Classes="Dialog_TextBox" FontFamily="{x:Static asMedia:BuiltInFonts.RobotoMono}" MaxLength="1024" PropertyChanged="OnIPAddressTextBoxPropertyChanged" PlaceholderText="{x:Null}">
 				<abControls:IPAddressTextBox.InnerRightContent>
 					<StackPanel Classes="TextBox_InPlaceActions">
 						<ToggleButton Name="commonIPAddressesButton" Classes="TextBox_InPlaceAction" Command="{Binding #window.ShowCommonIPAddressesMenu}" ToolTip.Tip="{asXaml:StringResource IPEndPointInputDialog.CommonAddresses}">
 							<Panel>
-								<Image Classes="Icon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Icon.DropDown.Down}"/>
-								<Image Classes="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Icon.DropDown.Down.Light}"/>
+								<Image Classes="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Icon.DropDown.Down}"/>
+								<Image Classes="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Icon.DropDown.Down.Light}"/>
 							</Panel>
 						</ToggleButton>
 					</StackPanel>
@@ -50,7 +50,7 @@
 			<Separator asControls:DialogElement.SeparatorType="Default"/>
 
 			<!-- Port -->
-			<TextBlock Text="{asXaml:StringResource IPEndPointInputDialog.Port}" asControls:DialogElement.TextRole="LabelAboveInputControl"/>
+			<TextBlock Text="{asXaml:StringResource IPEndPointInputDialog.Port}" asControls:TextElement.Role="LabelAboveInputControl"/>
 			<abControls:IntegerTextBox Name="portTextBox" Classes="Dialog_TextBox" IsNullValueAllowed="False" Maximum="65535" Minimum="1" Value="32768"/>
 
 		</StackPanel>

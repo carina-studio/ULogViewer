@@ -2,7 +2,7 @@
     <PropertyGroup>
 
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-        <AppSuiteVersion>4.0.6.1209-dev</AppSuiteVersion>
+        <AppSuiteVersion>4.0.8.1210-dev</AppSuiteVersion>
         <Authors>Carina Studio</Authors>
         <AvaloniaVersion>12.2.1</AvaloniaVersion>
         <AvaloniaXamlBehaviorsVersion>12.2.0</AvaloniaXamlBehaviorsVersion>

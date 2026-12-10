@@ -54,10 +54,10 @@
 								       VerticalAlignment="Top" 
 								       Width="{DynamicResource Double/LogProfileSelectionDialog.LogProfile.Icon.Size}">
 									<Image Classes="Icon" 
-									       IsVisible="{Binding !$parent[ListBoxItem].IsSelected}"
+									       IsVisible="{Binding !$self.(asControls:SelectionElement.IsLightContentNeeded)}"
 									       Source="{asXaml:MultiBinding {Binding Icon}, {Binding IconColor}, Converter={x:Static appConverters:LogProfileIconConverter.Default}}"/>
 									<Image Classes="Icon" 
-									       IsVisible="{Binding $parent[ListBoxItem].IsSelected}">
+									       IsVisible="{Binding $self.(asControls:SelectionElement.IsLightContentNeeded)}">
 										<Image.Source>
 											<MultiBinding Converter="{x:Static appConverters:LogProfileIconConverter.Default}" ConverterParameter="Light">
 												<Binding Path="Icon"/>
@@ -84,8 +84,7 @@
 									       Margin="{StaticResource Thickness/LogProfileSelectionDialog.LogProfile.ProVersionIcon.Margin}" 
 									       ToolTip.Tip="{asXaml:StringResource LogProfileSelectionDialog.ProVersionOnly}"
 									       VerticalAlignment="Center" Width="{StaticResource Double/LogProfileSelectionDialog.LogProfile.ProVersionIcon.Size}">
-										<Image Classes="Icon" IsVisible="{Binding !$parent[ListBoxItem].IsSelected}" Source="{StaticResource Image/Icon.Professional.Colored}"/>
-										<Image Classes="Icon" IsVisible="{Binding $parent[ListBoxItem].IsSelected}" Source="{StaticResource Image/Icon.Professional}"/>
+										<Image Classes="Icon" Source="{StaticResource Image/Icon.Professional.Colored}"/>
 									</Panel>
 								</Grid>
 
@@ -96,8 +95,8 @@
 								       Grid.ColumnSpan="2" 
 								       Grid.Row="1" 
 								       Margin="{DynamicResource Thickness/LogProfileSelectionDialog.LogProfile.Description.Margin}">
-									<abControls:TextBlock FontSize="{DynamicResource Double/LogProfileSelectionDialog.LogProfile.Description.FontSize}" Foreground="{DynamicResource Brush/Dialog.TextBlock.Foreground.Description}" IsVisible="{Binding HasDescription}" MaxLines="5" Text="{Binding Description}" TextTrimming="CharacterEllipsis" TextWrapping="WrapWithOverflow"/>
-									<TextBlock FontSize="{DynamicResource Double/LogProfileSelectionDialog.LogProfile.Description.FontSize}" Foreground="{DynamicResource Brush/Dialog.TextBlock.Foreground.Description}" IsVisible="{Binding !HasDescription}" Text="{asXaml:StringResource LogProfileSelectionDialog.NoDescription}" TextTrimming="CharacterEllipsis"/>
+									<abControls:TextBlock FontSize="{DynamicResource Double/LogProfileSelectionDialog.LogProfile.Description.FontSize}" IsVisible="{Binding HasDescription}" MaxLines="5" Text="{Binding Description}" TextTrimming="CharacterEllipsis" TextWrapping="WrapWithOverflow" asControls:TextElement.UseDescriptionForeground="True"/>
+									<TextBlock FontSize="{DynamicResource Double/LogProfileSelectionDialog.LogProfile.Description.FontSize}" IsVisible="{Binding !HasDescription}" Text="{asXaml:StringResource LogProfileSelectionDialog.NoDescription}" TextTrimming="CharacterEllipsis" asControls:TextElement.UseDescriptionForeground="True"/>
 								</Panel>
 
 								<!-- Labels -->
@@ -236,32 +235,32 @@
 					<!-- Pinned profiles -->
 					<ToggleButton Name="pinnedLogProfilesButton" IsVisible="{Binding #window.PinnedLogProfiles.Count}" asControls:ToolbarElement.Role="Button" ToolTip.ShowDelay="0" ToolTip.Tip="{asXaml:StringResource LogProfileSelectionDialog.PinnedLogProfiles}">
 						<Panel>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Icon.Pin.Outline}"/>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Icon.Pin.Outline.Light}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Icon.Pin.Outline}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Icon.Pin.Outline.Light}"/>
 						</Panel>
 					</ToggleButton>
 					
 					<!-- Recently used profiles -->
 					<ToggleButton Name="recentlyUsedLogProfilesButton" IsVisible="{Binding #window.RecentlyUsedLogProfiles.Count}" asControls:ToolbarElement.Role="Button" ToolTip.ShowDelay="0" ToolTip.Tip="{asXaml:StringResource LogProfileSelectionDialog.RecentlyUsedLogProfiles}">
 						<Panel>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Icon.History}"/>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Icon.History.Light}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Icon.History}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Icon.History.Light}"/>
 						</Panel>
 					</ToggleButton>
 					
 					<!-- Other profiles -->
 					<ToggleButton Name="otherLogProfilesButton" IsVisible="{Binding #window.OtherLogProfiles.Count}" asControls:ToolbarElement.Role="Button" ToolTip.ShowDelay="0" ToolTip.Tip="{Binding #window.OtherLogProfilesPanelTitle}">
 						<Panel>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{StaticResource Image/LogProfile.Outline}"/>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{StaticResource Image/LogProfile.Outline.Light}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/LogProfile.Outline}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/LogProfile.Outline.Light}"/>
 						</Panel>
 					</ToggleButton>
 					
 					<!-- Template profiles -->
 					<ToggleButton Name="templateLogProfilesButton" IsVisible="{Binding #window.TemplateLogProfiles.Count}" asControls:ToolbarElement.Role="Button" ToolTip.ShowDelay="0" ToolTip.Tip="{asXaml:StringResource LogProfileSelectionDialog.TemplateLogProfiles}">
 						<Panel>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Template.Outline}"/>
-							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{StaticResource Image/Template.Outline.Light}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Template.Outline}"/>
+							<Image asControls:ToolbarElement.Role="Icon" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{StaticResource Image/Template.Outline.Light}"/>
 						</Panel>
 					</ToggleButton>
 					
@@ -278,7 +277,7 @@
 
 					<!-- Pinned profiles -->
 					<StackPanel Name="pinnedLogProfilesPanel" IsVisible="{Binding #window.PinnedLogProfiles.Count}">
-						<TextBlock Text="{asXaml:StringResource LogProfileSelectionDialog.PinnedLogProfiles}" asControls:DialogElement.TextRole="ItemsGroupHeader"/>
+						<TextBlock Text="{asXaml:StringResource LogProfileSelectionDialog.PinnedLogProfiles}" asControls:TextElement.Role="DialogItemsGroupHeader"/>
 						<Border Classes="Dialog_ItemsGroup_Container">
 							<asControls:ListBox Name="pinnedLogProfileListBox" 
 							                    Classes="LogProfiles" 
@@ -296,7 +295,7 @@
 
 					<!-- Recently used profiles -->
 					<StackPanel Name="recentlyUsedLogProfilesPanel" IsVisible="{Binding #window.RecentlyUsedLogProfiles.Count}">
-						<TextBlock Classes="Dialog_ItemsGroup_Header" Text="{asXaml:StringResource LogProfileSelectionDialog.RecentlyUsedLogProfiles}" asControls:DialogElement.TextRole="ItemsGroupHeader"/>
+						<TextBlock Classes="Dialog_ItemsGroup_Header" Text="{asXaml:StringResource LogProfileSelectionDialog.RecentlyUsedLogProfiles}" asControls:TextElement.Role="DialogItemsGroupHeader"/>
 						<Border Classes="Dialog_ItemsGroup_Container">
 							<StackPanel>
 								<asControls:ListBox Name="recentlyUsedLogProfileListBox" 
@@ -324,7 +323,7 @@
 					
 					<!-- Other profiles -->
 					<StackPanel Name="otherLogProfilesPanel" IsVisible="{Binding #window.OtherLogProfiles.Count}">
-						<TextBlock Text="{Binding #window.OtherLogProfilesPanelTitle}" asControls:DialogElement.TextRole="ItemsGroupHeader"/>
+						<TextBlock Text="{Binding #window.OtherLogProfilesPanelTitle}" asControls:TextElement.Role="DialogItemsGroupHeader"/>
 						<Border Classes="Dialog_ItemsGroup_Container">
 							<asControls:ListBox Name="otherLogProfileListBox" 
 							                    Classes="LogProfiles" 
@@ -349,7 +348,7 @@
 
 					<!-- Template profiles -->
 					<StackPanel Name="templateLogProfilesPanel" IsVisible="{Binding #window.TemplateLogProfiles.Count}">
-						<TextBlock Text="{asXaml:StringResource LogProfileSelectionDialog.TemplateLogProfiles}" asControls:DialogElement.TextRole="ItemsGroupHeader"/>
+						<TextBlock Text="{asXaml:StringResource LogProfileSelectionDialog.TemplateLogProfiles}" asControls:TextElement.Role="DialogItemsGroupHeader"/>
 						<Border Classes="Dialog_ItemsGroup_Container">
 							<asControls:ListBox Name="templateLogProfileListBox" 
 							                    Classes="LogProfiles" 

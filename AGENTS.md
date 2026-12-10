@@ -172,7 +172,7 @@ public static TimeSpan? CalculateDurationBetweenLogs(...)
 - Namespace aliases follow the pattern `xmlns:asXaml="using:CarinaStudio.AppSuite.Xaml"`, `xmlns:appViewModels="using:CarinaStudio.ULogViewer.ViewModels"`.
 - Resource names use slash-separated paths: `Image/Icon.Details.Outline`, `Brush/SessionView.StatusBar.Background`.
 - To combine multiple bindings with boolean AND / OR, prefer the `{asXaml:AndBindings …}` / `{asXaml:OrBindings …}` markup extensions (comma-separated child `{Binding …}` entries) over a `MultiBinding` with `{x:Static aConverters:BoolConverters.And}` / `.Or`. The markup-extension form is more concise and is the established pattern across Carina Studio apps.
-- **`asControls:DialogItem` sizing** — use the default item size only when the item contains a **ComboBox** input or has a **description** (`asControls:DialogElement.TextRole="DescriptionBelowLabel"`); for every other item (plain TextBox/IntegerTextBox, ToggleSwitch, etc. with just a label) set `ItemSize="Small"`.
+- **`asControls:DialogItem` sizing** — use the default item size only when the item contains a **ComboBox** input or has a **description** (`asControls:TextElement.Role="DescriptionBelowLabel"`); for every other item (plain TextBox/IntegerTextBox, ToggleSwitch, etc. with just a label) set `ItemSize="Small"`.
 
 ### Comments
 

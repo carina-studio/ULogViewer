@@ -36,10 +36,10 @@
 			<asControls:ListBox Name="providerListBox" Classes="Dialog_ListBox" Height="{StaticResource Double/ScriptLogDataSourceProvidersDialog.ProviderListBox.Height}" ItemsSource="{x:Static appDataSources:LogDataSourceProviders.ScriptProviders}">
 				<asControls:ListBox.ItemTemplate>
 					<DataTemplate>
-						<Grid ColumnDefinitions="Auto,*,Auto">
+						<Grid Name="itemRoot" ColumnDefinitions="Auto,*,Auto">
 							<Panel Classes="ListBoxItem_Icon">
-								<Image Classes="Icon" IsVisible="{Binding $parent[ListBoxItem].IsSelected}" Source="{StaticResource Image/Code.Outline.Light}"/>
-								<Image Classes="Icon" IsVisible="{Binding !$parent[ListBoxItem].IsSelected}" Source="{StaticResource Image/Code.Outline}"/>
+								<Image Classes="Icon" IsVisible="{Binding $self.(asControls:SelectionElement.IsLightContentNeeded)}" Source="{StaticResource Image/Code.Outline.Light}"/>
+								<Image Classes="Icon" IsVisible="{Binding !$self.(asControls:SelectionElement.IsLightContentNeeded)}" Source="{StaticResource Image/Code.Outline}"/>
 							</Panel>
 							<TextBlock Classes="ListBoxItem_TextBlock" Grid.Column="1" Text="{Binding DisplayName}"/>
 							<Border Classes="InPlaceAction_Reserved" Grid.Column="1"/>
@@ -47,28 +47,28 @@
 								<Button Classes="InPlaceAction_Button" Command="{Binding #dialog.RemoveProviderCommand}" CommandParameter="{Binding $parent[ListBoxItem].DataContext}" ToolTip.Tip="{asXaml:StringResource Common.Delete}">
 									<asControls:Image Classes="InPlaceAction_Icon">
 										<DrawingImage>
-											<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
+											<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
 										</DrawingImage>
 									</asControls:Image>
 								</Button>
 								<Button Classes="InPlaceAction_Button" Command="{Binding #dialog.ExportProviderCommand}" CommandParameter="{Binding $parent[ListBoxItem].DataContext}" ToolTip.Tip="{asXaml:StringResource Common.Export}">
 									<asControls:Image Classes="InPlaceAction_Icon">
 										<DrawingImage>
-											<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Export}"/>
+											<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Export}"/>
 										</DrawingImage>
 									</asControls:Image>
 								</Button>
 								<Button Classes="InPlaceAction_Button" Command="{Binding #dialog.CopyProviderCommand}" CommandParameter="{Binding $parent[ListBoxItem].DataContext}" ToolTip.Tip="{asXaml:StringResource Common.Copy}">
 									<asControls:Image Classes="InPlaceAction_Icon">
 										<DrawingImage>
-											<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Copy.Outline}"/>
+											<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Copy.Outline}"/>
 										</DrawingImage>
 									</asControls:Image>
 								</Button>
 								<Button Classes="InPlaceAction_Button" Command="{Binding #dialog.EditProviderCommand}" CommandParameter="{Binding $parent[ListBoxItem].DataContext}" ToolTip.Tip="{asXaml:StringResource Common.Edit}">
 									<asControls:Image Classes="InPlaceAction_Icon">
 										<DrawingImage>
-											<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
+											<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
 										</DrawingImage>
 									</asControls:Image>
 								</Button>

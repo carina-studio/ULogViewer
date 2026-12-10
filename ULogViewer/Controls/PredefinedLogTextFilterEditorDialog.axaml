@@ -28,22 +28,22 @@
 
 					<!-- Name -->
 					<asControls:DialogItem Name="nameItem" ItemSize="Small">
-						<TextBlock Text="{asXaml:StringResource PredefinedLogTextFilterEditorDialog.Name}" asControls:DialogElement.TextRole="Label"/>
+						<TextBlock Text="{asXaml:StringResource PredefinedLogTextFilterEditorDialog.Name}" asControls:TextElement.Role="Label"/>
 						<TextBox Name="nameTextBox" asControls:DialogElement.IsDialogItemInput="True" MaxLength="256" PlaceholderText="{asXaml:StringResource Common.Required}"/>
 					</asControls:DialogItem>
 					<Separator asControls:DialogElement.SeparatorType="Item"/>
 					
 					<!-- Group -->
 					<asControls:DialogItem Name="groupNameItemContainer" ItemSize="Small">
-						<TextBlock Text="{asXaml:StringResource PredefinedLogTextFilterEditorDialog.GroupName}" asControls:DialogElement.TextRole="Label"/>
+						<TextBlock Text="{asXaml:StringResource PredefinedLogTextFilterEditorDialog.GroupName}" asControls:TextElement.Role="Label"/>
 						<TextBox Name="groupNameTextBox" asControls:DialogElement.IsDialogItemInput="True" MaxLength="64" PlaceholderText="{asXaml:StringResource Common.None}"/>
 					</asControls:DialogItem>
 					<Separator asControls:DialogElement.SeparatorType="Default"/>
 					<ToggleButton Name="selectGroupNameButton" Command="{Binding #window.ShowGroupNameSelectionMenu}" asControls:DialogElement.IsDialogItemInput="True" IsEnabled="{Binding Groups.Count, Source={x:Static appViewModels:PredefinedLogTextFilterManager.Default}}">
 						<Grid ColumnDefinitions="*,Auto">
 							<TextBlock Classes="Button_Text" Text="{asXaml:StringResource PredefinedLogTextFilterEditorDialog.SelectGroupName}"/>
-							<Image Classes="Button_DropDownIcon" Grid.Column="1" IsVisible="{Binding !$parent[ToggleButton].IsChecked}" Source="{DynamicResource Image/Icon.DropDown.Down}"/>
-							<Image Classes="Button_DropDownIcon" Grid.Column="1" IsVisible="{Binding $parent[ToggleButton].IsChecked}" Source="{DynamicResource Image/Icon.DropDown.Down.Light}"/>
+							<Image Classes="Button_DropDownIcon" Grid.Column="1" IsVisible="{asXaml:OrBindings {Binding !$parent[ToggleButton].IsChecked}, {Binding !$parent[ToggleButton].IsEnabled}}" Source="{DynamicResource Image/Icon.DropDown.Down}"/>
+							<Image Classes="Button_DropDownIcon" Grid.Column="1" IsVisible="{asXaml:AndBindings {Binding $parent[ToggleButton].IsChecked}, {Binding $parent[ToggleButton].IsEnabled}}" Source="{DynamicResource Image/Icon.DropDown.Down.Light}"/>
 						</Grid>
 					</ToggleButton>
 					<Separator asControls:DialogElement.SeparatorType="Item"/>
@@ -52,26 +52,26 @@
 					<asControls:DialogItem Name="patternItem">
 						<StackPanel>
 							<WrapPanel>
-								<TextBlock Text="{asXaml:StringResource PredefinedLogTextFilterEditorDialog.Regex}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource PredefinedLogTextFilterEditorDialog.Regex}" asControls:TextElement.Role="Label"/>
 								<Button asControls:DialogElement.ButtonRole="ShowInformation" Command="{x:Static app:Utility.OpenLinkCommand}" CommandParameter="{x:Static app:Uris.RegexReference}" ToolTip.Tip="{asXaml:StringResource Common.RegularExpression.Reference}">
 									<Image Classes="Icon" Source="{DynamicResource Image/Icon.Question.Outline}"/>
 								</Button>
 							</WrapPanel>
-							<TextBlock IsVisible="{Binding #patternEditor.IsPatternTextValid}" Text="{asXaml:StringResource RegexEditorDialog.Regex.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
-							<TextBlock IsVisible="{Binding !#patternEditor.IsPatternTextValid}" Text="{asXaml:StringResource Common.InvalidFormat}" asControls:DialogElement.TextRole="ErrorDescriptionBelowLabel"/>
+							<TextBlock IsVisible="{Binding #patternEditor.IsPatternTextValid}" Text="{asXaml:StringResource RegexEditorDialog.Regex.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
+							<TextBlock IsVisible="{Binding !#patternEditor.IsPatternTextValid}" Text="{asXaml:StringResource Common.InvalidFormat}" asControls:TextElement.Role="ErrorDescriptionBelowLabel"/>
 						</StackPanel>
 					</asControls:DialogItem>
 					<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
 					<appControls:PatternEditor Name="patternEditor" IsPhraseInputAssistanceEnabled="True" MinHeight="{DynamicResource Double/PredefinedLogTextFilterEditorDialog.RegexInput.Height}" PlaceholderText="{asXaml:StringResource Common.Required}"/>
 					<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
-					<SelectableTextBlock Text="{asXaml:StringResource DisplayableLogAnalysisRuleEditorDialog.Pattern.Description.Detailed}" asControls:DialogElement.TextRole="Description"/>
+					<SelectableTextBlock Text="{asXaml:StringResource DisplayableLogAnalysisRuleEditorDialog.Pattern.Description.Detailed}" asControls:TextElement.Role="Description"/>
 					<Separator asControls:DialogElement.SeparatorType="Item"/>
 					
 					<!-- Mode -->
 					<asControls:DialogItem>
 						<StackPanel>
-							<TextBlock Text="{asXaml:StringResource PredefinedLogTextFilterEditorDialog.Mode.Exclusion}" asControls:DialogElement.TextRole="Label"/>
-							<TextBlock Text="{asXaml:StringResource PredefinedLogTextFilterEditorDialog.Mode.Exclusion.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+							<TextBlock Text="{asXaml:StringResource PredefinedLogTextFilterEditorDialog.Mode.Exclusion}" asControls:TextElement.Role="Label"/>
+							<TextBlock Text="{asXaml:StringResource PredefinedLogTextFilterEditorDialog.Mode.Exclusion.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 						</StackPanel>
 						<ToggleSwitch Name="exclusiveModeSwitch" asControls:DialogElement.IsDialogItemInput="True"/>
 					</asControls:DialogItem>

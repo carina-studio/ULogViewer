@@ -47,21 +47,21 @@
 
 							<!-- Name -->
 							<asControls:DialogItem Name="nameItem" ItemSize="Small">
-								<TextBlock Text="{asXaml:StringResource DisplayableLogAnalysisRuleSetEditorDialog.Name}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource DisplayableLogAnalysisRuleSetEditorDialog.Name}" asControls:TextElement.Role="Label"/>
 								<TextBox Name="nameTextBox" asControls:DialogElement.IsDialogItemInput="True" MaxLength="256" PlaceholderText="{asXaml:StringResource Common.Required}"/>
 							</asControls:DialogItem>
 							<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 							<!-- Icon -->
 							<asControls:DialogItem>
-								<TextBlock Text="{asXaml:StringResource DisplayableLogAnalysisRuleSetEditorDialog.Icon}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource DisplayableLogAnalysisRuleSetEditorDialog.Icon}" asControls:TextElement.Role="Label"/>
 								<appControls:LogProfileIconComboBox Name="iconComboBox" Classes="Dialog_Item_ComboBox" IconColor="{Binding #iconColorComboBox.SelectedItem}"/>
 							</asControls:DialogItem>
 							<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 							<!-- Icon color -->
 							<asControls:DialogItem>
-								<TextBlock Text="{asXaml:StringResource DisplayableLogAnalysisRuleSetEditorDialog.IconColor}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource DisplayableLogAnalysisRuleSetEditorDialog.IconColor}" asControls:TextElement.Role="Label"/>
 								<appControls:LogProfileIconColorComboBox Name="iconColorComboBox" Classes="Dialog_Item_ComboBox"/>
 							</asControls:DialogItem>
 
@@ -74,8 +74,8 @@
 						<StackPanel>
 
 							<asControls:DialogItem Name="rulesItem" ItemSize="Small">
-								<TextBlock Text="{asXaml:StringResource DisplayableLogAnalysisRuleSetEditorDialog.Rules}" asControls:DialogElement.TextRole="Label"/>
-								<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !#ruleListBox.IsVisible}" Text="{asXaml:StringResource Common.None}" asControls:DialogElement.TextRole="Default"/>
+								<TextBlock Text="{asXaml:StringResource DisplayableLogAnalysisRuleSetEditorDialog.Rules}" asControls:TextElement.Role="Label"/>
+								<TextBlock HorizontalAlignment="Right" IsVisible="{Binding !#ruleListBox.IsVisible}" Text="{asXaml:StringResource Common.None}" asControls:TextElement.Role="DialogBody"/>
 							</asControls:DialogItem>
 							<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
 							<asControls:ListBox Name="ruleListBox" asControls:DialogElement.IsDialogItemInput="True" IsVisible="{Binding #dialog.Rules.Count}" ItemsPanel="{StaticResource ItemsPanelTemplate/StackPanel}" ItemsSource="{Binding #dialog.Rules}">
@@ -83,8 +83,8 @@
 									<DataTemplate x:DataType="appAnalysis:KeyLogAnalysisRuleSet+Rule">
 										<Grid Name="itemRoot" ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
 											<Panel Classes="ListBoxItem_Icon">
-												<Image Classes="Icon" IsVisible="{Binding $parent[ListBoxItem].IsSelected}" Source="{Binding ResultType, Converter={x:Static appConverters:DisplayableLogAnalysisResultIconConverter.Default}, ConverterParameter=Light}"/>
-												<Image Classes="Icon" IsVisible="{Binding !$parent[ListBoxItem].IsSelected}" Source="{Binding ResultType, Converter={x:Static appConverters:DisplayableLogAnalysisResultIconConverter.Default}}"/>
+												<Image Classes="Icon" IsVisible="{Binding $self.(asControls:SelectionElement.IsLightContentNeeded)}" Source="{Binding ResultType, Converter={x:Static appConverters:DisplayableLogAnalysisResultIconConverter.Default}, ConverterParameter=Light}"/>
+												<Image Classes="Icon" IsVisible="{Binding !$self.(asControls:SelectionElement.IsLightContentNeeded)}" Source="{Binding ResultType, Converter={x:Static appConverters:DisplayableLogAnalysisResultIconConverter.Default}}"/>
 											</Panel>
 											<asControls:SyntaxHighlightingTextBlock DefinitionSet="{Binding #dialog.RegexSyntaxHighlightingDefinitionSet}" FontFamily="{Binding PatternFontFamily, Source={x:Static appControls:ControlFonts.Default}}" Grid.Column="1" Text="{Binding Pattern}" TextTrimming="CharacterEllipsis"/>
 											<asControls:SyntaxHighlightingTextBlock DefinitionSet="{Binding #dialog.MessageSyntaxHighlightingDefinitionSet}" FontFamily="{Binding PatternFontFamily, Source={x:Static appControls:ControlFonts.Default}}" FontSize="{StaticResource Double/KeyLogAnalysisRuleSetEditorDialog.RuleListBox.Item.Message.FontSize}" Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="1" Margin="{StaticResource Thickness/KeyLogAnalysisRuleSetEditorDialog.RuleListBox.Message.Margin}" Opacity="{StaticResource Double/KeyLogAnalysisRuleSetEditorDialog.RuleListBox.Item.Message.Opacity}" Text="{Binding Message}" TextTrimming="CharacterEllipsis"/>

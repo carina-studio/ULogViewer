@@ -33,11 +33,11 @@
 		<StackPanel Classes="Dialog_ContentPanel">
 
 			<!-- Log properties -->
-			<TextBlock Text="{asXaml:StringResource JsonLogsSavingOptionsDialog.LogProperties}" asControls:DialogElement.TextRole="LabelAboveInputControl"/>
+			<TextBlock Text="{asXaml:StringResource JsonLogsSavingOptionsDialog.LogProperties}" asControls:TextElement.Role="LabelAboveInputControl"/>
 			<asControls:ListBox Name="logPropertyMapListBox" Background="{DynamicResource TextControlBackground}" DoubleClickOnItem="OnListBoxDoubleClickOnItem" Height="{DynamicResource Double/JsonLogsSavingOptionsDialog.ListBox.Height}" Grid.IsSharedSizeScope="True" ItemsSource="{Binding #dialog.LogPropertyMap}" LostFocus="OnListBoxLostFocus" SelectionChanged="OnListBoxSelectionChanged">
 				<ListBox.ItemTemplate>
 					<DataTemplate x:DataType="{x:Type sysCollections:KeyValuePair, x:TypeArguments='x:String, x:String'}">
-						<Grid>
+						<Grid Name="itemRoot">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="Auto" SharedSizeGroup="Value"/>
 								<ColumnDefinition Width="*"/>
@@ -45,20 +45,19 @@
 							</Grid.ColumnDefinitions>
 							<TextBlock Text="{Binding Value}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
 							<Border Classes="InPlaceAction_Reserved"/>
-							<abControls:FormattedTextBlock Arg1="{Binding Key}" Foreground="{DynamicResource Brush/Dialog.TextBlock.Foreground.Description}" Format="({0})" Grid.Column="1" IsVisible="{Binding !$parent[ListBoxItem].IsSelected}" Margin="{StaticResource Thickness/JsonLogsSavingOptionsDialog.ListBox.Key.Margin}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
-							<abControls:FormattedTextBlock Arg1="{Binding Key}" Format="({0})" Grid.Column="1" IsVisible="{Binding $parent[ListBoxItem].IsSelected}" Margin="{StaticResource Thickness/JsonLogsSavingOptionsDialog.ListBox.Key.Margin}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+							<abControls:FormattedTextBlock Arg1="{Binding Key}" Format="({0})" Grid.Column="1" Margin="{StaticResource Thickness/JsonLogsSavingOptionsDialog.ListBox.Key.Margin}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" asControls:TextElement.UseDescriptionForeground="True"/>
 							<StackPanel Grid.Column="2" IsVisible="{Binding $parent[ListBoxItem].IsPointerOver}" Orientation="Horizontal">
 								<Button Classes="InPlaceAction_Button" Command="{Binding #dialog.RemoveLogPropertyMapEntryCommand}" CommandParameter="{Binding $parent[ListBoxItem]}" ToolTip.Tip="{asXaml:StringResource Common.Delete}">
 									<asControls:Image Classes="InPlaceAction_Icon">
 										<DrawingImage>
-											<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
+											<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
 										</DrawingImage>
 									</asControls:Image>
 								</Button>
 								<Button Classes="InPlaceAction_Button" Command="{Binding #dialog.EditLogPropertyMapEntryCommand}" CommandParameter="{Binding $parent[ListBoxItem]}" ToolTip.Tip="{asXaml:StringResource Common.Edit}">
 									<asControls:Image Classes="InPlaceAction_Icon">
 										<DrawingImage>
-											<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
+											<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
 										</DrawingImage>
 									</asControls:Image>
 								</Button>
@@ -74,7 +73,7 @@
 				</ListBox.Styles>
 			</asControls:ListBox>
 			<Separator asControls:DialogElement.SeparatorType="Small"/>
-			<TextBlock Text="{asXaml:StringResource JsonLogsSavingOptionsDialog.LogProperties.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+			<TextBlock Text="{asXaml:StringResource JsonLogsSavingOptionsDialog.LogProperties.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 			
 		</StackPanel>
 		

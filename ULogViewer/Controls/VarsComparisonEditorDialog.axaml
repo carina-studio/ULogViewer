@@ -26,17 +26,17 @@
 		<Grid Classes="Dialog_ContentPanel" ColumnDefinitions="*,Auto,Auto,Auto,*" RowDefinitions="Auto,*">
 			
 			<!-- LHS Variable -->
-			<TextBlock Grid.Column="0" Text="{asXaml:StringResource VarAndConstComparisonEditorDialog.Variable}" asControls:DialogElement.TextRole="Label"/>
+			<TextBlock Grid.Column="0" Text="{asXaml:StringResource VarAndConstComparisonEditorDialog.Variable}" asControls:TextElement.Role="Label"/>
 			<TextBox Name="lhsVarTextBox" Classes="Dialog_TextBox" Grid.Column="0" Grid.Row="1" MaxLength="256"/>
 			<Separator Grid.Column="1" asControls:DialogElement.SeparatorType="Small"/>
 
 			<!-- Comparison type -->
-			<TextBlock Grid.Column="2" Text="{asXaml:StringResource VarAndConstComparisonEditorDialog.ComparisonType}" asControls:DialogElement.TextRole="Label"/>
+			<TextBlock Grid.Column="2" Text="{asXaml:StringResource VarAndConstComparisonEditorDialog.ComparisonType}" asControls:TextElement.Role="Label"/>
 			<asControls:EnumComboBox Name="comparisonTypeComboBox" Classes="Dialog_ComboBox" EnumType="{x:Type appAnalysis:ComparisonType}" Grid.Column="2" Grid.Row="1" MinWidth="{StaticResource Double/VarAndConstComparisonEditorDialog.ComparisonType.MinWidth}"/>
 			<Separator Grid.Column="3" asControls:DialogElement.SeparatorType="Small"/>
 
 			<!-- RHS Variable -->
-			<TextBlock Grid.Column="4" Text="{asXaml:StringResource VarAndConstComparisonEditorDialog.Variable}" asControls:DialogElement.TextRole="Label"/>
+			<TextBlock Grid.Column="4" Text="{asXaml:StringResource VarAndConstComparisonEditorDialog.Variable}" asControls:TextElement.Role="Label"/>
 			<TextBox Name="rhsVarTextBox" Classes="Dialog_TextBox" Grid.Column="4" Grid.Row="1" MaxLength="256"/>
 			
 		</Grid>

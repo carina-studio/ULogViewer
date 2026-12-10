@@ -26,21 +26,21 @@
 			<Setter Property="ItemTemplate">
 				<Setter.Value>
 					<DataTemplate>
-						<Grid ColumnDefinitions="*,Auto">
+						<Grid Name="itemRoot" ColumnDefinitions="*,Auto">
 							<asControls:SyntaxHighlightingTextBlock DefinitionSet="{Binding #window.CommandSyntaxHighlightingDefinitionSet}" FontFamily="{Binding PatternFontFamily, Source={x:Static appControls:ControlFonts.Default}}" Text="{Binding}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" VerticalAlignment="Center"/>
 							<Border Classes="InPlaceAction_Reserved"/>
 							<StackPanel Grid.Column="1" IsVisible="{Binding $parent[ListBoxItem].IsPointerOver}" Orientation="Horizontal">
 								<Button Classes="InPlaceAction_Button" Command="{Binding #window.RemoveSetupTeardownCommandCommand}" CommandParameter="{Binding $parent[ListBoxItem]}" ToolTip.Tip="{asXaml:StringResource Common.Delete}">
 									<asControls:Image Classes="InPlaceAction_Icon">
 										<DrawingImage>
-											<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
+											<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
 										</DrawingImage>
 									</asControls:Image>
 								</Button>
 								<Button Classes="InPlaceAction_Button" Command="{Binding #window.EditSetupTeardownCommandCommand}" CommandParameter="{Binding $parent[ListBoxItem]}" ToolTip.Tip="{asXaml:StringResource Common.Edit}">
 									<asControls:Image Classes="InPlaceAction_Icon">
 										<DrawingImage>
-											<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
+											<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
 										</DrawingImage>
 									</asControls:Image>
 								</Button>
@@ -78,7 +78,7 @@
 						<!-- Category -->
 						<asControls:DialogItem Name="categoryItem" IsVisible="{Binding #window.IsCategorySupported}" ItemSize="Small">
 							<WrapPanel VerticalAlignment="Center">
-								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.Category}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.Category}" asControls:TextElement.Role="Label"/>
 								<Button asControls:DialogElement.ButtonRole="ShowInformation"
 								        Command="{x:Static cs:PlatformCommands.OpenLinkCommand}" 
 								        CommandParameter="{Binding #window.CategoryReferenceUri}" 
@@ -104,7 +104,7 @@
 						<StackPanel IsVisible="{Binding #window.IsCommandSupported}">
 							<asControls:DialogItem Name="commandItemGrid" ItemSize="Small">
 								<WrapPanel VerticalAlignment="Center">
-									<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.Command}" asControls:DialogElement.TextRole="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.Command}" asControls:TextElement.Role="Label"/>
 									<Button asControls:DialogElement.ButtonRole="ShowInformation"
 									        Command="{x:Static cs:PlatformCommands.OpenLinkCommand}" 
 									        CommandParameter="{Binding #window.CommandReferenceUri}" 
@@ -136,7 +136,7 @@
 
 						<!-- Include standard error -->
 						<asControls:DialogItem Name="includeStderrItemGrid" IsVisible="{Binding #window.IsIncludeStandardErrorSupported}" ItemSize="Small">
-							<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.IncludeStandardError}" asControls:DialogElement.TextRole="Label"/>
+							<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.IncludeStandardError}" asControls:TextElement.Role="Label"/>
 							<ToggleSwitch Name="includeStderrSwitch" asControls:DialogElement.IsDialogItemInput="True"/>
 						</asControls:DialogItem>
 						<Separator IsVisible="{Binding #includeStderrItemGrid.IsVisible}" asControls:DialogElement.SeparatorType="Item"/>
@@ -144,7 +144,7 @@
 						<!-- Use text shell -->
 						<StackPanel IsVisible="{Binding #window.IsUseTextShellSupported}">
 							<asControls:DialogItem ItemSize="Small">
-								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.UseTextShell}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.UseTextShell}" asControls:TextElement.Role="Label"/>
 								<ToggleSwitch Name="useTextShellSwitch" asControls:DialogElement.IsDialogItemInput="True"/>
 							</asControls:DialogItem>
 							<Separator asControls:DialogElement.SeparatorType="Default"/>
@@ -158,7 +158,7 @@
 						<!-- File name -->
 						<StackPanel IsVisible="{Binding #window.IsFileNameSupported}">
 							<asControls:DialogItem ItemSize="Small">
-								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.FileName}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.FileName}" asControls:TextElement.Role="Label"/>
 								<TextBox Name="fileNameTextBox" asControls:DialogElement.IsDialogItemInput="True" PlaceholderText="{asXaml:StringResource Common.None}"/>
 							</asControls:DialogItem>
 							<Separator asControls:DialogElement.SeparatorType="Default"/>
@@ -173,7 +173,7 @@
 						<!-- Working directory -->
 						<StackPanel IsVisible="{Binding #window.IsWorkingDirectorySupported}">
 							<asControls:DialogItem ItemSize="Small">
-								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.WorkingDirectory}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.WorkingDirectory}" asControls:TextElement.Role="Label"/>
 								<TextBox Name="workingDirectoryTextBox" asControls:DialogElement.IsDialogItemInput="True" PlaceholderText="{asXaml:StringResource Common.None}"/>
 							</asControls:DialogItem>
 							<Separator asControls:DialogElement.SeparatorType="Default"/>
@@ -188,14 +188,14 @@
 						<!-- IP endpoint -->
 						<StackPanel IsVisible="{Binding #window.IsIPEndPointSupported}">
 							<asControls:DialogItem Name="ipAddressItem" ItemSize="Small">
-								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.IPEndPoint.Address}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.IPEndPoint.Address}" asControls:TextElement.Role="Label"/>
 								<abControls:IPAddressTextBox Name="ipAddressTextBox" 
 								                             asControls:DialogElement.IsDialogItemInput="True"
 								                             PlaceholderText="{asXaml:StringResource Common.None}"/>
 							</asControls:DialogItem>
 							<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
 							<asControls:DialogItem ItemSize="Small">
-								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.IPEndPoint.Port}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.IPEndPoint.Port}" asControls:TextElement.Role="Label"/>
 								<abControls:IntegerTextBox Name="portTextBox"
 								                           asControls:DialogElement.IsDialogItemInput="True" 
 								                           IsNullValueAllowed="False"
@@ -209,7 +209,7 @@
 						<!-- URI -->
 						<StackPanel IsVisible="{Binding #window.IsUriSupported}">
 							<asControls:DialogItem ItemSize="Small">
-								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.Uri}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.Uri}" asControls:TextElement.Role="Label"/>
 								<abControls:UriTextBox Name="uriTextBox" 
 								                       asControls:DialogElement.IsDialogItemInput="True" 
 								                       PlaceholderText="{asXaml:StringResource Common.None}"/>
@@ -220,7 +220,7 @@
 						<!-- Process ID -->
 						<StackPanel IsVisible="{Binding #window.IsProcessIdSupported}">
 							<asControls:DialogItem ItemSize="Small">
-								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.ProcessId}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.ProcessId}" asControls:TextElement.Role="Label"/>
 								<abControls:IntegerTextBox Name="processIdTextBox" 
 								                           asControls:DialogElement.IsDialogItemInput="True"
 								                           IsNullValueAllowed="True"
@@ -234,7 +234,7 @@
 						<!-- Process name -->
 						<StackPanel IsVisible="{Binding #window.IsProcessNameSupported}">
 							<asControls:DialogItem ItemSize="Small">
-								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.ProcessName}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.ProcessName}" asControls:TextElement.Role="Label"/>
 								<TextBox Name="processNameTextBox" 
 								         asControls:DialogElement.IsDialogItemInput="True" 
 								         MaxLength="128" 
@@ -246,7 +246,7 @@
 						<!-- Encoding -->
 						<StackPanel IsVisible="{Binding #window.IsEncodingSupported}">
 							<asControls:DialogItem>
-								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.Encoding}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.Encoding}" asControls:TextElement.Role="Label"/>
 								<ComboBox Name="encodingComboBox" 
 								          asControls:DialogElement.IsDialogItemInput="True" 
 								          ItemsSource="{Binding #window.Encodings}">
@@ -264,8 +264,8 @@
 						<StackPanel IsVisible="{Binding #window.IsLineAcrossDatagramsAllowedSupported}">
 							<asControls:DialogItem>
 								<StackPanel>
-									<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.IsLineAcrossDatagramsAllowed}" asControls:DialogElement.TextRole="Label"/>
-									<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.IsLineAcrossDatagramsAllowed.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+									<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.IsLineAcrossDatagramsAllowed}" asControls:TextElement.Role="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.IsLineAcrossDatagramsAllowed.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 								</StackPanel>
 								<ToggleSwitch Name="isLineAcrossDatagramsAllowedSwitch" asControls:DialogElement.IsDialogItemInput="True"/>
 							</asControls:DialogItem>
@@ -278,7 +278,7 @@
 								<StackPanel>
 									<WrapPanel>
 										<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.FormatJsonData}"
-										           asControls:DialogElement.TextRole="Label"/>
+										           asControls:TextElement.Role="Label"/>
 										<Button asControls:DialogElement.ButtonRole="ShowInformation"
 										        Command="{x:Static cs:PlatformCommands.OpenLinkCommand}" 
 										        CommandParameter="{x:Static app:Uris.FormattingJsonDataDocument}" 
@@ -298,7 +298,7 @@
 								<StackPanel>
 									<WrapPanel>
 										<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.FormatXmlData}"
-										           asControls:DialogElement.TextRole="Label"/>
+										           asControls:TextElement.Role="Label"/>
 										<Button asControls:DialogElement.ButtonRole="ShowInformation"
 										        Command="{x:Static cs:PlatformCommands.OpenLinkCommand}" 
 										        CommandParameter="{x:Static app:Uris.FormattingXmlDataDocument}" 
@@ -317,7 +317,7 @@
 							<asControls:DialogItem ItemSize="Small">
 								<WrapPanel VerticalAlignment="Center">
 									<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.ConnectionString}" 
-									           asControls:DialogElement.TextRole="Label"/>
+									           asControls:TextElement.Role="Label"/>
 									<Button asControls:DialogElement.ButtonRole="ShowInformation"
 									        Command="{x:Static cs:PlatformCommands.OpenLinkCommand}" 
 									        CommandParameter="{Binding #window.ConnectionStringReferenceUri}" 
@@ -353,8 +353,8 @@
 						<StackPanel IsVisible="{Binding #window.IsResourceOnAzureSupported}">
 							<asControls:DialogItem>
 								<StackPanel>
-									<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.IsResourceOnAzure}" asControls:DialogElement.TextRole="Label"/>
-									<TextBlock Text="{asXaml:StringResource LogDataSourceOptionsDialog.IsResourceOnAzure.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+									<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.IsResourceOnAzure}" asControls:TextElement.Role="Label"/>
+									<TextBlock Text="{asXaml:StringResource LogDataSourceOptionsDialog.IsResourceOnAzure.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 								</StackPanel>
 								<ToggleSwitch Name="isResourceOnAzureSwitch" asControls:DialogElement.IsDialogItemInput="True"/>
 							</asControls:DialogItem>
@@ -366,7 +366,7 @@
 							<asControls:DialogItem ItemSize="Small">
 								<WrapPanel VerticalAlignment="Center">
 									<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.QueryString}"
-									           asControls:DialogElement.TextRole="Label"/>
+									           asControls:TextElement.Role="Label"/>
 									<Button asControls:DialogElement.ButtonRole="ShowInformation"
 									        Command="{x:Static cs:PlatformCommands.OpenLinkCommand}" 
 									        CommandParameter="{Binding #window.QueryStringReferenceUri}" 
@@ -404,7 +404,7 @@
 						<StackPanel IsVisible="{Binding #window.IsUserNameSupported}">
 							<asControls:DialogItem Name="userNameItem" ItemSize="Small">
 								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.UserName}"
-								           asControls:DialogElement.TextRole="Label"/>
+								           asControls:TextElement.Role="Label"/>
 								<TextBox Name="userNameTextBox" 
 								         asControls:DialogElement.IsDialogItemInput="True" 
 								         PlaceholderText="{asXaml:StringResource Common.None}">
@@ -425,7 +425,7 @@
 						<StackPanel IsVisible="{Binding #window.IsPasswordSupported}">
 							<asControls:DialogItem Name="passwordItem" ItemSize="Small">
 								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.Password}"
-								           asControls:DialogElement.TextRole="Label"/>
+								           asControls:TextElement.Role="Label"/>
 								<TextBox Name="passwordTextBox" 
 								         asControls:DialogElement.IsDialogItemInput="True"
 								         PasswordChar="●" 
@@ -447,11 +447,11 @@
 						<StackPanel IsVisible="{Binding #window.IsSetupCommandsSupported}">
 							<asControls:DialogItem ItemSize="Small">
 								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.SetupCommands}"
-								           asControls:DialogElement.TextRole="Label"/>
+								           asControls:TextElement.Role="Label"/>
 								<TextBlock HorizontalAlignment="Right"
 								           IsVisible="{Binding !#setupCommandsListBox.IsVisible}" 
 								           Text="{asXaml:StringResource Common.None}"
-								           asControls:DialogElement.TextRole="Default"/>
+								           asControls:TextElement.Role="DialogBody"/>
 							</asControls:DialogItem>
 							<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
 							<asControls:ListBox Name="setupCommandsListBox" 
@@ -473,11 +473,11 @@
 						<StackPanel IsVisible="{Binding #window.IsTeardownCommandsSupported}">
 							<asControls:DialogItem ItemSize="Small">
 								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.TeardownCommands}"
-								           asControls:DialogElement.TextRole="Label"/>
+								           asControls:TextElement.Role="Label"/>
 								<TextBlock HorizontalAlignment="Right"
 								           IsVisible="{Binding !#teardownCommandsListBox.IsVisible}"
 								           Text="{asXaml:StringResource Common.None}"
-								           asControls:DialogElement.TextRole="Default"/>
+								           asControls:TextElement.Role="DialogBody"/>
 							</asControls:DialogItem>
 							<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
 							<asControls:ListBox Name="teardownCommandsListBox" 
@@ -497,11 +497,11 @@
 						<StackPanel IsVisible="{Binding #window.IsEnvironmentVariablesSupported}">
 							<asControls:DialogItem ItemSize="Small">
 								<TextBlock Text="{asXaml:StringResource LogDataSourceOptions.EnvironmentVariables}"
-								           asControls:DialogElement.TextRole="Label"/>
+								           asControls:TextElement.Role="Label"/>
 								<TextBlock HorizontalAlignment="Right" 
 								           IsVisible="{Binding !#environmentVariablesListBox.IsVisible}" 
 								           Text="{asXaml:StringResource Common.None}" 
-								           asControls:DialogElement.TextRole="Default"/>
+								           asControls:TextElement.Role="DialogBody"/>
 							</asControls:DialogItem>
 							<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
 							<asControls:ListBox Name="environmentVariablesListBox"
@@ -514,21 +514,21 @@
 							                    SelectionChanged="OnListBoxSelectionChanged">
 								<asControls:ListBox.ItemTemplate>
 									<DataTemplate x:DataType="{x:Type sys:Tuple, x:TypeArguments='x:String, x:String'}">
-										<Grid ColumnDefinitions="*,Auto">
+										<Grid Name="itemRoot" ColumnDefinitions="*,Auto">
 											<abControls:FormattedTextBlock Arg1="{Binding Item1}" Arg2="{Binding Item2}" Format="{}{0} = {1}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" VerticalAlignment="Center"/>
 											<Border Classes="InPlaceAction_Reserved"/>
 											<StackPanel Grid.Column="1" IsVisible="{Binding $parent[ListBoxItem].IsPointerOver}" Orientation="Horizontal">
 												<Button Classes="InPlaceAction_Button" Command="{Binding #window.RemoveEnvironmentVariableCommand}" CommandParameter="{Binding $parent[ListBoxItem].DataContext}" ToolTip.Tip="{asXaml:StringResource Common.Delete}">
 													<asControls:Image Classes="InPlaceAction_Icon">
 														<DrawingImage>
-															<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
+															<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Delete.Outline}"/>
 														</DrawingImage>
 													</asControls:Image>
 												</Button>
 												<Button Classes="InPlaceAction_Button" Command="{Binding #window.EditEnvironmentVariableCommand}" CommandParameter="{Binding $parent[ListBoxItem].DataContext}" ToolTip.Tip="{asXaml:StringResource Common.Edit}">
 													<asControls:Image Classes="InPlaceAction_Icon">
 														<DrawingImage>
-															<GeometryDrawing Brush="{Binding $parent[ListBoxItem].Foreground}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
+															<GeometryDrawing Brush="{Binding #itemRoot.(TextElement.Foreground)}" Geometry="{StaticResource Geometry/Icon.Edit.Outline}"/>
 														</DrawingImage>
 													</asControls:Image>
 												</Button>

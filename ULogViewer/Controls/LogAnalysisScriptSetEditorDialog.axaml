@@ -54,21 +54,21 @@
 							
 							<!-- Name -->
 							<asControls:DialogItem Name="nameItem" ItemSize="Small">
-								<TextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.Name}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.Name}" asControls:TextElement.Role="Label"/>
 								<TextBox Name="nameTextBox" asControls:DialogElement.IsDialogItemInput="True" MaxLength="256" PlaceholderText="{asXaml:StringResource Common.Required}"/>
 							</asControls:DialogItem>
 							<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 							<!-- Icon -->
 							<asControls:DialogItem>
-								<TextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.Icon}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.Icon}" asControls:TextElement.Role="Label"/>
 								<appControls:LogProfileIconComboBox Name="iconComboBox" IconColor="{Binding #iconColorComboBox.SelectedItem}" asControls:DialogElement.IsDialogItemInput="True"/>
 							</asControls:DialogItem>
 							<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 							<!-- Icon color -->
 							<asControls:DialogItem>
-								<TextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.IconColor}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.IconColor}" asControls:TextElement.Role="Label"/>
 								<appControls:LogProfileIconColorComboBox Name="iconColorComboBox" asControls:DialogElement.IsDialogItemInput="True"/>
 							</asControls:DialogItem>
 							<Separator asControls:DialogElement.SeparatorType="Item"/>
@@ -78,8 +78,8 @@
 						<!-- Contextual-based -->
 						<asControls:DialogItem>
 							<StackPanel>
-								<TextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.IsContextualBased}" asControls:DialogElement.TextRole="Label"/>
-								<TextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.IsContextualBased.Description}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+								<TextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.IsContextualBased}" asControls:TextElement.Role="Label"/>
+								<TextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.IsContextualBased.Description}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 							</StackPanel>
 							<ToggleSwitch Name="contextBasedToggleSwitch" asControls:DialogElement.IsDialogItemInput="True"/>
 						</asControls:DialogItem>
@@ -95,7 +95,7 @@
 						<!-- Setup script -->
 						<asControls:DialogItem>
 							<WrapPanel VerticalAlignment="Center">
-								<TextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.SetupScript}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.SetupScript}" asControls:TextElement.Role="Label"/>
 								<Button asControls:DialogElement.ButtonRole="ShowInformation" Command="{x:Static app:Utility.OpenLinkCommand}" CommandParameter="{Binding #window.SetupScriptDocumentUri}" ToolTip.Tip="{asXaml:StringResource Common.Help}">
 									<Image Classes="Icon" Source="{DynamicResource Image/Icon.Question.Outline}"/>
 								</Button>
@@ -103,13 +103,13 @@
 							<asControls:EnumComboBox EnumType="{x:Type asScripting:ScriptLanguage}" asControls:DialogElement.IsDialogItemInput="True" SelectedItem="{ReflectionBinding #setupScriptEditor.ScriptLanguage, Mode=TwoWay}"/>
 						</asControls:DialogItem>
 						<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
-						<SelectableTextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.SetupScript.Description}" asControls:DialogElement.TextRole="Description"/>
+						<SelectableTextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.SetupScript.Description}" asControls:TextElement.Role="Description"/>
 						<Separator asControls:DialogElement.SeparatorType="Item"/>
 
 						<!-- Analysis script -->
 						<asControls:DialogItem>
 							<WrapPanel VerticalAlignment="Center">
-								<TextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.AnalysisScript}" asControls:DialogElement.TextRole="Label"/>
+								<TextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.AnalysisScript}" asControls:TextElement.Role="Label"/>
 								<Button asControls:DialogElement.ButtonRole="ShowInformation" Command="{x:Static app:Utility.OpenLinkCommand}" CommandParameter="{Binding #window.AnalysisScriptDocumentUri}" ToolTip.Tip="{asXaml:StringResource Common.Help}">
 									<Image Classes="Icon" Source="{DynamicResource Image/Icon.Question.Outline}"/>
 								</Button>
@@ -117,7 +117,7 @@
 							<asControls:EnumComboBox EnumType="{x:Type asScripting:ScriptLanguage}" asControls:DialogElement.IsDialogItemInput="True" SelectedItem="{ReflectionBinding #analysisScriptEditor.ScriptLanguage, Mode=TwoWay}"/>
 						</asControls:DialogItem>
 						<Separator asControls:DialogElement.SeparatorType="InnerItem"/>
-						<SelectableTextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.AnalysisScript.Description}" asControls:DialogElement.TextRole="Description"/>
+						<SelectableTextBlock Text="{asXaml:StringResource LogAnalysisScriptSetEditorDialog.AnalysisScript.Description}" asControls:TextElement.Role="Description"/>
 						
 					</StackPanel>
 				</Border>

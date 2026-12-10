@@ -27,7 +27,7 @@
 		<StackPanel Classes="Dialog_ContentPanel">
 
 			<!-- Log level -->
-			<TextBlock Text="{DynamicResource String/LogLevelMapEntryEditor.Writing.LogLevel}" asControls:DialogElement.TextRole="LabelAboveInputControl"/>
+			<TextBlock Text="{DynamicResource String/LogLevelMapEntryEditor.Writing.LogLevel}" asControls:TextElement.Role="LabelAboveInputControl"/>
 			<ComboBox Name="logLevelComboBox" Classes="Dialog_ComboBox">
 				<appLogs:LogLevel>Undefined</appLogs:LogLevel>
 				<appLogs:LogLevel>Info</appLogs:LogLevel>
@@ -43,7 +43,7 @@
 					<DataTemplate>
 						<Grid ColumnDefinitions="Auto,*">
 							<Border Classes="ListBoxItem_Icon" 
-							        BorderBrush="{DynamicResource ComboBoxItemForeground}"
+							        BorderBrush="{Binding $self.(TextElement.Foreground)}"
 							        BorderThickness="1"
 							        CornerRadius="1"
 							        Padding="1">
@@ -57,7 +57,7 @@
 			<Separator asControls:DialogElement.SeparatorType="Default"/>
 			
 			<!-- Text -->
-			<TextBlock Text="{DynamicResource String/LogLevelMapEntryEditor.Writing.Text}" asControls:DialogElement.TextRole="LabelAboveInputControl"/>
+			<TextBlock Text="{DynamicResource String/LogLevelMapEntryEditor.Writing.Text}" asControls:TextElement.Role="LabelAboveInputControl"/>
 			<TextBox Name="textBox" Classes="Dialog_TextBox" MaxLength="256" PropertyChanged="OnTextBoxPropertyChanged"/>
 
 		</StackPanel>

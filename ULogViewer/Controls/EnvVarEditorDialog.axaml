@@ -25,12 +25,12 @@
 		<StackPanel Classes="Dialog_ContentPanel">
 			
 			<!-- Name -->
-			<TextBlock Text="{asXaml:StringResource EnvVarEditorDialog.Name}" asControls:DialogElement.TextRole="LabelAboveInputControl"/>
+			<TextBlock Text="{asXaml:StringResource EnvVarEditorDialog.Name}" asControls:TextElement.Role="LabelAboveInputControl"/>
 			<TextBox Name="nameTextBox" Classes="Dialog_TextBox" MaxLength="64"/>
 			<Separator asControls:DialogElement.SeparatorType="Default"/>
 					
 			<!-- Value -->
-			<TextBlock Text="{asXaml:StringResource EnvVarEditorDialog.Value}" asControls:DialogElement.TextRole="LabelAboveInputControl"/>
+			<TextBlock Text="{asXaml:StringResource EnvVarEditorDialog.Value}" asControls:TextElement.Role="LabelAboveInputControl"/>
 			<TextBox Name="valueTextBox" Classes="Dialog_TextBox" Height="{StaticResource Double/EnvVarEditorDialog.Value.Height}" HorizontalAlignment="Stretch" MaxLength="8191"/>
 			
 		</StackPanel>

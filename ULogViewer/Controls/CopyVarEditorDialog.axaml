@@ -25,12 +25,12 @@
 		<StackPanel Classes="Dialog_ContentPanel">
 			
 			<!-- Source variable -->
-			<TextBlock Text="{asXaml:StringResource CopyVarEditorDialog.SourceVariable}" asControls:DialogElement.TextRole="LabelAboveInputControl"/>
+			<TextBlock Text="{asXaml:StringResource CopyVarEditorDialog.SourceVariable}" asControls:TextElement.Role="LabelAboveInputControl"/>
 			<TextBox Name="sourceVarTextBox" Classes="Dialog_TextBox" MaxLength="256"/>
 			<Separator asControls:DialogElement.SeparatorType="Default"/>
 
 			<!-- Target variable -->
-			<TextBlock Text="{asXaml:StringResource CopyVarEditorDialog.TargetVariable}" asControls:DialogElement.TextRole="LabelAboveInputControl"/>
+			<TextBlock Text="{asXaml:StringResource CopyVarEditorDialog.TargetVariable}" asControls:TextElement.Role="LabelAboveInputControl"/>
 			<TextBox Name="targetVarTextBox" Classes="Dialog_TextBox" MaxLength="256"/>
 			
 		</StackPanel>

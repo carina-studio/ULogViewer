@@ -26,14 +26,14 @@
 		<StackPanel Classes="Dialog_ContentPanel">
 
 			<!-- Message -->
-			<TextBlock Name="messageTextBlock" Text=" " asControls:DialogElement.TextRole="LabelAboveInputControl"/>
+			<TextBlock Name="messageTextBlock" Text=" " asControls:TextElement.Role="LabelAboveInputControl"/>
 
 			<!-- Date time -->
 			<abControls:DateTimeTextBox Name="dateTimeTextBox" Classes="Dialog_TextBox" PropertyChanged="OnDateTimeTextBoxPropertyChanged"/>
 			<Separator asControls:DialogElement.SeparatorType="Small"/>
-			<TextBlock Text="{Binding #dateTimeTextBox.Value}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+			<TextBlock Text="{Binding #dateTimeTextBox.Value}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 			<Separator asControls:DialogElement.SeparatorType="Default"/>
-			<SelectableTextBlock Text="{asXaml:StringResource DateTimeTextBox.FormatDescription}" asControls:DialogElement.TextRole="DescriptionBelowLabel"/>
+			<SelectableTextBlock Text="{asXaml:StringResource DateTimeTextBox.FormatDescription}" asControls:TextElement.Role="DescriptionBelowLabel"/>
 			
 		</StackPanel>
 
