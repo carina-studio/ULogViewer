@@ -54,7 +54,14 @@
 							        BorderThickness="1"
 							        CornerRadius="1"
 							        Padding="1">
-								<Border Background="{Binding Converter={x:Static appConverters:LogLevelBrushConverter.Background}}" />
+								<Border>
+									<Border.Background>
+										<MultiBinding Converter="{x:Static appConverters:LogLevelBrushConverter.Background}">
+											<Binding/>
+											<Binding Path="$self.ActualThemeVariant"/>
+										</MultiBinding>
+									</Border.Background>
+								</Border>
 							</Border>
 							<TextBlock Classes="ListBoxItem_TextBlock" Grid.Column="1" Text="{Binding Converter={x:Static appControls:SessionView.LogLevelNameConverter}}"/>
 						</Grid>

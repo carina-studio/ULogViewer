@@ -105,7 +105,7 @@ namespace CarinaStudio.ULogViewer.Controls
 			return $" - {name}";
 		});
 		/// <summary>
-		/// <see cref="IMultiValueConverter"/> to convert from state of status bar and activation state of window to background brush of status bar.
+		/// <see cref="IMultiValueConverter"/> to convert from state of status bar, activation state of window and theme mode of application to background brush of status bar.
 		/// </summary>
 		public static readonly IMultiValueConverter StatusBarBackgroundConverter = new FuncMultiValueConverter<object?, IBrush?>(values =>
 		{
@@ -1502,6 +1502,13 @@ namespace CarinaStudio.ULogViewer.Controls
 		/// Check whether log files can be selected to let the application match log profile for them or not.
 		/// </summary>
 		public bool CanSelectLogFilesWithoutLogProfile => this.GetValue(CanSelectLogFilesWithoutLogProfileProperty);
+
+
+		/// <summary>
+		/// Check for application update.
+		/// </summary>
+		public void CheckForApplicationUpdate() =>
+			_ = this.Application.CheckForApplicationUpdateAsync(true);
 
 
 		// Clear target log range to scroll to.
@@ -3140,6 +3147,44 @@ namespace CarinaStudio.ULogViewer.Controls
 		int MaxDisplayLineCountForEachLog => this.GetValue(MaxDisplayLineCountForEachLogProperty);
 
 
+		// Called when actual theme variant of the view changed.
+		void OnActualThemeVariantChanged()
+		{
+			// check state
+			if (this.attachedWindow is null)
+				return;
+
+			// recreate item templates which use brushes of theme
+			this.logPropertyViewBorderPointerOverBrush = null;
+			this.selectableValueLogItemBackgroundBrush = null;
+			this.selectableValueLogItemBackgroundBrushWindowInactive = null;
+			if (this.DataContext is Session { LogProfile: { } profile } session && session.DisplayLogProperties.IsNotEmpty())
+			{
+				this.logListBox.ItemTemplate = this.CreateLogItemTemplate(profile, session.DisplayLogProperties);
+				this.markedLogListBox.ItemTemplate = this.CreateMarkedLogItemTemplate(session, profile, session.DisplayLogProperties);
+			}
+
+			// recreate syntax highlighting definitions
+			this.RegexSyntaxHighlightingDefinitionSet = RegexSyntaxHighlighting.CreateDefinitionSet(this.Application);
+
+			// update icon of log level filters
+			this.UpdateLogLevelFiltersIconBrush();
+
+			// update cursor of log chart
+			this.logChartHandCursor = null;
+			this.logChartHandCursorValueToken = this.logChartHandCursorValueToken.DisposeAndReturnNull();
+			this.UpdateLogChartCursor();
+
+			// update colors and paints of log chart
+			this.InvalidateLogChartSeriesColors();
+			this.UpdateLogChartPaints();
+			this.areLogChartAxesReady = false;
+			this.logChartToolTip = null;
+			this.UpdateLogChartToolTip();
+			this.UpdateLogChartSeries();
+		}
+
+
 		// Called when application string resources updated.
 		void OnApplicationStringsUpdated(object? sender, EventArgs e)
 		{
@@ -3397,7 +3442,6 @@ namespace CarinaStudio.ULogViewer.Controls
 			var markIndicatorSize = app.FindResourceOrDefault<double>("Double/SessionView.LogListBox.MarkIndicator.Size");
 			var markIndicatorMargin = app.FindResourceOrDefault<Thickness>("Thickness/SessionView.LogListBox.MarkIndicator.Margin");
 			var splitterWidth = app.FindResourceOrDefault<double>("Double/GridSplitter.Thickness");
-			var separatorBrush = app.FindResourceOrDefault<IBrush>("Brush/SessionView.LogHeader.Separator");
 			var separatorMargin = app.FindResourceOrDefault<Thickness>("Thickness/SessionView.LogHeader.Separator.Margin");
 			var minHeaderWidth = app.FindResourceOrDefault<double>("Double/SessionView.LogHeader.MinWidth");
 			var colorIndicatorBorderThickness = app.FindResourceOrDefault<Thickness>("Thickness/SessionView.LogListBox.ColorIndicator.Border");
@@ -3488,7 +3532,7 @@ namespace CarinaStudio.ULogViewer.Controls
 				{
 					var border = new Border().Also(border =>
 					{
-						border.Background = separatorBrush;
+						border.BindToResource(Border.BackgroundProperty, this, "Brush/SessionView.LogHeader.Separator");
 						border.HorizontalAlignment = HorizontalAlignment.Center;
 						border.IsHitTestVisible = false;
 						border.VerticalAlignment = VerticalAlignment.Stretch;
@@ -4576,6 +4620,8 @@ namespace CarinaStudio.ULogViewer.Controls
 					}
 				}
 			}
+			else if (property == ThemeVariantScope.ActualThemeVariantProperty && this.attachedWindow is not null)
+				this.SynchronizationContext.Post(this.OnActualThemeVariantChanged);
 			else if (property == DataContextProperty)
 			{
 				(change.OldValue as Session)?.Let(this.DetachFromSession);
@@ -5655,6 +5701,20 @@ namespace CarinaStudio.ULogViewer.Controls
 		/// </summary>
 		/// <remarks>Type of parameter is <see cref="LogProfile"/>.</remarks>
 		public ICommand SetLogProfileCommand { get; }
+
+
+		/// <summary>
+		/// Show application info dialog.
+		/// </summary>
+		public void ShowApplicationInfoDialog() =>
+			_ = this.Application.ShowApplicationInfoDialogAsync();
+
+
+		/// <summary>
+		/// Show application options dialog.
+		/// </summary>
+		public void ShowApplicationOptionsDialog() =>
+			_ = this.Application.ShowApplicationOptionsDialogAsync();
 
 
 		// Show file in system file explorer.

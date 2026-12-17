@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -14,6 +15,7 @@ using CarinaStudio.ULogViewer.ViewModels.Analysis.ContextualBased;
 using CarinaStudio.Windows.Input;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -25,15 +27,10 @@ namespace CarinaStudio.ULogViewer.Controls;
 /// </summary>
 class OperationDurationAnalysisRuleSetEditorDialog : AppSuite.Controls.Dialog<IULogViewerApplication>
 {
-	/// <summary>
-	/// Definition set of patterns of rule.
-	/// </summary>
-	public static readonly SyntaxHighlightingDefinitionSet PatternDefinitionSet = RegexSyntaxHighlighting.CreateDefinitionSet(IAvaloniaApplication.Current);
-	
-	
 	// Static fields.
 	static readonly Dictionary<OperationDurationAnalysisRuleSet, OperationDurationAnalysisRuleSetEditorDialog> DialogWithEditingRuleSets = new();
 	static readonly SettingKey<bool> DonotShowRestrictionsWithNonProVersionKey = new("OperationDurationAnalysisRuleSetEditorDialog.DonotShowRestrictionsWithNonProVersion");
+	static readonly DirectProperty<OperationDurationAnalysisRuleSetEditorDialog, SyntaxHighlightingDefinitionSet> PatternDefinitionSetProperty = AvaloniaProperty.RegisterDirect<OperationDurationAnalysisRuleSetEditorDialog, SyntaxHighlightingDefinitionSet>(nameof(PatternDefinitionSet), d => d.PatternDefinitionSet);
 
 	
 	// Fields.
@@ -50,6 +47,7 @@ class OperationDurationAnalysisRuleSetEditorDialog : AppSuite.Controls.Dialog<IU
 	/// </summary>
 	public OperationDurationAnalysisRuleSetEditorDialog()
 	{
+		this.UpdateSyntaxHighlightingDefinitionSets();
 		this.AddRuleAfterCommand = new Command<OperationDurationAnalysisRuleSet.Rule>(this.AddRuleAfter);
 		this.AddRuleBeforeCommand = new Command<OperationDurationAnalysisRuleSet.Rule>(this.AddRuleBefore);
 		this.CopyRuleCommand = new Command<OperationDurationAnalysisRuleSet.Rule>(this.CopyRule);
@@ -343,6 +341,15 @@ class OperationDurationAnalysisRuleSetEditorDialog : AppSuite.Controls.Dialog<IU
 	}
 	
 
+	/// <inheritdoc/>
+	protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+	{
+		base.OnPropertyChanged(change);
+		if (change.Property == ThemeVariantScope.ActualThemeVariantProperty)
+			this.SynchronizationContext.Post(this.UpdateSyntaxHighlightingDefinitionSets);
+	}
+
+
 	/// <summary>
 	/// Open online documentation.
 	/// </summary>
@@ -350,6 +357,16 @@ class OperationDurationAnalysisRuleSetEditorDialog : AppSuite.Controls.Dialog<IU
 	public void OpenDocumentation() =>
 		Platform.OpenLink("https://carinastudio.net/ULogViewer/LogAnalysis#OperationDurationAnalysis");
 #pragma warning restore CA1822
+
+
+	/// <summary>
+	/// Definition set of patterns of rule.
+	/// </summary>
+	public SyntaxHighlightingDefinitionSet PatternDefinitionSet
+	{
+		get;
+		private set => this.SetAndRaise(PatternDefinitionSetProperty, ref field, value);
+	}
 
 
 	// Remove rule.
@@ -394,5 +411,13 @@ class OperationDurationAnalysisRuleSetEditorDialog : AppSuite.Controls.Dialog<IU
 		if (ruleSet is not null)
 			DialogWithEditingRuleSets[ruleSet] = dialog;
 		dialog.Show(parent);
+	}
+
+
+	// Update syntax highlighting definition sets to match the theme.
+	[MemberNotNull(nameof(PatternDefinitionSet))]
+	void UpdateSyntaxHighlightingDefinitionSets()
+	{
+		this.PatternDefinitionSet = RegexSyntaxHighlighting.CreateDefinitionSet(this.Application);
 	}
 }

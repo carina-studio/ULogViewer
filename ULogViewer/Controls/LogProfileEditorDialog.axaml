@@ -294,7 +294,14 @@
 													        BorderThickness="1"
 													        CornerRadius="1"
 													        Padding="1">
-														<Border Background="{Binding Converter={x:Static appConverters:LogLevelBrushConverter.Background}}"/>
+														<Border>
+															<Border.Background>
+																<MultiBinding Converter="{x:Static appConverters:LogLevelBrushConverter.Background}">
+																	<Binding/>
+																	<Binding Path="$self.ActualThemeVariant"/>
+																</MultiBinding>
+															</Border.Background>
+														</Border>
 													</Border>
 													<TextBlock Classes="ListBoxItem_TextBlock" Grid.Column="1" Text="{Binding Converter={x:Static appControls:LogProfileEditorDialog.LogLevelNameConverter}}" VerticalAlignment="Center"/>
 												</Grid>
@@ -343,7 +350,14 @@
 															        BorderThickness="1"
 															        CornerRadius="1"
 															        Padding="1">
-																<Border Background="{Binding Value, Converter={x:Static appConverters:LogLevelBrushConverter.Background}}" />
+																<Border>
+																	<Border.Background>
+																		<MultiBinding Converter="{x:Static appConverters:LogLevelBrushConverter.Background}">
+																			<Binding Path="Value"/>
+																			<Binding Path="$self.ActualThemeVariant"/>
+																		</MultiBinding>
+																	</Border.Background>
+																</Border>
 															</Border>
 															<TextBlock Classes="ListBoxItem_TextBlock" Grid.Column="1" Text="{Binding Value, Converter={x:Static appControls:SessionView.LogLevelNameConverter}}"/>
 														</Grid>
@@ -756,7 +770,14 @@
 													        BorderThickness="1"
 													        CornerRadius="1"
 													        Padding="1">
-														<Border Background="{Binding Key, Converter={x:Static appConverters:LogLevelBrushConverter.Background}}" />
+														<Border>
+															<Border.Background>
+																<MultiBinding Converter="{x:Static appConverters:LogLevelBrushConverter.Background}">
+																	<Binding Path="Key"/>
+																	<Binding Path="$self.ActualThemeVariant"/>
+																</MultiBinding>
+															</Border.Background>
+														</Border>
 													</Border>
 													<TextBlock Classes="ListBoxItem_TextBlock" Grid.Column="1" Text="{Binding Key, Converter={x:Static appConverters:EnumConverters.LogLevel}}"/>
 												</Grid>

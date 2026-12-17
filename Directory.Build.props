@@ -2,13 +2,13 @@
     <PropertyGroup>
 
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-        <AppSuiteVersion>4.0.8.1210-dev</AppSuiteVersion>
+        <AppSuiteVersion>4.0.10.1217-dev</AppSuiteVersion>
         <Authors>Carina Studio</Authors>
         <AvaloniaVersion>12.2.1</AvaloniaVersion>
         <AvaloniaXamlBehaviorsVersion>12.2.0</AvaloniaXamlBehaviorsVersion>
         <Company>Carina Studio</Company>
         <Copyright>© 2021-$([System.DateTime]::Now.Year) Carina Studio</Copyright>
-        <DotNetLibVersion>11.0.0</DotNetLibVersion>
+        <DotNetLibVersion>11.0.1</DotNetLibVersion>
         <NoWin32Manifest>true</NoWin32Manifest>
         <Nullable>enable</Nullable>
         <RuntimeIdentifiers>win-x64;win-arm64;linux-x64;linux-arm64;osx-x64;osx-arm64</RuntimeIdentifiers>

@@ -87,7 +87,7 @@
 											<Image Classes="Icon" IsVisible="{Binding !$self.(asControls:SelectionElement.IsLightContentNeeded)}" Source="{Binding ResultType, Converter={x:Static appConverters:DisplayableLogAnalysisResultIconConverter.Default}}"/>
 										</Panel>
 										<TextBlock Classes="ListBoxItem_TextBlock" Grid.Column="1" Text="{Binding OperationName}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
-										<asControls:SyntaxHighlightingTextBlock DefinitionSet="{x:Static appControls:OperationCountingAnalysisRuleSetEditorDialog.PatternDefinitionSet}" 
+										<asControls:SyntaxHighlightingTextBlock DefinitionSet="{Binding #dialog.PatternDefinitionSet}" 
 											FontSize="{StaticResource Double/OperationCountingAnalysisRuleSetEditorDialog.RuleListBox.Item.Pattern.FontSize}"
 											Grid.Column="1"
 											Grid.ColumnSpan="2"

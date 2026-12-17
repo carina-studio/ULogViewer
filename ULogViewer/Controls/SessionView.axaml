@@ -322,7 +322,12 @@
 					<Setter Property="Width" Value="{StaticResource Double/MenuItem.Icon.Size}"/>
 				</Style>
 				<Style Selector="Border.LogLevelIcon">
-					<Setter Property="Background" Value="{Binding Converter={x:Static appConverters:LogLevelBrushConverter.Background}}"/>
+					<Setter Property="Background">
+						<MultiBinding Converter="{x:Static appConverters:LogLevelBrushConverter.Background}">
+							<Binding/>
+							<Binding Path="$self.ActualThemeVariant"/>
+						</MultiBinding>
+					</Setter>
 				</Style>
 				<Style Selector="MenuItem.LogLevel">
 					<Setter Property="Header">
@@ -445,7 +450,7 @@
 
 		<!-- Other actions menu -->
 		<ContextMenu x:Key="otherActionsMenu" Placement="Bottom">
-			<MenuItem Command="{Binding #root.((app:App)Application).ShowApplicationOptionsDialog}" 
+			<MenuItem Command="{Binding #root.ShowApplicationOptionsDialog}" 
 			          Header="{asXaml:StringResource SessionView.AppOptions}">
 				<MenuItem.Icon>
 					<Image Classes="MenuItem_Icon" Source="{StaticResource Image/Icon.Settings.Outline}"/>
@@ -543,7 +548,7 @@
 					<Image Classes="MenuItem_Icon" Source="{StaticResource Image/Icon.Chat.Outline}"/>
 				</MenuItem.Icon>
 			</MenuItem>
-			<MenuItem Command="{Binding #root.((app:App)Application).ShowApplicationInfoDialog}" 
+			<MenuItem Command="{Binding #root.ShowApplicationInfoDialog}" 
 			          Header="{asXaml:StringResource SessionView.AppInfo}">
 				<MenuItem.Icon>
 					<Image Classes="MenuItem_Icon" Source="{StaticResource Image/Icon.Information.Outline}"/>
@@ -1220,7 +1225,7 @@
 						<!-- Update application -->
 						<Button Name="updateAppButton"
 						        BorderThickness="1"
-						        Command="{Binding #root.((app:App)Application).CheckForApplicationUpdate}"
+						        Command="{Binding #root.CheckForApplicationUpdate}"
 						        IsVisible="{asXaml:AndBindings
 						            {Binding #root.Application.UpdateInfo, Converter={x:Static ObjectConverters.IsNotNull}},
 						            {Binding #root.IsApplicationUpdateNotificationEnabled}
@@ -1691,6 +1696,7 @@
 					<MultiBinding Converter="{x:Static appControls:SessionView.StatusBarBackgroundConverter}">
 						<Binding Path="#root.StatusBarState"/>
 						<Binding Path="$parent[Window].IsActive"/>
+						<Binding Path="#root.Application.EffectiveThemeMode"/>
 					</MultiBinding>
 				</Border.Background>
 
@@ -3000,7 +3006,7 @@
 					               {Binding !IsLogFileSupported}
 					           }"
 					           Text="{asXaml:StringResource SessionView.LogFileIsUnsupported}"/>
-					<Border Background="{StaticResource Brush/SessionView.SidePanel.FullPanelHint.Background}" 
+					<Border Background="{DynamicResource Brush/SessionView.SidePanel.FullPanelHint.Background}" 
 					        Grid.Row="1" 
 					        IsVisible="{Binding !IsProVersionActivated}">
 						<TextBlock Classes="SessionView_SidePanel_FullPanelHint"

@@ -53,8 +53,7 @@ partial class LogStringPropertyDialog : AppSuite.Controls.Dialog<IULogViewerAppl
 			it.GetObservable(TextBox.SelectionEndProperty).Subscribe(() => this.updateCanSearchOnInternetAction?.Schedule());
 			it.DefinitionSet = new SyntaxHighlightingDefinitionSet("Found text").Also(definitionSet =>
 			{
-				this.propertyValueHighlightingToken.Background = this.FindResourceOrDefault<IBrush>("Brush/LogStringPropertyDialog.FoundText.Background", Brushes.LightGray);
-				this.propertyValueHighlightingToken.Foreground = this.FindResourceOrDefault<IBrush>("Brush/LogStringPropertyDialog.FoundText.Foreground", Brushes.Red);
+				this.UpdateFoundTextBrushes();
 				definitionSet.TokenDefinitions.Add(this.propertyValueHighlightingToken);
 			});
 			(it.ContextMenu?.Items as IList)?.Let(items =>
@@ -214,6 +213,15 @@ partial class LogStringPropertyDialog : AppSuite.Controls.Dialog<IULogViewerAppl
 	}
 
 
+	/// <inheritdoc/>
+	protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+	{
+		base.OnPropertyChanged(change);
+		if (change.Property == ThemeVariantScope.ActualThemeVariantProperty)
+			this.SynchronizationContext.Post(this.UpdateFoundTextBrushes);
+	}
+
+
 	// Called when setting changed.
 	void OnSettingChanged(object? sender, SettingChangedEventArgs e)
 	{
@@ -242,6 +250,14 @@ partial class LogStringPropertyDialog : AppSuite.Controls.Dialog<IULogViewerAppl
 	// Check whether searching on the Internet is available or not.
 	void UpdateCanSearchOnInternet() =>
 		this.SetValue(CanSearchOnInternetProperty, !string.IsNullOrWhiteSpace(this.propertyValueTextBox.SelectedText));
+
+
+	// Update brushes to highlight found text to match the theme.
+	void UpdateFoundTextBrushes()
+	{
+		this.propertyValueHighlightingToken.Background = this.FindResourceOrDefault<IBrush>("Brush/LogStringPropertyDialog.FoundText.Background", Brushes.LightGray);
+		this.propertyValueHighlightingToken.Foreground = this.FindResourceOrDefault<IBrush>("Brush/LogStringPropertyDialog.FoundText.Foreground", Brushes.Red);
+	}
 
 
 	// Update font family of log.

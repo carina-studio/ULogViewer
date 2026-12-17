@@ -31,6 +31,8 @@
 + Added `Allow Data Across Multiple Datagrams` log data source option.
 
 ## Improvement
++ Theme is now applied immediately without restarting windows.
++ Updated built-in fonts to newer versions.
 + Added suggested log profiles to empty tabs for quick selection.
 + Added context menu of tabs on macOS.
 + Renamed `Apache Access Log Files` built-in log profile to `Apache/Nginx Access Log Files`.

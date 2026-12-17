@@ -8,6 +8,7 @@ using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Markup.Xaml.Templates;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using CarinaStudio.AppSuite.Controls;
 using CarinaStudio.AppSuite.Input;
 using CarinaStudio.AppSuite.Media;
@@ -91,17 +92,7 @@ namespace CarinaStudio.ULogViewer
 			this.SetCustomSessionTitleCommand = new Command<TabItem>(this.SetCustomSessionTitle);
 			
 			// create icons for native menu items
-			if (Platform.IsMacOS)
-			{
-				var app = this.Application;
-				var resources = this.Resources;
-				foreach (var resourceName in NativeMenuItemIconResourceNames)
-				{
-					if (app.FindResourceOrDefault<IImage>($"Image/{resourceName}") is not { } image)
-						continue;
-					resources[$"Bitmap/{resourceName}"] = image.ToNativeMenuItemIcon();
-				}
-			}
+			this.UpdateNativeMenuItemIcons();
 
 			// initialize.
 			AvaloniaXamlLoader.Load(this);
@@ -695,6 +686,18 @@ namespace CarinaStudio.ULogViewer
 					this.UpdateToolMenuItems();
 					break;
 			}
+		}
+
+
+		/// <inheritdoc/>
+		protected override void OnApplicationPropertyChanged(PropertyChangedEventArgs e)
+		{
+			// call base
+			base.OnApplicationPropertyChanged(e);
+
+			// update icons of native menu items
+			if (e.PropertyName is nameof(IULogViewerApplication.EffectiveThemeMode) or nameof(IULogViewerApplication.SystemThemeMode))
+				this.SynchronizationContext.Post(this.UpdateNativeMenuItemIcons);
 		}
 
 
@@ -1587,6 +1590,45 @@ namespace CarinaStudio.ULogViewer
 				if (menuItem.Name == "closeTabsRightMenuItem")
 					menuItem.IsEnabled = index >= 0 && index < this.tabItems.Count - 2;
 			}
+		}
+
+
+		// Update icons of native menu items to match the theme mode.
+		void UpdateNativeMenuItemIcons()
+		{
+			// check platform
+			if (!Platform.IsMacOS)
+				return;
+
+			// create icons
+			var app = this.Application;
+			var resources = this.Resources;
+			var newIcons = new Dictionary<object, Bitmap>();
+			foreach (var resourceName in NativeMenuItemIconResourceNames)
+			{
+				if (app.FindResourceOrDefault<IImage>($"Image/{resourceName}") is not { } image)
+					continue;
+				var key = $"Bitmap/{resourceName}";
+				var icon = image.ToNativeMenuItemIcon();
+				if (resources.TryGetValue(key, out var oldIcon) && oldIcon is not null)
+					newIcons[oldIcon] = icon;
+				resources[key] = icon;
+			}
+
+			// replace icons of native menu items which were created before
+			void ReplaceIcons(NativeMenu menu)
+			{
+				foreach (var item in menu.Items)
+				{
+					if (item is not NativeMenuItem menuItem)
+						continue;
+					if (menuItem.Icon is not null && newIcons.TryGetValue(menuItem.Icon, out var icon))
+						menuItem.Icon = icon;
+					menuItem.Menu?.Let(ReplaceIcons);
+				}
+			}
+			if (newIcons.IsNotEmpty())
+				NativeMenu.GetMenu(this)?.Let(ReplaceIcons);
 		}
 
 

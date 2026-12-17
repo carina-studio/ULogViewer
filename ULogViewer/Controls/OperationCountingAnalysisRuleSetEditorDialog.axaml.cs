@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -14,6 +15,7 @@ using CarinaStudio.ULogViewer.ViewModels.Analysis;
 using CarinaStudio.Windows.Input;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -25,15 +27,10 @@ namespace CarinaStudio.ULogViewer.Controls;
 /// </summary>
 class OperationCountingAnalysisRuleSetEditorDialog : AppSuite.Controls.Dialog<IULogViewerApplication>
 {
-	/// <summary>
-	/// Definition set of patterns of rule.
-	/// </summary>
-	public static readonly SyntaxHighlightingDefinitionSet PatternDefinitionSet = RegexSyntaxHighlighting.CreateDefinitionSet(IAvaloniaApplication.Current);
-	
-	
 	// Static fields.
 	static readonly Dictionary<OperationCountingAnalysisRuleSet, OperationCountingAnalysisRuleSetEditorDialog> DialogWithEditingRuleSets = new();
 	static readonly SettingKey<bool> DonotShowRestrictionsWithNonProVersionKey = new("OperationCountingAnalysisRuleSetEditorDialog.DonotShowRestrictionsWithNonProVersion");
+	static readonly DirectProperty<OperationCountingAnalysisRuleSetEditorDialog, SyntaxHighlightingDefinitionSet> PatternDefinitionSetProperty = AvaloniaProperty.RegisterDirect<OperationCountingAnalysisRuleSetEditorDialog, SyntaxHighlightingDefinitionSet>(nameof(PatternDefinitionSet), d => d.PatternDefinitionSet);
 
 	
 	// Fields.
@@ -50,6 +47,7 @@ class OperationCountingAnalysisRuleSetEditorDialog : AppSuite.Controls.Dialog<IU
 	/// </summary>
 	public OperationCountingAnalysisRuleSetEditorDialog()
 	{
+		this.UpdateSyntaxHighlightingDefinitionSets();
 		this.CopyRuleCommand = new Command<OperationCountingAnalysisRuleSet.Rule>(this.CopyRule);
 		this.EditRuleCommand = new Command<OperationCountingAnalysisRuleSet.Rule>(this.EditRule);
 		this.RemoveRuleCommand = new Command<OperationCountingAnalysisRuleSet.Rule>(this.RemoveRule);
@@ -279,6 +277,15 @@ class OperationCountingAnalysisRuleSetEditorDialog : AppSuite.Controls.Dialog<IU
 	}
 	
 
+	/// <inheritdoc/>
+	protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+	{
+		base.OnPropertyChanged(change);
+		if (change.Property == ThemeVariantScope.ActualThemeVariantProperty)
+			this.SynchronizationContext.Post(this.UpdateSyntaxHighlightingDefinitionSets);
+	}
+
+
 	/// <summary>
 	/// Open online documentation.
 	/// </summary>
@@ -286,6 +293,16 @@ class OperationCountingAnalysisRuleSetEditorDialog : AppSuite.Controls.Dialog<IU
 	public void OpenDocumentation() =>
 		Platform.OpenLink("https://carinastudio.net/ULogViewer/LogAnalysis#OperationCountingAnalysis");
 #pragma warning restore CA1822
+
+
+	/// <summary>
+	/// Definition set of patterns of rule.
+	/// </summary>
+	public SyntaxHighlightingDefinitionSet PatternDefinitionSet
+	{
+		get;
+		private set => this.SetAndRaise(PatternDefinitionSetProperty, ref field, value);
+	}
 	
 
 	// Remove rule.
@@ -330,5 +347,13 @@ class OperationCountingAnalysisRuleSetEditorDialog : AppSuite.Controls.Dialog<IU
 		if (ruleSet != null)
 			DialogWithEditingRuleSets[ruleSet] = dialog;
 		dialog.Show(parent);
+	}
+
+
+	// Update syntax highlighting definition sets to match the theme.
+	[MemberNotNull(nameof(PatternDefinitionSet))]
+	void UpdateSyntaxHighlightingDefinitionSets()
+	{
+		this.PatternDefinitionSet = RegexSyntaxHighlighting.CreateDefinitionSet(this.Application);
 	}
 }

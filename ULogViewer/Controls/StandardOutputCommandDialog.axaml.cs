@@ -6,6 +6,7 @@ using CarinaStudio.Threading;
 using CarinaStudio.ULogViewer.Logs.DataSources;
 using CarinaStudio.Windows.Input;
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using System.Threading;
 
@@ -17,6 +18,7 @@ namespace CarinaStudio.ULogViewer.Controls;
 class StandardOutputCommandDialog : AppSuite.Controls.InputDialog<IULogViewerApplication>
 {
 	// Static fields.
+	static readonly DirectProperty<StandardOutputCommandDialog, SyntaxHighlightingDefinitionSet> CommandSyntaxHighlightingDefinitionSetProperty = AvaloniaProperty.RegisterDirect<StandardOutputCommandDialog, SyntaxHighlightingDefinitionSet>(nameof(CommandSyntaxHighlightingDefinitionSet), d => d.CommandSyntaxHighlightingDefinitionSet);
 	static readonly AvaloniaProperty<bool?> UseTextShellProperty = AvaloniaProperty.Register<StandardOutputCommandDialog, bool?>(nameof(UseTextShell), null);
 
 
@@ -30,7 +32,7 @@ class StandardOutputCommandDialog : AppSuite.Controls.InputDialog<IULogViewerApp
 	/// </summary>
 	public StandardOutputCommandDialog()
 	{
-		this.CommandSyntaxHighlightingDefinitionSet = Highlighting.TextShellCommandSyntaxHighlighting.CreateDefinitionSet(this.Application);
+		this.UpdateSyntaxHighlightingDefinitionSets();
 		AvaloniaXamlLoader.Load(this);
 		this.commandTextBox = this.Get<TextBox>(nameof(commandTextBox)).Also(it =>
 		{
@@ -49,7 +51,11 @@ class StandardOutputCommandDialog : AppSuite.Controls.InputDialog<IULogViewerApp
 	/// <summary>
 	/// Syntax highlighting definition set for command.
 	/// </summary>
-	public SyntaxHighlightingDefinitionSet CommandSyntaxHighlightingDefinitionSet { get; }
+	public SyntaxHighlightingDefinitionSet CommandSyntaxHighlightingDefinitionSet
+	{
+		get;
+		private set => this.SetAndRaise(CommandSyntaxHighlightingDefinitionSetProperty, ref field, value);
+	}
 
 
 	// Generate result.
@@ -93,6 +99,15 @@ class StandardOutputCommandDialog : AppSuite.Controls.InputDialog<IULogViewerApp
 
 
 	/// <inheritdoc/>
+	protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+	{
+		base.OnPropertyChanged(change);
+		if (change.Property == ThemeVariantScope.ActualThemeVariantProperty)
+			this.SynchronizationContext.Post(this.UpdateSyntaxHighlightingDefinitionSets);
+	}
+
+
+	/// <inheritdoc/>
 	protected override bool OnValidateInput()
 	{
 		if (!base.OnValidateInput())
@@ -109,6 +124,14 @@ class StandardOutputCommandDialog : AppSuite.Controls.InputDialog<IULogViewerApp
 	/// </summary>
 	public void ShowDefaultTextShellOptions() =>
 		this.Application.ShowApplicationOptionsDialogAsync(this, AppOptionsDialog.DefaultTextShellSection);
+
+
+	// Update syntax highlighting definition sets to match the theme.
+	[MemberNotNull(nameof(CommandSyntaxHighlightingDefinitionSet))]
+	void UpdateSyntaxHighlightingDefinitionSets()
+	{
+		this.CommandSyntaxHighlightingDefinitionSet = Highlighting.TextShellCommandSyntaxHighlighting.CreateDefinitionSet(this.Application);
+	}
 
 
 	/// <summary>

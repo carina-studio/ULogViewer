@@ -1,6 +1,5 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using Avalonia.Data.Converters;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
@@ -16,6 +15,7 @@ using CarinaStudio.ULogViewer.Logs.DataSources;
 using CarinaStudio.Windows.Input;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -45,6 +45,7 @@ class LogDataSourceOptionsDialog : AppSuite.Controls.InputDialog<IULogViewerAppl
 	// Static fields.
 	static readonly StyledProperty<Uri?> CategoryReferenceUriProperty = AvaloniaProperty.Register<LogDataSourceOptionsDialog, Uri?>(nameof(CategoryReferenceUri));
 	static readonly StyledProperty<Uri?> CommandReferenceUriProperty = AvaloniaProperty.Register<LogDataSourceOptionsDialog, Uri?>(nameof(CommandReferenceUri));
+	static readonly DirectProperty<LogDataSourceOptionsDialog, SyntaxHighlightingDefinitionSet> CommandSyntaxHighlightingDefinitionSetProperty = AvaloniaProperty.RegisterDirect<LogDataSourceOptionsDialog, SyntaxHighlightingDefinitionSet>(nameof(CommandSyntaxHighlightingDefinitionSet), d => d.CommandSyntaxHighlightingDefinitionSet);
 	static readonly StyledProperty<Uri?> ConnectionStringReferenceUriProperty = AvaloniaProperty.Register<LogDataSourceOptionsDialog, Uri?>(nameof(ConnectionStringReferenceUri));
 	static readonly StyledProperty<bool> IsAzureRelatedDataSourceProviderProperty = AvaloniaProperty.Register<LogDataSourceOptionsDialog, bool>(nameof(IsAzureRelatedDataSourceProvider));
 	static readonly StyledProperty<bool> IsCategoryRequiredProperty = AvaloniaProperty.Register<LogDataSourceOptionsDialog, bool>(nameof(IsCategoryRequired));
@@ -78,6 +79,7 @@ class LogDataSourceOptionsDialog : AppSuite.Controls.InputDialog<IULogViewerAppl
 	static readonly StyledProperty<bool> IsUserNameSupportedProperty = AvaloniaProperty.Register<LogDataSourceOptionsDialog, bool>(nameof(IsUserNameSupported));
 	static readonly StyledProperty<bool> IsWorkingDirectorySupportedProperty = AvaloniaProperty.Register<LogDataSourceOptionsDialog, bool>(nameof(IsWorkingDirectorySupported));
 	static readonly StyledProperty<Uri?> QueryStringReferenceUriProperty = AvaloniaProperty.Register<LogDataSourceOptionsDialog, Uri?>(nameof(QueryStringReferenceUri));
+	static readonly DirectProperty<LogDataSourceOptionsDialog, SyntaxHighlightingDefinitionSet> SqlSyntaxHighlightingDefinitionSetProperty = AvaloniaProperty.RegisterDirect<LogDataSourceOptionsDialog, SyntaxHighlightingDefinitionSet>(nameof(SqlSyntaxHighlightingDefinitionSet), d => d.SqlSyntaxHighlightingDefinitionSet);
 
 
 	// Fields.
@@ -123,8 +125,7 @@ class LogDataSourceOptionsDialog : AppSuite.Controls.InputDialog<IULogViewerAppl
 		this.EditSetupTeardownCommandCommand = new Command<ListBoxItem>(this.EditSetupTeardownCommand);
 		this.RemoveEnvironmentVariableCommand = new Command<Tuple<string, string>>(this.RemoveEnvironmentVariable);
 		this.RemoveSetupTeardownCommandCommand = new Command<ListBoxItem>(this.RemoveSetupTeardownCommand);
-		this.CommandSyntaxHighlightingDefinitionSet = Highlighting.TextShellCommandSyntaxHighlighting.CreateDefinitionSet(this.Application);
-		this.SqlSyntaxHighlightingDefinitionSet = Highlighting.SqlSyntaxHighlighting.CreateDefinitionSet(this.Application);
+		this.UpdateSyntaxHighlightingDefinitionSets();
 		AvaloniaXamlLoader.Load(this);
 		this.baseScrollViewer = this.Get<ScrollViewer>(nameof(baseScrollViewer)).Also(it =>
 		{
@@ -284,7 +285,11 @@ class LogDataSourceOptionsDialog : AppSuite.Controls.InputDialog<IULogViewerAppl
 	/// <summary>
 	/// Syntax highlighting definition set for text-shell command.
 	/// </summary>
-	public SyntaxHighlightingDefinitionSet CommandSyntaxHighlightingDefinitionSet { get; }
+	public SyntaxHighlightingDefinitionSet CommandSyntaxHighlightingDefinitionSet
+	{
+		get;
+		private set => this.SetAndRaise(CommandSyntaxHighlightingDefinitionSetProperty, ref field, value);
+	}
 
 
 	// URI of reference of connection string.
@@ -815,7 +820,9 @@ class LogDataSourceOptionsDialog : AppSuite.Controls.InputDialog<IULogViewerAppl
 	protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
 	{
 		base.OnPropertyChanged(change);
-		if (change.Property == DataSourceProviderProperty
+		if (change.Property == ThemeVariantScope.ActualThemeVariantProperty)
+			this.SynchronizationContext.Post(this.UpdateSyntaxHighlightingDefinitionSets);
+		else if (change.Property == DataSourceProviderProperty
 			|| change.Property == IsTemplateProperty)
 		{
 			this.RefreshOptionStates();
@@ -1054,11 +1061,24 @@ class LogDataSourceOptionsDialog : AppSuite.Controls.InputDialog<IULogViewerAppl
 	/// <summary>
 	/// Syntax highlighting definition set for SQL.
 	/// </summary>
-	public SyntaxHighlightingDefinitionSet SqlSyntaxHighlightingDefinitionSet { get; }
+	public SyntaxHighlightingDefinitionSet SqlSyntaxHighlightingDefinitionSet
+	{
+		get;
+		private set => this.SetAndRaise(SqlSyntaxHighlightingDefinitionSetProperty, ref field, value);
+	}
 
 
 	/// <summary>
 	/// Teardown commands.
 	/// </summary>
 	public IList<string> TeardownCommands => this.teardownCommands;
+
+
+	// Update syntax highlighting definition sets to match the theme.
+	[MemberNotNull(nameof(CommandSyntaxHighlightingDefinitionSet), nameof(SqlSyntaxHighlightingDefinitionSet))]
+	void UpdateSyntaxHighlightingDefinitionSets()
+	{
+		this.CommandSyntaxHighlightingDefinitionSet = Highlighting.TextShellCommandSyntaxHighlighting.CreateDefinitionSet(this.Application);
+		this.SqlSyntaxHighlightingDefinitionSet = Highlighting.SqlSyntaxHighlighting.CreateDefinitionSet(this.Application);
+	}
 }

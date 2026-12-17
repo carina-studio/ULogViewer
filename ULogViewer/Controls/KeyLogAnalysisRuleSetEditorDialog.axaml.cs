@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -14,6 +15,7 @@ using CarinaStudio.Threading;
 using CarinaStudio.Windows.Input;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -29,6 +31,8 @@ class KeyLogAnalysisRuleSetEditorDialog : AppSuite.Controls.Dialog<IULogViewerAp
 	// Static fields.
 	static readonly Dictionary<KeyLogAnalysisRuleSet, KeyLogAnalysisRuleSetEditorDialog> DialogWithEditingRuleSets = new();
 	static readonly SettingKey<bool> DonotShowRestrictionsWithNonProVersionKey = new("KeyLogAnalysisRuleSetEditorDialog.DonotShowRestrictionsWithNonProVersion");
+	static readonly DirectProperty<KeyLogAnalysisRuleSetEditorDialog, SyntaxHighlightingDefinitionSet> MessageSyntaxHighlightingDefinitionSetProperty = AvaloniaProperty.RegisterDirect<KeyLogAnalysisRuleSetEditorDialog, SyntaxHighlightingDefinitionSet>(nameof(MessageSyntaxHighlightingDefinitionSet), d => d.MessageSyntaxHighlightingDefinitionSet);
+	static readonly DirectProperty<KeyLogAnalysisRuleSetEditorDialog, SyntaxHighlightingDefinitionSet> RegexSyntaxHighlightingDefinitionSetProperty = AvaloniaProperty.RegisterDirect<KeyLogAnalysisRuleSetEditorDialog, SyntaxHighlightingDefinitionSet>(nameof(RegexSyntaxHighlightingDefinitionSet), d => d.RegexSyntaxHighlightingDefinitionSet);
 
 
 	// Fields.
@@ -48,8 +52,7 @@ class KeyLogAnalysisRuleSetEditorDialog : AppSuite.Controls.Dialog<IULogViewerAp
 		this.CopyRuleCommand = new Command<ListBoxItem>(this.CopyRule);
 		this.EditRuleCommand = new Command<ListBoxItem>(this.EditRule);
 		this.RemoveRuleCommand = new Command<ListBoxItem>(this.RemoveRule);
-		this.MessageSyntaxHighlightingDefinitionSet = StringInterpolationFormatSyntaxHighlighting.CreateDefinitionSet(this.Application);
-		this.RegexSyntaxHighlightingDefinitionSet = RegexSyntaxHighlighting.CreateDefinitionSet(this.Application);
+		this.UpdateSyntaxHighlightingDefinitionSets();
 		AvaloniaXamlLoader.Load(this);
 		this.iconColorComboBox = this.Get<LogProfileIconColorComboBox>(nameof(iconColorComboBox));
 		this.iconComboBox = this.Get<LogProfileIconComboBox>(nameof(iconComboBox));
@@ -232,7 +235,11 @@ class KeyLogAnalysisRuleSetEditorDialog : AppSuite.Controls.Dialog<IULogViewerAp
 	/// <summary>
 	/// Definition set of message syntax highlighting.
 	/// </summary>
-	public SyntaxHighlightingDefinitionSet MessageSyntaxHighlightingDefinitionSet { get; }
+	public SyntaxHighlightingDefinitionSet MessageSyntaxHighlightingDefinitionSet
+	{
+		get;
+		private set => this.SetAndRaise(MessageSyntaxHighlightingDefinitionSetProperty, ref field, value);
+	}
 
 
 	/// <inheritdoc/>
@@ -299,6 +306,15 @@ class KeyLogAnalysisRuleSetEditorDialog : AppSuite.Controls.Dialog<IULogViewerAp
 	}
 	
 
+	/// <inheritdoc/>
+	protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+	{
+		base.OnPropertyChanged(change);
+		if (change.Property == ThemeVariantScope.ActualThemeVariantProperty)
+			this.SynchronizationContext.Post(this.UpdateSyntaxHighlightingDefinitionSets);
+	}
+
+
 	/// <summary>
 	/// Open online documentation.
 	/// </summary>
@@ -311,7 +327,11 @@ class KeyLogAnalysisRuleSetEditorDialog : AppSuite.Controls.Dialog<IULogViewerAp
 	/// <summary>
 	/// Definition set of regex syntax highlighting.
 	/// </summary>
-	public SyntaxHighlightingDefinitionSet RegexSyntaxHighlightingDefinitionSet { get; }
+	public SyntaxHighlightingDefinitionSet RegexSyntaxHighlightingDefinitionSet
+	{
+		get;
+		private set => this.SetAndRaise(RegexSyntaxHighlightingDefinitionSetProperty, ref field, value);
+	}
 
 
 	// Remove rule.
@@ -363,5 +383,14 @@ class KeyLogAnalysisRuleSetEditorDialog : AppSuite.Controls.Dialog<IULogViewerAp
 		if (ruleSet != null)
 			DialogWithEditingRuleSets[ruleSet] = dialog;
 		dialog.Show(parent);
+	}
+
+
+	// Update syntax highlighting definition sets to match the theme.
+	[MemberNotNull(nameof(MessageSyntaxHighlightingDefinitionSet), nameof(RegexSyntaxHighlightingDefinitionSet))]
+	void UpdateSyntaxHighlightingDefinitionSets()
+	{
+		this.MessageSyntaxHighlightingDefinitionSet = StringInterpolationFormatSyntaxHighlighting.CreateDefinitionSet(this.Application);
+		this.RegexSyntaxHighlightingDefinitionSet = RegexSyntaxHighlighting.CreateDefinitionSet(this.Application);
 	}
 }

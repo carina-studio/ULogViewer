@@ -11,6 +11,7 @@ using CarinaStudio.Collections;
 using CarinaStudio.Configuration;
 using CarinaStudio.Controls;
 using CarinaStudio.Logging;
+using CarinaStudio.Threading;
 using CarinaStudio.ULogViewer.Controls;
 using CarinaStudio.ULogViewer.IO;
 using CarinaStudio.ULogViewer.Logs.DataSources;
@@ -409,20 +410,12 @@ namespace CarinaStudio.ULogViewer
 		}
 
 
-		// Load theme.
-		protected override IStyle OnLoadTheme(ThemeMode themeMode)
+		/// <inheritdoc/>
+		protected override IStyle OnLoadStyles() => new StyleInclude(new Uri("avares://ULogViewer/")).Also(it =>
 		{
-			var uri = themeMode switch
-			{
-				ThemeMode.Light => new Uri("/Styles/Light.axaml", UriKind.Relative),
-				_ => new Uri("/Styles/Dark.axaml", UriKind.Relative),
-			};
-			return new StyleInclude(new Uri("avares://ULogViewer/")).Also(it =>
-			{
-				it.Source = uri;
-				_ = it.Loaded;
-			});
-		}
+			it.Source = new("/Styles/Default.axaml", UriKind.Relative);
+			_ = it.Loaded;
+		});
 
 
         // Called when main window closed.
@@ -458,10 +451,10 @@ namespace CarinaStudio.ULogViewer
 			switch ((sender as NativeMenuItem)?.CommandParameter as string)
 			{
 				case "AppInfo":
-					this.ShowApplicationInfoDialog();
+					_ = this.ShowApplicationInfoDialogAsync();
 					break;
 				case "AppOptions":
-					this.ShowApplicationOptionsDialog();
+					_ = this.ShowApplicationOptionsDialogAsync();
 					break;
 				case "Feedback":
 					this.OpenFeedbackPage();
@@ -603,35 +596,21 @@ namespace CarinaStudio.ULogViewer
 							continue;
 						switch (menuItem.CommandParameter as string)
 						{
-							case "AppInfo":
-								menuItem.Icon = this.FindResourceOrDefault<IImage?>("Image/Icon.Information.Outline")?.ToNativeMenuItemIcon();
-								break;
 							case "EditConfiguration":
 								if (!this.IsDebugMode)
 								{
 									menu.Items.RemoveAt(i--);
 									menu.Items.RemoveAt(i); // Separator
 								}
-								else
-									goto default;
 								break;
 							case "EditPersistentState":
 								if (!this.IsDebugMode)
 									menu.Items.RemoveAt(i);
-								else
-									goto default;
-								break;
-							case "Feedback":
-								menuItem.Icon = this.FindResourceOrDefault<IImage?>("Image/Icon.Chat.Outline")?.ToNativeMenuItemIcon();
-								break;
-							case "QuickStartGuide":
-								menuItem.Icon = this.FindResourceOrDefault<IImage?>("Image/Icon.Lightbulb.Outline")?.ToNativeMenuItemIcon();
-								break;
-							default:
 								break;
 						}
 					}
 				});
+				this.UpdateNativeMenuItemIcons();
 			}
 
 			// initialize log data source providers
@@ -664,6 +643,18 @@ namespace CarinaStudio.ULogViewer
 			// show main window
 			if (!this.IsRestoringMainWindowsRequested)
 				_ = this.ShowMainWindowAsync();
+		}
+
+
+		/// <inheritdoc/>
+		protected override void OnPropertyChanged(string propertyName)
+		{
+			// call base
+			base.OnPropertyChanged(propertyName);
+
+			// update icons of native menu items
+			if (propertyName is nameof(EffectiveThemeMode) or nameof(SystemThemeMode))
+				this.SynchronizationContext.Post(this.UpdateNativeMenuItemIcons);
 		}
 
 
@@ -916,7 +907,7 @@ namespace CarinaStudio.ULogViewer
 				{
 					it.Closed += (_, _) => this.quickStartGuideWindow = null;
 					it.DocumentSource = new QuickStartGuideDocumentSource(this);
-					it.Topmost = true;
+					it.IsApplicationTopmost = true;
 				});
 				this.quickStartGuideWindow.Show();
 			}
@@ -935,6 +926,32 @@ namespace CarinaStudio.ULogViewer
 			};
 			this.Logger.LogDebug("Set GC latency mode to {mode}", latencyMode);
 			GCSettings.LatencyMode = latencyMode;
+		}
+
+
+		// Update icons of native menu items to match the theme mode.
+		void UpdateNativeMenuItemIcons()
+		{
+			// check platform
+			if (!Platform.IsMacOS)
+				return;
+
+			// update icons
+			NativeMenu.GetMenu(this)?.Let(menu =>
+			{
+				foreach (var item in menu.Items)
+				{
+					if (item is not NativeMenuItem menuItem)
+						continue;
+					menuItem.Icon = (menuItem.CommandParameter as string) switch
+					{
+						"AppInfo" => this.FindResourceOrDefault<IImage?>("Image/Icon.Information.Outline")?.ToNativeMenuItemIcon(),
+						"Feedback" => this.FindResourceOrDefault<IImage?>("Image/Icon.Chat.Outline")?.ToNativeMenuItemIcon(),
+						"QuickStartGuide" => this.FindResourceOrDefault<IImage?>("Image/Icon.Lightbulb.Outline")?.ToNativeMenuItemIcon(),
+						_ => menuItem.Icon,
+					};
+				}
+			});
 		}
 
 

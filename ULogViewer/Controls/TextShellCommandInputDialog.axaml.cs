@@ -6,6 +6,7 @@ using CarinaStudio.AppSuite.Controls.Highlighting;
 using CarinaStudio.Threading;
 using CarinaStudio.Windows.Input;
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -16,6 +17,10 @@ namespace CarinaStudio.ULogViewer.Controls;
 /// </summary>
 class TextShellCommandInputDialog : InputDialog
 {
+    // Static fields.
+    static readonly DirectProperty<TextShellCommandInputDialog, SyntaxHighlightingDefinitionSet> SyntaxHighlightingDefinitionSetProperty = AvaloniaProperty.RegisterDirect<TextShellCommandInputDialog, SyntaxHighlightingDefinitionSet>(nameof(SyntaxHighlightingDefinitionSet), d => d.SyntaxHighlightingDefinitionSet);
+
+
     // Fields.
     readonly TextBox commandTextBox;
 
@@ -23,7 +28,7 @@ class TextShellCommandInputDialog : InputDialog
     // Constructor.
     public TextShellCommandInputDialog()
     {
-        this.SyntaxHighlightingDefinitionSet = Highlighting.TextShellCommandSyntaxHighlighting.CreateDefinitionSet(this.Application);
+        this.UpdateSyntaxHighlightingDefinitionSets();
         AvaloniaXamlLoader.Load(this);
         this.commandTextBox = this.Get<TextBox>(nameof(commandTextBox)).Also(it =>
         {
@@ -66,6 +71,15 @@ class TextShellCommandInputDialog : InputDialog
     }
 
 
+    /// <inheritdoc/>
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == ThemeVariantScope.ActualThemeVariantProperty)
+            this.SynchronizationContext.Post(this.UpdateSyntaxHighlightingDefinitionSets);
+    }
+
+
     // Validate input.
     protected override bool OnValidateInput() =>
         base.OnValidateInput() 
@@ -73,7 +87,19 @@ class TextShellCommandInputDialog : InputDialog
     
 
     /// <summary>
-	/// Syntax highlighting definition set for text-shell command.
-	/// </summary>
-	public SyntaxHighlightingDefinitionSet SyntaxHighlightingDefinitionSet { get; }
+    /// Syntax highlighting definition set for text-shell command.
+    /// </summary>
+    public SyntaxHighlightingDefinitionSet SyntaxHighlightingDefinitionSet
+    {
+        get;
+        private set => this.SetAndRaise(SyntaxHighlightingDefinitionSetProperty, ref field, value);
+    }
+
+
+    // Update syntax highlighting definition sets to match the theme.
+    [MemberNotNull(nameof(SyntaxHighlightingDefinitionSet))]
+    void UpdateSyntaxHighlightingDefinitionSets()
+    {
+        this.SyntaxHighlightingDefinitionSet = Highlighting.TextShellCommandSyntaxHighlighting.CreateDefinitionSet(this.Application);
+    }
 }

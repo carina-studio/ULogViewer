@@ -93,6 +93,7 @@ partial class SessionView
 	static readonly StyledProperty<bool> CanFilterLogsByNonTextFiltersProperty = AvaloniaProperty.Register<SessionView, bool>(nameof(CanFilterLogsByNonTextFilters), false);
     static readonly StyledProperty<bool> HasSelectedPredefinedLogTextFiltersProperty = AvaloniaProperty.Register<SessionView, bool>(nameof(HasSelectedPredefinedLogTextFilters), false);
     static readonly SettingKey<bool> IsShowingHelpButtonOnLogTextFilterConfirmedKey = new("SessionView.IsShowingHelpButtonOnLogTextFilterConfirmed");
+    static readonly DirectProperty<SessionView, SyntaxHighlightingDefinitionSet> RegexSyntaxHighlightingDefinitionSetProperty = AvaloniaProperty.RegisterDirect<SessionView, SyntaxHighlightingDefinitionSet>(nameof(RegexSyntaxHighlightingDefinitionSet), v => v.RegexSyntaxHighlightingDefinitionSet);
     static readonly StyledProperty<bool> ShowHelpButtonOnLogTextFilterProperty = AvaloniaProperty.Register<SessionView, bool>(nameof(ShowHelpButtonOnLogTextFilter));
 
 
@@ -608,7 +609,11 @@ partial class SessionView
     /// <summary>
     /// Definition set of regex syntax highlighting.
     /// </summary>
-    public SyntaxHighlightingDefinitionSet RegexSyntaxHighlightingDefinitionSet { get; }
+    public SyntaxHighlightingDefinitionSet RegexSyntaxHighlightingDefinitionSet
+    {
+        get;
+        private set => this.SetAndRaise(RegexSyntaxHighlightingDefinitionSetProperty, ref field, value);
+    }
 
 
     // Remove given predefined log text filter.

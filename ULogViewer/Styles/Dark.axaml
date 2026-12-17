@@ -1,112 +1,265 @@
-﻿<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-	<!-- Base style -->
-	<StyleInclude Source="/Styles/Default.axaml"/>
+	<!-- Icon -->
+	<LinearGradientBrush x:Key="Brush/Icon.DisplayableLogAnalysisResult.Checkpoint" EndPoint="90%,0%" StartPoint="10%,0%">
+		<GradientStop Color="#ff8980" Offset="0"/>
+		<GradientStop Color="#cc5349" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.DisplayableLogAnalysisResult.Decrease" EndPoint="90%,80%" StartPoint="10%,20%">
+		<GradientStop Color="#cc0000" Offset="0"/>
+		<GradientStop Color="#ff3333" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.DisplayableLogAnalysisResult.Frequency" EndPoint="0%,90%" StartPoint="0%,10%">
+		<GradientStop Color="#cbff19" Offset="0"/>
+		<GradientStop Color="#769900" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.DisplayableLogAnalysisResult.Increase" EndPoint="90%,20%" StartPoint="10%,80%">
+		<GradientStop Color="#00bb00" Offset="0"/>
+		<GradientStop Color="#33ff33" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.DisplayableLogAnalysisResult.OperationEnd" EndPoint="0%,90%" StartPoint="0%,10%">
+		<GradientStop Color="#b39a00" Offset="0"/>
+		<GradientStop Color="#ffe433" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.DisplayableLogAnalysisResult.OperationStart" EndPoint="0%,90%" StartPoint="0%,10%">
+		<GradientStop Color="#0076a6" Offset="0"/>
+		<GradientStop Color="#19bdff" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.DisplayableLogAnalysisResult.SkippedOperation" EndPoint="0%,90%" StartPoint="0%,10%">
+		<GradientStop Color="#8f8f8f" Offset="0"/>
+		<GradientStop Color="#dfdfdf" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.DisplayableLogAnalysisResult.Slow" EndPoint="90%,80%" StartPoint="10%,20%">
+		<GradientStop Color="#dfdfdf" Offset="0"/>
+		<GradientStop Color="#8f8f8f" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.DisplayableLogAnalysisResult.TimeSpan" EndPoint="90%,90%" StartPoint="10%,10%">
+		<GradientStop Color="#80ffe3" Offset="0"/>
+		<GradientStop Color="#36b397" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.DisplayableLogAnalysisResult.Trend" EndPoint="0%,90%" StartPoint="0%,10%">
+		<GradientStop Color="#ccb3ff" Offset="0"/>
+		<GradientStop Color="#7b52cc" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Agent" EndPoint="70%,90%" StartPoint="30%,10%">
+		<GradientStop Color="#ff70b8" Offset="0"/>
+		<GradientStop Color="#c2337a" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Apple" EndPoint="75%,75%" StartPoint="25%,25%">
+		<GradientStop Color="#aaaaaa" Offset="0"/>
+		<GradientStop Color="#777777" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Automation" EndPoint="0%,100%" StartPoint="0%,0%">
+		<GradientStop Color="#73aaff" Offset="0"/>
+		<GradientStop Color="#4474bf" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Battery" EndPoint="80%,0%" StartPoint="20%,0%">
+		<GradientStop Color="#e6d22c" Offset="0"/>
+		<GradientStop Color="#a6981f" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Book" EndPoint="100%,0%" StartPoint="0%,0%">
+		<GradientStop Color="#bf4c00" Offset="0"/>
+		<GradientStop Color="#8c3800" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Checklist" EndPoint="90%,90%" StartPoint="0%,0%">
+		<GradientStop Color="#9ce69d" Offset="0"/>
+		<GradientStop Color="#71a672" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Cloud" EndPoint="0%,100%" StartPoint="0%,0%">
+		<GradientStop Color="#ffffff" Offset="0"/>
+		<GradientStop Color="#909090" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Code" EndPoint="100%,90%" StartPoint="0%,10%">
+		<GradientStop Color="#aaaaaa" Offset="0"/>
+		<GradientStop Color="#707070" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Container" EndPoint="0%,95%" StartPoint="0%,5%">
+		<GradientStop Color="#e0b07a" Offset="0"/>
+		<GradientStop Color="#a8743a" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Database" EndPoint="70%,90%" StartPoint="30%,10%">
+		<GradientStop Color="#ffdd33" Offset="0"/>
+		<GradientStop Color="#bf9f00" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Debug" EndPoint="90%,0%" StartPoint="10%,0%">
+		<GradientStop Color="#00d9d9" Offset="0"/>
+		<GradientStop Color="#009999" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Experiment" EndPoint="0%,95%" StartPoint="0%,5%">
+		<GradientStop Color="#00bf13" Offset="0"/>
+		<GradientStop Color="#00730b" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Game" EndPoint="90%,70%" StartPoint="10%,30%">
+		<GradientStop Color="#57f2cf" Offset="0"/>
+		<GradientStop Color="#379983" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Inspiration" EndPoint="60%,60%" StartPoint="20%,20%">
+		<GradientStop Color="#ffed99" Offset="0"/>
+		<GradientStop Color="#b39c36" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Intelligence" EndPoint="95%,0%" StartPoint="5%,0%">
+		<GradientStop Color="#4dd2ff" Offset="0"/>
+		<GradientStop Color="#9466ff" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Json" EndPoint="0%,95%" StartPoint="0%,5%">
+		<GradientStop Color="#0fa69c" Offset="0"/>
+		<GradientStop Color="#096660" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Layers" EndPoint="0%,95%" StartPoint="0%,5%">
+		<GradientStop Color="#bb79ff" Offset="0"/>
+		<GradientStop Color="#704999" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Linux_Fedora" EndPoint="5%,95%" StartPoint="70%,30%">
+		<GradientStop Color="#478bf2" Offset="0"/>
+		<GradientStop Color="#2c5799" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Linux_Mint" EndPoint="95%,95%" StartPoint="5%,5%">
+		<GradientStop Color="#c1ff80" Offset="0"/>
+		<GradientStop Color="#95cc5c" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Log" EndPoint="0%,95%" StartPoint="0%,5%">
+		<GradientStop Color="#ffcc66" Offset="0"/>
+		<GradientStop Color="#d98e1a" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Login" EndPoint="95%,0%" StartPoint="5%,0%">
+		<GradientStop Color="#64e62d" Offset="0"/>
+		<GradientStop Color="#378019" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Logout" EndPoint="95%,0%" StartPoint="5%,0%">
+		<GradientStop Color="#378019" Offset="0"/>
+		<GradientStop Color="#64e62d" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.MobileDevices" EndPoint="90%,90%" StartPoint="10%,10%">
+		<GradientStop Color="#a0a0a0" Offset="0"/>
+		<GradientStop Color="#707070" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Network" EndPoint="95%,95%" StartPoint="5%,5%">
+		<GradientStop Color="#4db4ff" Offset="0"/>
+		<GradientStop Color="#006ebf" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Phone" EndPoint="70%,90%" StartPoint="30%,10%">
+		<GradientStop Color="#a0a0a0" Offset="0"/>
+		<GradientStop Color="#707070" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Power" EndPoint="0%,95%" StartPoint="0%,5%">
+		<GradientStop Color="#ffe879" Offset="0"/>
+		<GradientStop Color="#b3a048" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Robot" EndPoint="0%,100%" StartPoint="0%,0%">
+		<GradientStop Color="#a3bde6" Offset="0"/>
+		<GradientStop Color="#5a7399" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Security" EndPoint="80%,0%" StartPoint="20%,0%">
+		<GradientStop Color="#00d9d9" Offset="0"/>
+		<GradientStop Color="#009999" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Statistic" EndPoint="0%,80%" StartPoint="0%,20%">
+		<GradientStop Color="#aa73ff" Offset="0"/>
+		<GradientStop Color="#762de6" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.TabletDevice" EndPoint="100%,90%" StartPoint="0%,10%">
+		<GradientStop Color="#a0a0a0" Offset="0"/>
+		<GradientStop Color="#707070" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Terminal" EndPoint="90%,100%" StartPoint="10%,0%">
+		<GradientStop Color="#a0a0a0" Offset="0"/>
+		<GradientStop Color="#707070" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Tools" EndPoint="0%,100%" StartPoint="0%,0%">
+		<GradientStop Color="#ffea33" Offset="0"/>
+		<GradientStop Color="#bfab00" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Website" EndPoint="75%,75%" StartPoint="25%,25%">
+		<GradientStop Color="#018dff" Offset="0"/>
+		<GradientStop Color="#0162b3" Offset="1"/>
+	</LinearGradientBrush>
 
-	<!-- Resources -->
-	<Styles.Resources>
-		<ResourceDictionary>
+	<!-- LogProfileIconColor -->
+	<LinearGradientBrush x:Key="Brush/LogProfileIconColor.Indigo" StartPoint="10%,10%">
+		<GradientStop Color="#4d67ff" Offset="0"/>
+		<GradientStop Color="#142fcc" Offset="1"/>
+	</LinearGradientBrush>
+	<LinearGradientBrush x:Key="Brush/LogProfileIconColor.Yellow" StartPoint="10%,10%">
+		<GradientStop Color="#ffff4d" Offset="0"/>
+		<GradientStop Color="#a6a600" Offset="1"/>
+	</LinearGradientBrush>
 
-			<!-- Icon -->
-			<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Apple" EndPoint="75%,75%" StartPoint="25%,25%">
-				<GradientStop Color="#aaaaaa" Offset="0"/>
-				<GradientStop Color="#777777" Offset="1"/>
-			</LinearGradientBrush>
-			<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Book" EndPoint="100%,0%" StartPoint="0%,0%">
-				<GradientStop Color="#bf4c00" Offset="0"/>
-				<GradientStop Color="#8c3800" Offset="1"/>
-			</LinearGradientBrush>
-			<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Code" EndPoint="100%,90%" StartPoint="0%,10%">
-				<GradientStop Color="#aaaaaa" Offset="0"/>
-				<GradientStop Color="#707070" Offset="1"/>
-			</LinearGradientBrush>
-			<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Experiment" EndPoint="0%,95%" StartPoint="0%,5%">
-				<GradientStop Color="#00bf13" Offset="0"/>
-				<GradientStop Color="#00730b" Offset="1"/>
-			</LinearGradientBrush>
-			<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Json" EndPoint="0%,95%" StartPoint="0%,5%">
-				<GradientStop Color="#0fa69c" Offset="0"/>
-				<GradientStop Color="#096660" Offset="1"/>
-			</LinearGradientBrush>
-			<LinearGradientBrush x:Key="Brush/Icon.LogProfile.MobileDevices" EndPoint="90%,90%" StartPoint="10%,10%">
-				<GradientStop Color="#a0a0a0" Offset="0"/>
-				<GradientStop Color="#707070" Offset="1"/>
-			</LinearGradientBrush>
-			<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Phone" EndPoint="70%,90%" StartPoint="30%,10%">
-				<GradientStop Color="#a0a0a0" Offset="0"/>
-				<GradientStop Color="#707070" Offset="1"/>
-			</LinearGradientBrush>
-			<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Statistic" EndPoint="0%,80%" StartPoint="0%,20%">
-				<GradientStop Color="#aa73ff" Offset="0"/>
-				<GradientStop Color="#762de6" Offset="1"/>
-			</LinearGradientBrush>
-			<LinearGradientBrush x:Key="Brush/Icon.LogProfile.TabletDevice" EndPoint="100%,90%" StartPoint="0%,10%">
-				<GradientStop Color="#a0a0a0" Offset="0"/>
-				<GradientStop Color="#707070" Offset="1"/>
-			</LinearGradientBrush>
-			<LinearGradientBrush x:Key="Brush/Icon.LogProfile.Terminal" EndPoint="90%,100%" StartPoint="10%,0%">
-				<GradientStop Color="#a0a0a0" Offset="0"/>
-				<GradientStop Color="#707070" Offset="1"/>
-			</LinearGradientBrush>
+	<!-- LogLevel -->
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Debug.Background">#80bfff</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Debug.Foreground">#4da6ff</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Error.Background">#ff6666</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Error.Foreground">#ff3232</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Failure.Background">#e66767</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Failure.Foreground">#e63939</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Fatal.Background">#ff4d4d</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Fatal.Foreground">#ff0d0d</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Info.Background">#94ff66</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Info.Foreground">#4cff00</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Success.Background">#76cc52</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Success.Foreground">#3dcc00</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Trace.Background">#66f2ff</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Trace.Foreground">#32eeff</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Undefined.Background">#cccccc</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Undefined.Foreground">#ffffff</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Verbose.Background">#cccccc</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Verbose.Foreground">#ffffff</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Warn.Background">#ffa366</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Warn.Foreground">#ff8432</SolidColorBrush>
 
-			<!-- LogLevel -->
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Debug.Background">#80bfff</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Debug.Foreground">#4da6ff</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Error.Background">#ff6666</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Error.Foreground">#ff3232</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Failure.Background">#e66767</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Failure.Foreground">#e63939</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Fatal.Background">#ff4d4d</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Fatal.Foreground">#ff0d0d</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Info.Background">#94ff66</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Info.Foreground">#4cff00</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Success.Background">#76cc52</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Success.Foreground">#3dcc00</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Trace.Background">#66f2ff</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Trace.Foreground">#32eeff</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Undefined.Background">#cccccc</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Undefined.Foreground">#ffffff</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Verbose.Background">#cccccc</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Verbose.Foreground">#ffffff</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Warn.Background">#ffa366</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/ULogViewer.LogLevel.Warn.Foreground">#ff8432</SolidColorBrush>
+	<!-- LogProfileSelectionDialog -->
+	<SolidColorBrush x:Key="Brush/LogProfileSelectionDialog.Label.Background">#000000</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/LogProfileSelectionDialog.Label.Background.Pro">#422e6B</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/LogProfileSelectionDialog.Label.Border">#444444</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/LogProfileSelectionDialog.Label.Border.Pro">#583d8f</SolidColorBrush>
 
-			<!-- LogProfileSelectionDialog -->
-			<SolidColorBrush x:Key="Brush/LogProfileSelectionDialog.Label.Background">#000000</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/LogProfileSelectionDialog.Label.Background.Pro">#422e6B</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/LogProfileSelectionDialog.Label.Border">#444444</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/LogProfileSelectionDialog.Label.Border.Pro">#583d8f</SolidColorBrush>
+	<!-- LogStringPropertyDialog -->
+	<SolidColorBrush x:Key="Brush/LogStringPropertyDialog.FoundText.Background">#30ffffff</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/LogStringPropertyDialog.FoundText.Foreground">#ff4d4d</SolidColorBrush>
 
-			<!-- SessionView -->
-			<SolidColorBrush x:Key="Brush/SessionView.LogChart.Axis.Separator" Color="#606060"/>
-			<SolidColorBrush x:Key="Brush/SessionView.LogHeader.Background">#222222</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.LogHeader.Border">#333333</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.LogHeader.Separator">#3fffffff</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Blue">#2f0094ff</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Default">#2fffffff</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Green">#2f4fcc00</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Indigo">#2f0026ff</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Magenta">#2fff0072</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Orange">#2fff6a00</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Purple">#2fb200ff</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Red">#2fff0000</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Yellow">#2fffff00</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Pressed" Color="{DynamicResource Color/Accent}" Opacity="0.3"/>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Selected" Color="{DynamicResource Color/Accent}" Opacity="0.4"/>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Selected.WindowInactive" Color="{DynamicResource Color/SessionView.LogListBox.Item.Background.Selected.WindowInactive}" Opacity="0.4"/>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Selected.PointerOver" Color="{DynamicResource Color/Accent}" Opacity="0.6"/>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Selected.PointerOver.WindowInactive" Color="{DynamicResource Color/SessionView.LogListBox.Item.Background.Selected.WindowInactive}" Opacity="0.6"/>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.SelectedValue" Color="{DynamicResource Color/Accent}" Opacity="0.3"/>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.SelectedValue.WindowInactive" Color="{DynamicResource Color/SessionView.LogListBox.Item.Background.Selected.WindowInactive}" Opacity="0.3"/>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Column.Border.PointerOver">#7fffffff</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.SelectionIndicator.Background">#40ffffff</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Separator">#555555</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.MarkedLogListBox.Item.Border.Selected">#7fffffff</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.StatusBar.Background.Inactive">#606060</SolidColorBrush>
-			<SolidColorBrush x:Key="Brush/SessionView.StatusBar.Background.Paused">#606060</SolidColorBrush>
-			
-		</ResourceDictionary>
-	</Styles.Resources>
-    
-</Styles>
+	<!-- SessionView -->
+	<SolidColorBrush x:Key="Brush/SessionView.LogChart.Axis.Separator" Color="#606060"/>
+	<SolidColorBrush x:Key="Brush/SessionView.LogHeader.Background">#222222</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.LogHeader.Border">#333333</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.LogHeader.Separator">#3fffffff</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Blue">#2f0094ff</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Default">#2fffffff</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Green">#2f4fcc00</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Indigo">#2f0026ff</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Magenta">#2fff0072</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Orange">#2fff6a00</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Purple">#2fb200ff</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Red">#2fff0000</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Marked.Yellow">#2fffff00</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Pressed" Color="{DynamicResource Color/Accent}" Opacity="0.3"/>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Selected" Color="{DynamicResource Color/Accent}" Opacity="0.4"/>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Selected.WindowInactive" Color="{DynamicResource Color/SessionView.LogListBox.Item.Background.Selected.WindowInactive}" Opacity="0.4"/>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Selected.PointerOver" Color="{DynamicResource Color/Accent}" Opacity="0.6"/>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.Selected.PointerOver.WindowInactive" Color="{DynamicResource Color/SessionView.LogListBox.Item.Background.Selected.WindowInactive}" Opacity="0.6"/>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.SelectedValue" Color="{DynamicResource Color/Accent}" Opacity="0.3"/>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Background.SelectedValue.WindowInactive" Color="{DynamicResource Color/SessionView.LogListBox.Item.Background.Selected.WindowInactive}" Opacity="0.3"/>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Column.Border.PointerOver">#7fffffff</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.HighlightedText.Background">#22ffffff</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.HighlightedText.Foreground">#ccc666</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.SelectionIndicator.Background">#40ffffff</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.LogListBox.Item.Separator">#555555</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.MarkedLogListBox.Item.Border.Selected">#7fffffff</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.StatusBar.Background.Inactive">#606060</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SessionView.StatusBar.Background.Paused">#606060</SolidColorBrush>
+
+	<!-- SqlSyntaxHighlighting -->
+	<SolidColorBrush x:Key="Brush/SqlSyntaxHighlighting.Bracket">#ffe800</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SqlSyntaxHighlighting.EscapeCharacter">#ddb974</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SqlSyntaxHighlighting.Keyword">#389edb</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SqlSyntaxHighlighting.Operator">#91cf7c</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SqlSyntaxHighlighting.SpecialCharacter">#ff40d0</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/SqlSyntaxHighlighting.String">#d98d74</SolidColorBrush>
+
+	<!-- TextShellCommandSyntaxHighlighting -->
+	<SolidColorBrush x:Key="Brush/TextShellCommandSyntaxHighlighting.FilePath">#d98d74</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/TextShellCommandSyntaxHighlighting.IORedirection">#91cf7c</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/TextShellCommandSyntaxHighlighting.Option">#389edb</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/TextShellCommandSyntaxHighlighting.Pipe">#ffe800</SolidColorBrush>
+	<SolidColorBrush x:Key="Brush/TextShellCommandSyntaxHighlighting.QuotedArgument">#d98d74</SolidColorBrush>
+
+</ResourceDictionary>

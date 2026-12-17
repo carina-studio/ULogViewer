@@ -28,6 +28,7 @@ using CarinaStudio.Windows.Input;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using System.Threading;
@@ -54,6 +55,7 @@ class LogProfileEditorDialog : AppSuite.Controls.InputDialog<IULogViewerApplicat
 	
 
 	// Static fields.
+	static readonly DirectProperty<LogProfileEditorDialog, SyntaxHighlightingDefinitionSet> DateTimeFormatSyntaxHighlightingDefinitionSetProperty = AvaloniaProperty.RegisterDirect<LogProfileEditorDialog, SyntaxHighlightingDefinitionSet>(nameof(DateTimeFormatSyntaxHighlightingDefinitionSet), d => d.DateTimeFormatSyntaxHighlightingDefinitionSet);
 	static readonly SettingKey<bool> DoNotShowDialogForLogPatternsWithoutLogLevelMapKey = new("LogProfileEditorDialog.DoNotShowDialogForLogPatternsWithoutLogLevelMap", false);
 	static readonly StyledProperty<bool> HasCooperativeLogAnalysisScriptSetProperty = AvaloniaProperty.Register<LogProfileEditorDialog, bool>(nameof(HasCooperativeLogAnalysisScriptSet));
 	static readonly StyledProperty<bool> HasEmbeddedScriptLogDataSourceProviderProperty = AvaloniaProperty.Register<LogProfileEditorDialog, bool>(nameof(HasEmbeddedScriptLogDataSourceProvider));
@@ -62,7 +64,10 @@ class LogProfileEditorDialog : AppSuite.Controls.InputDialog<IULogViewerApplicat
 	static readonly StyledProperty<bool> IsProVersionActivatedProperty = AvaloniaProperty.Register<LogProfileEditorDialog, bool>(nameof(IsProVersionActivated));
 	static readonly StyledProperty<bool> IsValidDataSourceOptionsProperty = AvaloniaProperty.Register<LogProfileEditorDialog, bool>(nameof(IsValidDataSourceOptions), true);
 	static readonly StyledProperty<bool> IsWorkingDirectorySupportedProperty = AvaloniaProperty.Register<LogProfileEditorDialog, bool>(nameof(IsWorkingDirectorySupported));
+	static readonly DirectProperty<LogProfileEditorDialog, SyntaxHighlightingDefinitionSet> LogWritingFormatSyntaxHighlightingDefinitionSetProperty = AvaloniaProperty.RegisterDirect<LogProfileEditorDialog, SyntaxHighlightingDefinitionSet>(nameof(LogWritingFormatSyntaxHighlightingDefinitionSet), d => d.LogWritingFormatSyntaxHighlightingDefinitionSet);
 	static readonly Dictionary<LogProfile, LogProfileEditorDialog> NonBlockingDialogs = new();
+	static readonly DirectProperty<LogProfileEditorDialog, SyntaxHighlightingDefinitionSet> RegexSyntaxHighlightingDefinitionSetProperty = AvaloniaProperty.RegisterDirect<LogProfileEditorDialog, SyntaxHighlightingDefinitionSet>(nameof(RegexSyntaxHighlightingDefinitionSet), d => d.RegexSyntaxHighlightingDefinitionSet);
+	static readonly DirectProperty<LogProfileEditorDialog, SyntaxHighlightingDefinitionSet> TimeSpanFormatSyntaxHighlightingDefinitionSetProperty = AvaloniaProperty.RegisterDirect<LogProfileEditorDialog, SyntaxHighlightingDefinitionSet>(nameof(TimeSpanFormatSyntaxHighlightingDefinitionSet), d => d.TimeSpanFormatSyntaxHighlightingDefinitionSet);
 	
 
 	// Fields.
@@ -169,10 +174,7 @@ class LogProfileEditorDialog : AppSuite.Controls.InputDialog<IULogViewerApplicat
 		this.RemoveVisibleLogPropertyCommand = new Command<ListBoxItem>(this.RemoveVisibleLogProperty);
 
 		// create syntax highlighting definition sets
-		this.DateTimeFormatSyntaxHighlightingDefinitionSet = DateTimeFormatSyntaxHighlighting.CreateDefinitionSet(this.Application);
-		this.LogWritingFormatSyntaxHighlightingDefinitionSet = StringInterpolationFormatSyntaxHighlighting.CreateDefinitionSet(this.Application);
-		this.RegexSyntaxHighlightingDefinitionSet = RegexSyntaxHighlighting.CreateDefinitionSet(this.Application);
-		this.TimeSpanFormatSyntaxHighlightingDefinitionSet = TimeSpanFormatSyntaxHighlighting.CreateDefinitionSet(this.Application);
+		this.UpdateSyntaxHighlightingDefinitionSets();
 
 		// initialize.
 		AvaloniaXamlLoader.Load(this);
@@ -478,7 +480,11 @@ class LogProfileEditorDialog : AppSuite.Controls.InputDialog<IULogViewerApplicat
 	/// <summary>
 	/// Definition set of date time format syntax highlighting.
 	/// </summary>
-	public SyntaxHighlightingDefinitionSet DateTimeFormatSyntaxHighlightingDefinitionSet { get; }
+	public SyntaxHighlightingDefinitionSet DateTimeFormatSyntaxHighlightingDefinitionSet
+	{
+		get;
+		private set => this.SetAndRaise(DateTimeFormatSyntaxHighlightingDefinitionSetProperty, ref field, value);
+	}
 	
 	
 	// Edit item in specific list box.
@@ -958,7 +964,11 @@ class LogProfileEditorDialog : AppSuite.Controls.InputDialog<IULogViewerApplicat
 	/// <summary>
 	/// Definition set of log writing format syntax highlighting.
 	/// </summary>
-	public SyntaxHighlightingDefinitionSet LogWritingFormatSyntaxHighlightingDefinitionSet { get; }
+	public SyntaxHighlightingDefinitionSet LogWritingFormatSyntaxHighlightingDefinitionSet
+	{
+		get;
+		private set => this.SetAndRaise(LogWritingFormatSyntaxHighlightingDefinitionSetProperty, ref field, value);
+	}
 
 
 	// Called when list of all log data source providers changed.
@@ -1286,6 +1296,15 @@ class LogProfileEditorDialog : AppSuite.Controls.InputDialog<IULogViewerApplicat
 	}
 
 
+	/// <inheritdoc/>
+	protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+	{
+		base.OnPropertyChanged(change);
+		if (change.Property == ThemeVariantScope.ActualThemeVariantProperty)
+			this.SynchronizationContext.Post(this.UpdateSyntaxHighlightingDefinitionSets);
+	}
+
+
 	// Called when selected log data source provider changed.
 	void OnSelectedDataSourceChanged()
 	{
@@ -1395,7 +1414,11 @@ class LogProfileEditorDialog : AppSuite.Controls.InputDialog<IULogViewerApplicat
 	/// <summary>
 	/// Definition set of regex syntax highlighting.
 	/// </summary>
-	public SyntaxHighlightingDefinitionSet RegexSyntaxHighlightingDefinitionSet { get; }
+	public SyntaxHighlightingDefinitionSet RegexSyntaxHighlightingDefinitionSet
+	{
+		get;
+		private set => this.SetAndRaise(RegexSyntaxHighlightingDefinitionSetProperty, ref field, value);
+	}
 		
 		
 	// Remove source of log chart series.
@@ -1627,7 +1650,11 @@ class LogProfileEditorDialog : AppSuite.Controls.InputDialog<IULogViewerApplicat
 	/// <summary>
 	/// Definition set of time span format syntax highlighting.
 	/// </summary>
-	public SyntaxHighlightingDefinitionSet TimeSpanFormatSyntaxHighlightingDefinitionSet { get; }
+	public SyntaxHighlightingDefinitionSet TimeSpanFormatSyntaxHighlightingDefinitionSet
+	{
+		get;
+		private set => this.SetAndRaise(TimeSpanFormatSyntaxHighlightingDefinitionSetProperty, ref field, value);
+	}
 
 
 	/// <summary>
@@ -1642,6 +1669,17 @@ class LogProfileEditorDialog : AppSuite.Controls.InputDialog<IULogViewerApplicat
 		this.logPropertyNamesInLogPatterns.Clear();
 		foreach (var logPattern in this.logPatterns)
 			this.logPropertyNamesInLogPatterns.AddAll(logPattern.DefinedLogPropertyNames);
+	}
+
+
+	// Update syntax highlighting definition sets to match the theme.
+	[MemberNotNull(nameof(DateTimeFormatSyntaxHighlightingDefinitionSet), nameof(LogWritingFormatSyntaxHighlightingDefinitionSet), nameof(RegexSyntaxHighlightingDefinitionSet), nameof(TimeSpanFormatSyntaxHighlightingDefinitionSet))]
+	void UpdateSyntaxHighlightingDefinitionSets()
+	{
+		this.DateTimeFormatSyntaxHighlightingDefinitionSet = DateTimeFormatSyntaxHighlighting.CreateDefinitionSet(this.Application);
+		this.LogWritingFormatSyntaxHighlightingDefinitionSet = StringInterpolationFormatSyntaxHighlighting.CreateDefinitionSet(this.Application);
+		this.RegexSyntaxHighlightingDefinitionSet = RegexSyntaxHighlighting.CreateDefinitionSet(this.Application);
+		this.TimeSpanFormatSyntaxHighlightingDefinitionSet = TimeSpanFormatSyntaxHighlighting.CreateDefinitionSet(this.Application);
 	}
 
 

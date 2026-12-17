@@ -1,4 +1,5 @@
-﻿using Avalonia.Data.Converters;
+﻿using Avalonia.Controls;
+using Avalonia.Data.Converters;
 using Avalonia.Media;
 using CarinaStudio.Collections;
 using CarinaStudio.Controls;
@@ -22,6 +23,7 @@ class LogProfileIconConverter : IMultiValueConverter
 
 	// Fields.
 	readonly Avalonia.Application app;
+	readonly Dictionary<(string, LogProfileIconColor), DrawingImage> coloredImages = [];
 
 
 	// Constructor.
@@ -97,14 +99,19 @@ class LogProfileIconConverter : IMultiValueConverter
 		// apply color
 		if (iconColor != LogProfileIconColor.Default && modeParam is null)
 		{
+			if (this.coloredImages.TryGetValue((iconName, iconColor), out var coloredImage))
+				return coloredImage;
 			var geometry = ((image as DrawingImage)?.Drawing as GeometryDrawing)?.Geometry;
-			if (geometry != null && app.Styles.TryGetResource<IBrush>($"Brush/LogProfileIconColor.{iconColor}", out var brush))
+			if (geometry is not null)
 			{
-				image = new DrawingImage(new GeometryDrawing
+				var drawing = new GeometryDrawing
 				{
-					Brush = brush,
 					Geometry = geometry,
-				});
+				};
+				drawing.Bind(GeometryDrawing.BrushProperty, this.app.GetResourceObservable($"Brush/LogProfileIconColor.{iconColor}"));
+				coloredImage = new DrawingImage(drawing);
+				this.coloredImages[(iconName, iconColor)] = coloredImage;
+				image = coloredImage;
 			}
 		}
 		return image;
