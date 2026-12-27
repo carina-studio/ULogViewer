@@ -856,15 +856,16 @@ namespace CarinaStudio.ULogViewer
 			if (this.appOptionsDialog != null)
 			{
 				this.appOptionsDialog.ActivateAndBringToFront();
+				this.appOptionsDialog.ScrollToSection(section, true);
 				await this.appOptionsDialog.WaitForClosingDialogAsync();
 				return;
 			}
 
 			// show dialog
 			owner?.ActivateAndBringToFront();
-			this.appOptionsDialog = new AppOptionsDialog()
+			this.appOptionsDialog = new AppOptionsDialog
 			{
-				InitSectionName = section,
+				InitialFocusedSectionName = section,
 			};
 			ApplicationOptionsDialogResult result;
 			try

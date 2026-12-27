@@ -117,6 +117,7 @@
 		<PackageReference Include="System.Drawing.Common" Version="$(DotNetLibVersion)" />
 		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="$(DotNetLibVersion)" /> <!-- 9.0.18 has a known high severity vulnerability -->
 		<PackageReference Include="Xaml.Behaviors" Version="$(AvaloniaXamlBehaviorsVersion)" />
+		<PackageReference Include="YamlDotNet" Version="18.1.2" /> <!-- Override evtx's base version, versions before 18.1.2 have a known high severity vulnerability -->
 	</ItemGroup>
 	
 	<!-- Trimming options -->

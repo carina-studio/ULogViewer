@@ -135,12 +135,6 @@ class AppOptionsDialog : BaseApplicationOptionsDialog
 	public bool HasInitialLogProfile => this.GetValue(HasInitialLogProfileProperty);
 
 
-	/// <summary>
-	/// Get or set name of initial section to be shown.
-	/// </summary>
-	public string? InitSectionName { get; set; }
-
-
 	// Called when application property changed.
 	void OnApplicationPropertyChanged(object? sender, PropertyChangedEventArgs e)
 	{
@@ -186,24 +180,12 @@ class AppOptionsDialog : BaseApplicationOptionsDialog
 
 
 	/// <inheritdoc/>
-	protected override void OnOpened(EventArgs e)
+	protected override Control? OnFindSectionControl(string sectionName) => sectionName switch
 	{
-		// call base
-		base.OnOpened(e);
-
-		// scroll to given section
-		var initControl = this.InitSectionName switch
-		{
-			DefaultTextShellSection => this.Get<Control>("defaultTextShellItem"),
-			LogProfileMatchingSection => this.Get<Control>("sessionInitLogProfileSelectionModeItem"),
-			_ => null,
-		};
-		if (initControl is not null)
-		{
-			this.rootScrollViewer.ScrollIntoView(initControl, true);
-			this.AnimateItem(initControl);
-		}
-	}
+		DefaultTextShellSection => this.Get<Control>("defaultTextShellItem"),
+		LogProfileMatchingSection => this.Get<Control>("sessionInitLogProfileSelectionModeItem"),
+		_ => null,
+	};
 
 
     /// <inheritdoc/>
