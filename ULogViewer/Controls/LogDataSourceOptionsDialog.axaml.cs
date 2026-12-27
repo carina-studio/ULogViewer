@@ -5,6 +5,7 @@ using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using CarinaStudio.AppSuite;
 using CarinaStudio.AppSuite.Controls;
 using CarinaStudio.AppSuite.Controls.Highlighting;
 using CarinaStudio.Collections;
@@ -819,9 +820,12 @@ class LogDataSourceOptionsDialog : AppSuite.Controls.InputDialog<IULogViewerAppl
 	// Called when property changed.
 	protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
 	{
+		// call base
 		base.OnPropertyChanged(change);
+
+		// apply theme, synchronization context is not ready yet if theme is changed by constructor of base class
 		if (change.Property == ThemeVariantScope.ActualThemeVariantProperty)
-			this.SynchronizationContext.Post(this.UpdateSyntaxHighlightingDefinitionSets);
+			this.SynchronizationContext?.Post(this.UpdateSyntaxHighlightingDefinitionSets);
 		else if (change.Property == DataSourceProviderProperty
 			|| change.Property == IsTemplateProperty)
 		{
@@ -1055,7 +1059,7 @@ class LogDataSourceOptionsDialog : AppSuite.Controls.InputDialog<IULogViewerAppl
 	/// Show options dialog of default text shell.
 	/// </summary>
 	public void ShowDefaultTextShellOptions() =>
-		this.Application.ShowApplicationOptionsDialogAsync(this, AppOptionsDialog.DefaultTextShellSection);
+		this.Application.ShowApplicationOptionsDialogAsync(AppOptionsDialog.DefaultTextShellSection);
 	
 
 	/// <summary>

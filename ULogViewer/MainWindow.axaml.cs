@@ -9,6 +9,7 @@ using Avalonia.Markup.Xaml;
 using Avalonia.Markup.Xaml.Templates;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using CarinaStudio.AppSuite;
 using CarinaStudio.AppSuite.Controls;
 using CarinaStudio.AppSuite.Input;
 using CarinaStudio.AppSuite.Media;
@@ -1428,7 +1429,7 @@ namespace CarinaStudio.ULogViewer
 
 			// open the log operations section of the application options if requested
 			if (result == MessageDialogResult.OK && !this.IsClosed)
-				await this.Application.ShowApplicationOptionsDialogAsync(this, AppOptionsDialog.LogProfileMatchingSection);
+				await this.Application.ShowApplicationOptionsDialogAsync(AppOptionsDialog.LogProfileMatchingSection);
 			return true;
 		}
 

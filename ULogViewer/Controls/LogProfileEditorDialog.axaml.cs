@@ -1299,9 +1299,12 @@ class LogProfileEditorDialog : AppSuite.Controls.InputDialog<IULogViewerApplicat
 	/// <inheritdoc/>
 	protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
 	{
+		// call base
 		base.OnPropertyChanged(change);
+
+		// apply theme, synchronization context is not ready yet if theme is changed by constructor of base class
 		if (change.Property == ThemeVariantScope.ActualThemeVariantProperty)
-			this.SynchronizationContext.Post(this.UpdateSyntaxHighlightingDefinitionSets);
+			this.SynchronizationContext?.Post(this.UpdateSyntaxHighlightingDefinitionSets);
 	}
 
 

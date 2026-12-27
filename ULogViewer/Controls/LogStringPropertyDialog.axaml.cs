@@ -216,9 +216,12 @@ partial class LogStringPropertyDialog : AppSuite.Controls.Dialog<IULogViewerAppl
 	/// <inheritdoc/>
 	protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
 	{
+		// call base
 		base.OnPropertyChanged(change);
+
+		// apply theme, synchronization context is not ready yet if theme is changed by constructor of base class
 		if (change.Property == ThemeVariantScope.ActualThemeVariantProperty)
-			this.SynchronizationContext.Post(this.UpdateFoundTextBrushes);
+			this.SynchronizationContext?.Post(this.UpdateFoundTextBrushes);
 	}
 
 

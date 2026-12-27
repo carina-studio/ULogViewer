@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
+using CarinaStudio.AppSuite;
 using CarinaStudio.AppSuite.Controls.Highlighting;
 using CarinaStudio.Threading;
 using CarinaStudio.ULogViewer.Logs.DataSources;
@@ -101,9 +102,12 @@ class StandardOutputCommandDialog : AppSuite.Controls.InputDialog<IULogViewerApp
 	/// <inheritdoc/>
 	protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
 	{
+		// call base
 		base.OnPropertyChanged(change);
+
+		// apply theme, synchronization context is not ready yet if theme is changed by constructor of base class
 		if (change.Property == ThemeVariantScope.ActualThemeVariantProperty)
-			this.SynchronizationContext.Post(this.UpdateSyntaxHighlightingDefinitionSets);
+			this.SynchronizationContext?.Post(this.UpdateSyntaxHighlightingDefinitionSets);
 	}
 
 
@@ -123,7 +127,7 @@ class StandardOutputCommandDialog : AppSuite.Controls.InputDialog<IULogViewerApp
 	/// Show options dialog of default text shell.
 	/// </summary>
 	public void ShowDefaultTextShellOptions() =>
-		this.Application.ShowApplicationOptionsDialogAsync(this, AppOptionsDialog.DefaultTextShellSection);
+		this.Application.ShowApplicationOptionsDialogAsync(AppOptionsDialog.DefaultTextShellSection);
 
 
 	// Update syntax highlighting definition sets to match the theme.
