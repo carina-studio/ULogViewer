@@ -1131,12 +1131,13 @@ partial class DisplayableLogGroup : BaseDisposableApplicationObject<IULogViewerA
 			this.memorySize += diff;
 			if (this.memorySize < 0)
 			{
+				this.Logger.LogError("Memory size becomes negative: {size}, diff: {diff}, stack trace: {st}", this.memorySize, diff, Environment.StackTrace);
+				this.DebugMessageGenerated?.Invoke(this, new("Memory size becomes negative."));
 #if DEBUG
 				throw new InternalStateCorruptedException($"Memory size becomes negative: {this.memorySize}, diff: {diff}.");
-#endif
-				this.Logger.LogError("Memory size becomes negative: {size}, diff: {diff}, stack trace: {st}", this.memorySize, diff, Environment.StackTrace);
+#else
 				this.memorySize = 0;
-				this.DebugMessageGenerated?.Invoke(this, new("Memory size becomes negative."));
+#endif
 			}
 		}
 	}

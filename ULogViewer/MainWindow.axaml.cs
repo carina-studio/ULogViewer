@@ -527,10 +527,13 @@ namespace CarinaStudio.ULogViewer
 		/// </summary>
 		public void EditConfiguration()
 		{
-			var keys = new List<SettingKey>(SettingKey.GetDefinedKeys<AppSuite.ConfigurationKeys>());
-			keys.AddRange(SettingKey.GetDefinedKeys<ConfigurationKeys>());
-			keys.AddRange(SettingKey.GetDefinedKeys<SimpleVirtualizingStackPanel>());
-			_ = new SettingsEditorDialog()
+			List<SettingKey> keys =
+			[
+				.. SettingKey.GetDefinedKeys<AppSuite.ConfigurationKeys>(),
+				.. SettingKey.GetDefinedKeys<ConfigurationKeys>(),
+				.. SettingKey.GetDefinedKeys<SimpleVirtualizingStackPanel>()
+			];
+			_ = new SettingsEditorDialog
 			{
 				SettingKeys = keys,
 				Settings = this.Application.Configuration,

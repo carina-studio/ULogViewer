@@ -6,15 +6,10 @@ using NUnit.Framework;
 namespace CarinaStudio.ULogViewer.Testing.Sessions;
 
 // Base class for test case of Session.
-abstract class BaseTest : TestCase
+abstract class BaseTest(IULogViewerApplication app, string name) : TestCase(app, "Sessions", name)
 {
     // Fields.
     Workspace? workspace;
-
-
-    // Constructor.
-    protected BaseTest(IULogViewerApplication app, string name) : base(app, "Sessions", name)
-    { }
 
 
     // Get Workspace for testing.

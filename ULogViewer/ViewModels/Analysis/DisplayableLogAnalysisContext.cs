@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace CarinaStudio.ULogViewer.ViewModels.Analysis;
 
@@ -43,7 +44,7 @@ class DisplayableLogAnalysisContext
     /// <returns>Value of variable or Null if value cannot be got as byte size.</returns>
     public long? GetVariableAsByteSize(string name, IO.FileSizeUnit unit)
     {
-        if (double.TryParse(this.GetVariable(name), out var value))
+        if (double.TryParse(this.GetVariable(name), CultureInfo.InvariantCulture, out var value))
         {
             try
             {
@@ -72,7 +73,7 @@ class DisplayableLogAnalysisContext
     /// <returns>Value of variable or <see cref="double.NaN"/> if value cannot be got as <see cref="double"/>.</returns>
     public double GetVariableAsDouble(string name)
     {
-        if (double.TryParse(this.GetVariable(name), out var value))
+        if (double.TryParse(this.GetVariable(name), CultureInfo.InvariantCulture, out var value))
             return value;
         return double.NaN;
     }
@@ -85,7 +86,7 @@ class DisplayableLogAnalysisContext
     /// <returns>Value of variable or Null if value cannot be got as <see cref="int"/>.</returns>
     public int? GetVariableAsInt32(string name)
     {
-        if (double.TryParse(this.GetVariable(name), out var value) && value <= int.MaxValue && value >= int.MinValue)
+        if (double.TryParse(this.GetVariable(name), CultureInfo.InvariantCulture, out var value) && value <= int.MaxValue && value >= int.MinValue)
             return (int)(value + 0.5);
         return null;
     }
@@ -98,7 +99,7 @@ class DisplayableLogAnalysisContext
     /// <returns>Value of variable or Null if value cannot be got as <see cref="long"/>.</returns>
     public long? GetVariableAsInt64(string name)
     {
-        if (double.TryParse(this.GetVariable(name), out var value) && value <= long.MaxValue && value >= long.MinValue)
+        if (double.TryParse(this.GetVariable(name), CultureInfo.InvariantCulture, out var value) && value <= long.MaxValue && value >= long.MinValue)
             return (long)(value + 0.5);
         return null;
     }
@@ -112,7 +113,7 @@ class DisplayableLogAnalysisContext
     /// <returns>Value of variable or Null if value cannot be got as <see cref="TimeSpan"/>.</returns>
     public TimeSpan? GetVariableAsTimeSpan(string name, TimeSpanUnit unit)
     {
-        if (double.TryParse(this.GetVariable(name), out var value))
+        if (double.TryParse(this.GetVariable(name), CultureInfo.InvariantCulture, out var value))
         {
             return unit switch
             {

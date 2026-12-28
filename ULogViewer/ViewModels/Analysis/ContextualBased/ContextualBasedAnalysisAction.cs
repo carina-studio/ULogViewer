@@ -6,20 +6,20 @@ namespace CarinaStudio.ULogViewer.ViewModels.Analysis.ContextualBased;
 /// <summary>
 /// Action for contextual-based log analysis.
 /// </summary>
-#pragma warning disable CS0661
 abstract class ContextualBasedAnalysisAction : IEquatable<ContextualBasedAnalysisAction>
-#pragma warning restore CS0661
 {
     /// <inheritdoc/>
     public abstract bool Equals(ContextualBasedAnalysisAction? action);
 
 
-#pragma warning disable CS0659
     /// <inheritdoc/>
     public override bool Equals(object? obj) =>
         obj is ContextualBasedAnalysisAction action
         && this.Equals(action);
-#pragma warning restore CS0659
+
+
+    /// <inheritdoc/>
+    public abstract override int GetHashCode();
     
 
     /// <summary>

@@ -41,9 +41,7 @@ enum ComparisonType
 /// <summary>
 /// Condition of log analysis.
 /// </summary>
-#pragma warning disable CS0661
 abstract class DisplayableLogAnalysisCondition : IEquatable<DisplayableLogAnalysisCondition>
-#pragma warning restore CS0661
 {
     // Static fields.
     static readonly ConcurrentDictionary<string, MethodInfo> LoadingMethods = new();
@@ -53,12 +51,14 @@ abstract class DisplayableLogAnalysisCondition : IEquatable<DisplayableLogAnalys
     public abstract bool Equals(DisplayableLogAnalysisCondition? condition);
 
 
-#pragma warning disable CS0659
     /// <inheritdoc/>
     public override bool Equals(object? obj) =>
         obj is DisplayableLogAnalysisCondition condition
         && this.Equals(condition);
-#pragma warning restore CS0659
+
+
+    /// <inheritdoc/>
+    public abstract override int GetHashCode();
 
 
     /// <summary>

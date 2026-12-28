@@ -1,4 +1,3 @@
-using CarinaStudio.Collections;
 using CarinaStudio.ULogViewer.Logs.DataSources;
 using NUnit.Framework;
 using System;
@@ -308,7 +307,7 @@ class LogProfileMatcherTests : ApplicationBasedTests
 			var syslogFilePath = this.GenerateLogFile(SyslogLines);
 			var apacheFilePath = this.GenerateLogFile(ApacheAccessLines);
 			var results = await LogProfileMatcher.MatchAsync(this.Application, [ syslogFilePath, apacheFilePath ], new(), CancellationToken.None);
-			var resultsByName = results.ToDictionary(it => it.Profile.Name);
+			var resultsByName = results.ToDictionary(it => it.Profile.Name.AsNonNull());
 			Assert.That(resultsByName.ContainsKey("LinuxSystemLogFile"));
 			Assert.That(resultsByName.ContainsKey("ApacheAccessLogFile"));
 
@@ -323,7 +322,7 @@ class LogProfileMatcherTests : ApplicationBasedTests
 	static async Task<string[]> MatchNamesAsync(IULogViewerApplication app, params string[] fileNames)
 	{
 		var results = await LogProfileMatcher.MatchAsync(app, fileNames, new(), CancellationToken.None);
-		return results.Select(it => it.Profile.Name).ToArray();
+		return results.Select(it => it.Profile.Name.AsNonNull()).ToArray();
 	}
 
 
@@ -355,7 +354,7 @@ class LogProfileMatcherTests : ApplicationBasedTests
 
 	// Select names of candidates of log profile.
 	static string[] SelectNames(IULogViewerApplication app, LogFileFormat format, int fileCount) =>
-		LogProfileMatcher.SelectCandidates(app, format, fileCount).Select(it => it.Profile.Name).OrderBy(it => it, StringComparer.Ordinal).ToArray();
+		LogProfileMatcher.SelectCandidates(app, format, fileCount).Select(it => it.Profile.Name.AsNonNull()).OrderBy(it => it, StringComparer.Ordinal).ToArray();
 
 
 	/// <summary>

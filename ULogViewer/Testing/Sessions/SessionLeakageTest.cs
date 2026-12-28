@@ -9,15 +9,10 @@ using System.Threading.Tasks;
 namespace CarinaStudio.ULogViewer.Testing.Sessions;
 
 // Test for memory leakage of Session.
-class SessionLeakageTest : BaseTest
+class SessionLeakageTest(IULogViewerApplication app) : BaseTest(app, "Session Leakage")
 {
     // Fields.
     readonly List<Session> createdSessions = new();
-
-
-    // Constructor.
-    public SessionLeakageTest(IULogViewerApplication app) : base(app, "Session Leakage")
-    { }
 
 
     /// <inheritdoc/>
@@ -39,7 +34,7 @@ class SessionLeakageTest : BaseTest
         {
             var session = this.createdSessions.SelectRandomElement();
             await Task.Delay(random.Next(100, 301), cancellationToken);
-            this.Workspace.DetachAndCloseSession(session);
+            await this.Workspace.DetachAndCloseSession(session);
             this.createdSessions.Remove(session);
         }
 
@@ -58,17 +53,17 @@ class SessionLeakageTest : BaseTest
 
 
     /// <inheritdoc/>
-    protected override Task OnTearDownAsync()
+    protected override async Task OnTearDownAsync()
     {
         // close remaining sessions
         if (this.createdSessions.IsNotEmpty())
         {
             foreach (var session in this.createdSessions)
-                this.Workspace.DetachAndCloseSession(session);
+                await this.Workspace.DetachAndCloseSession(session);
             this.createdSessions.Clear();
         }
 
         // call base
-        return base.OnTearDownAsync();
+        await base.OnTearDownAsync();
     }
 }

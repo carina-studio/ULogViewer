@@ -37,7 +37,9 @@ class LogAnalysisScriptSetEditorDialog : Dialog<IULogViewerApplication>
 	// Fields.
 	Uri? analysisScriptDocumentUri;
 	readonly ToggleSwitch contextBasedToggleSwitch;
+#pragma warning disable CS0649
 	string? fileNameToSave;
+#pragma warning restore CS0649
 	readonly LogProfileIconColorComboBox iconColorComboBox;
 	readonly LogProfileIconComboBox iconComboBox;
 	bool isNewScriptSet;

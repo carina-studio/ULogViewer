@@ -67,8 +67,7 @@ class LogProfileManagerTests : ApplicationBasedTests
 		this.TestOnApplicationThread(async () =>
 		{
 			// get log profile and data source provider
-			var profile = LogProfileManager.Default.GetProfileOrDefault("ApacheErrorLogFile");
-			Assert.That(profile, Is.Not.Null);
+			var profile = LogProfileManager.Default.GetProfileOrDefault("ApacheErrorLogFile") ?? throw new AssertionException("Cannot find built-in log profile.");
 			if (!LogDataSourceProviders.TryFindProviderByName("File", out var provider))
 				throw new AssertionException("Cannot find file log data source provider.");
 
