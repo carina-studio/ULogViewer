@@ -35,7 +35,9 @@ class LogAnalysisScriptSetEditorDialog : Dialog<IULogViewerApplication>
 
 
 	// Fields.
+#pragma warning disable CS0649
 	Uri? analysisScriptDocumentUri;
+#pragma warning restore CS0649
 	readonly ToggleSwitch contextBasedToggleSwitch;
 #pragma warning disable CS0649
 	string? fileNameToSave;
@@ -44,10 +46,11 @@ class LogAnalysisScriptSetEditorDialog : Dialog<IULogViewerApplication>
 	readonly LogProfileIconComboBox iconComboBox;
 	bool isNewScriptSet;
 	bool isRequestingEnablingRunningScript;
-	bool isScriptSetShown;
 	readonly TextBox nameTextBox;
 	LogAnalysisScriptSet? scriptSetToEdit;
+#pragma warning disable CS0649
 	Uri? setupScriptDocumentUri;
+#pragma warning restore CS0649
 
 
 	/// <summary>
@@ -55,7 +58,6 @@ class LogAnalysisScriptSetEditorDialog : Dialog<IULogViewerApplication>
 	/// </summary>
 	public LogAnalysisScriptSetEditorDialog()
 	{
-		var isInit = true;
 		this.ApplyCommand = new Command(async() => await this.ApplyAsync(false));
 		this.CompleteEditingCommand = new Command(this.CompleteEditing);
 		AvaloniaXamlLoader.Load(this);
@@ -66,7 +68,6 @@ class LogAnalysisScriptSetEditorDialog : Dialog<IULogViewerApplication>
 		this.iconComboBox = this.Get<LogProfileIconComboBox>(nameof(iconComboBox));
 		this.nameTextBox = this.Get<TextBox>(nameof(nameTextBox));
 		this.UpdateDocumentUris();
-		isInit = false;
 	}
 
 
@@ -333,7 +334,6 @@ class LogAnalysisScriptSetEditorDialog : Dialog<IULogViewerApplication>
 			this.SetAndRaise(IsNewScriptSetProperty, ref this.isNewScriptSet, true);
 			this.contextBasedToggleSwitch.IsChecked = true;
 		}
-		this.isScriptSetShown = true;
 	}
 
 

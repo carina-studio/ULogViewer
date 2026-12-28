@@ -49,7 +49,6 @@ namespace CarinaStudio.ULogViewer
 		static readonly SettingKey<bool> IsBuiltInFontSuggestionShownKey = new("MainWindow.IsBuiltInFontSuggestionShown");
 		static bool IsLogProfileMatchingPromotionDialogShown;
 		static readonly SettingKey<bool> IsUsingAddTabButtonToSelectLogProfileTutorialShownKey = new("MainWindow.IsUsingAddTabButtonToSelectLogProfileTutorialShown");
-		static bool IsReactivatingProVersionHintDialogShown;
 		static bool IsRefreshingAppIconOnMacOSHintDialogShown;
 		static readonly SettingKey<string> LogProfileMatchingPromotionShownForVersionKey = new("MainWindow.LogProfileMatchingPromotionShownForVersion", "");
 		static MainWindow? MainWindowToActivateProVersion;

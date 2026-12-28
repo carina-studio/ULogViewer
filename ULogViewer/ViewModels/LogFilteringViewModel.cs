@@ -151,7 +151,6 @@ class LogFilteringViewModel : SessionComponent
         "to",
         "via",
     };
-    static ILogger? StaticLogger;
 
 
     // Fields.

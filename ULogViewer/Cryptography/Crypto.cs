@@ -28,13 +28,15 @@ namespace CarinaStudio.ULogViewer.Cryptography
 				it.Key = app.OpenManifestResourceStream("CarinaStudio.ULogViewer.Cryptography.AesKey").Use(stream =>
 				{
 					var buffer = new byte[(int)stream.Length];
-					stream.Read(buffer, 0, buffer.Length);
+					if (stream.Read(buffer, 0, buffer.Length) != buffer.Length)
+						throw new IOException("Failed to setup cryptography.");
 					return buffer;
 				});
 				it.IV = app.OpenManifestResourceStream("CarinaStudio.ULogViewer.Cryptography.AesIV").Use(stream =>
 				{
 					var buffer = new byte[(int)stream.Length];
-					stream.Read(buffer, 0, buffer.Length);
+					if (stream.Read(buffer, 0, buffer.Length) != buffer.Length)
+						throw new IOException("Failed to setup cryptography.");
 					return buffer;
 				});
 			});

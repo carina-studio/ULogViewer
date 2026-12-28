@@ -184,7 +184,11 @@ class ScriptDisplayableLogAnalyzer : BaseDisplayableLogAnalyzer<ScriptDisplayabl
 
 
     /// <inheritdoc/>
-    public event EventHandler<ScriptRuntimeErrorEventArgs>? ScriptRuntimeErrorOccurred;
+    public event EventHandler<ScriptRuntimeErrorEventArgs>? ScriptRuntimeErrorOccurred
+    {
+        add { }
+        remove { }
+    }
 
 
     /// <summary>

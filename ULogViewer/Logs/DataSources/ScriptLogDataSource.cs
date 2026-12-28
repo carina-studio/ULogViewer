@@ -46,7 +46,11 @@ class ScriptLogDataSource : BaseLogDataSource, IScriptRunningHost
 
 
     /// <inheritdoc/>
-    public event EventHandler<ScriptRuntimeErrorEventArgs>? ScriptRuntimeErrorOccurred;
+    public event EventHandler<ScriptRuntimeErrorEventArgs>? ScriptRuntimeErrorOccurred
+    {
+        add { }
+        remove { }
+    }
 }
 
 

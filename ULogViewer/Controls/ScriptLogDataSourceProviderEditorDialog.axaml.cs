@@ -83,13 +83,16 @@ class ScriptLogDataSourceProviderEditorDialog : AppSuite.Controls.Dialog<IULogVi
 	// Fields.
 	readonly ToggleButton addSupportedSourceOptionButton;
 	readonly ContextMenu addSupportedSourceOptionMenu;
+#pragma warning disable CS0649
 	Uri? closingReaderScriptDocumentUri;
+#pragma warning restore CS0649
 	readonly TextBox displayNameTextBox;
 	bool isNewProvider;
-	bool isProviderShown;
 	bool isRequestingEnablingRunningScript;
+#pragma warning disable CS0649
 	Uri? openingReaderScriptDocumentUri;
 	Uri? readingLineScriptDocumentUri;
+#pragma warning restore CS0649
 	readonly Avalonia.Controls.ListBox supportedSourceOptionListBox;
 	readonly SortedObservableList<SupportedSourceOption> supportedSourceOptions = new((lhs, rhs) => string.Compare(lhs.Name, rhs.Name, true, CultureInfo.InvariantCulture));
 	readonly SortedObservableList<MenuItem> unsupportedSourceOptionMenuItems = new((lhs, rhs) => string.Compare(lhs.DataContext as string, rhs.DataContext as string, true, CultureInfo.InvariantCulture));
@@ -101,7 +104,6 @@ class ScriptLogDataSourceProviderEditorDialog : AppSuite.Controls.Dialog<IULogVi
 	/// </summary>
 	public ScriptLogDataSourceProviderEditorDialog()
 	{
-		var isInit = true;
 		this.ApplyCommand = new Command(async () => await this.ApplyAsync(false));
 		this.CompleteEditingCommand = new Command(this.CompleteEditing);
 		this.RemoveSupportedSourceOptionCommand = new Command<SupportedSourceOption>(this.RemoveSupportedSourceOption);
@@ -139,7 +141,6 @@ class ScriptLogDataSourceProviderEditorDialog : AppSuite.Controls.Dialog<IULogVi
 				});
 			};
 		});
-		isInit = false;
 		this.UpdateDocumentUris();
 	}
 
@@ -341,7 +342,6 @@ class ScriptLogDataSourceProviderEditorDialog : AppSuite.Controls.Dialog<IULogVi
 		}
 		foreach (var option in this.unsupportedSourceOptions)
 			this.unsupportedSourceOptionMenuItems.Add(this.CreateUnsupportedSourceOptionMenuItem(option));
-		this.isProviderShown = true;
 	}
 
 

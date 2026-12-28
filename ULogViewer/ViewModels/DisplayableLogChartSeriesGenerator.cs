@@ -68,7 +68,6 @@ class DisplayableLogChartSeriesGenerator : BaseDisplayableLogProcessor<Displayab
     int maxSeriesValueCount;
     readonly ObservableList<DisplayableLogChartSeries> series = new();
     ObservableList<DisplayableLogChartSeriesValue?>[] seriesValues = [];
-    SeriesValueType seriesValueType = SeriesValueType.Undefined;
     int totalSeriesValueCount;
     Dictionary<string, (int /* count */, int /* index */)>[] valueStatistics = [];
     long valueStatisticStringsMemorySize;

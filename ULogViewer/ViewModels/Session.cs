@@ -1,4 +1,8 @@
-﻿using Avalonia.Data.Converters;
+﻿//#define SIMULATE_PRO_VERSION_ACTIVATED
+//#define SIMULATE_PRO_VERSION_DEACTIVATED
+//#define SIMULATE_DELAYED_PRO_VERSION_ACTIVATION
+
+using Avalonia.Data.Converters;
 using Avalonia.Input.Platform;
 using Avalonia.Media;
 using CarinaStudio.AppSuite;
@@ -652,9 +656,6 @@ class Session : ViewModel<IULogViewerApplication>
 	const int DelaySaveMarkedLogs = 1000;
 	const int DisposeDisplayableLogsInterval = 100;
 	const int LogsTimeInfoReportingInterval = 500;
-	const bool SimulateDelayedProVersionActivation = false;
-	const bool SimulateProVersionActivated = false;
-	const bool SimulateProVersionDeactivated = false;
 
 
 	// Static fields.
@@ -1077,22 +1078,21 @@ class Session : ViewModel<IULogViewerApplication>
 		this.compareDisplayableLogsDelegate = CompareDisplayableLogsById;
 		this.productActivationChangedHandler = (productManager, productId, isActivated) =>
 		{
+#if !SIMULATE_PRO_VERSION_ACTIVATED && !SIMULATE_PRO_VERSION_DEACTIVATED
 			if (productId == Products.Professional)
 			{
-				if (isActivated || SimulateProVersionActivated)
+#if SIMULATE_DELAYED_PRO_VERSION_ACTIVATION
+				if (isActivated)
 				{
-					if (SimulateProVersionDeactivated)
-						return;
-					if (SimulateDelayedProVersionActivation)
-					{
-						this.proVersionActivatedAction!.Reschedule(10000);
-						return;
-					}
+					this.proVersionActivatedAction!.Reschedule(10000);
+					return;
 				}
-				else if (this.proVersionActivatedAction!.Cancel())
+#endif
+				if (!isActivated && this.proVersionActivatedAction!.Cancel())
 					return;
 			}
 			this.OnProductActivationChanged(productManager, productId, isActivated);
+#endif
 		};
 
 		// create components
@@ -1165,12 +1165,20 @@ class Session : ViewModel<IULogViewerApplication>
 			it.CollectionChanged += this.OnLogProfilesChanged);
 		
 		// attach to product manager
-		if (!SimulateProVersionDeactivated && (app.ProductManager.IsProductActivated(Products.Professional) || SimulateProVersionActivated))
+#if SIMULATE_PRO_VERSION_ACTIVATED
+		var isProVersionActivated = true;
+#elif SIMULATE_PRO_VERSION_DEACTIVATED
+		var isProVersionActivated = false;
+#else
+		var isProVersionActivated = app.ProductManager.IsProductActivated(Products.Professional);
+#endif
+		if (isProVersionActivated)
 		{
-			if (SimulateDelayedProVersionActivation)
-				this.proVersionActivatedAction.Schedule(10000);
-			else
-				this.SetValue(IsProVersionActivatedProp, true);
+#if SIMULATE_DELAYED_PRO_VERSION_ACTIVATION
+			this.proVersionActivatedAction.Schedule(10000);
+#else
+			this.SetValue(IsProVersionActivatedProp, true);
+#endif
 		}
 		app.ProductManager.ProductActivationChanged += this.productActivationChangedHandler;
 		

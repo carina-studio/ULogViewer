@@ -25,7 +25,11 @@ static class LogTextFilterPhrasesDatabase
     /// <summary>
     /// Raised before start clearing database.
     /// </summary>
-    public static event EventHandler? Clearing;
+    public static event EventHandler? Clearing
+    {
+        add { }
+        remove { }
+    }
     
     
     /// <summary>
