@@ -50,7 +50,7 @@ ULogViewer 包含預設關閉的內建偵錯模式，您可以透過 **「關於
 
 
 ## 檔案存取
-除了系統檔案之外，所有 ULogViewer 所需之檔案皆存放於 ULogViewer 目錄內。在 **macOS** 上，由於應用程式簽署之要求，應用程式資料將存放於 **Application Support** 目錄（`~/Library/Application Support/CarinaStudio/ULogViewer/`）而非應用程式套件內。在 **Windows** 及 **Linux** 上，應用程式資料存放於應用程式目錄本身。當執行 ULogViewer 且未載入/匯入/儲存/匯出資料至/從 ULogViewer 時不需要額外的檔案存取，除了下列之外：
+除了系統檔案之外，所有 ULogViewer 所需之檔案皆存放於 ULogViewer 目錄內。在 **macOS** 上，由於應用程式簽署之要求，應用程式資料將存放於 **Application Support** 目錄（`~/Library/Application Support/Carina Studio/ULogViewer/`）而非應用程式套件內。在 **Windows** 及 **Linux** 上，應用程式資料存放於應用程式目錄本身。當執行 ULogViewer 且未載入/匯入/儲存/匯出資料至/從 ULogViewer 時不需要額外的檔案存取，除了下列之外：
 
 + 讀取 **/proc/meminfo** 以在 Linux 上取得記憶體資訊。
 + 讀取 **/etc/paths** 以在 macOS 上取得全域路徑列表。

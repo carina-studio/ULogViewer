@@ -50,7 +50,7 @@ ULogViewer には、既定で無効になっているデバッグモードが組
 
 
 ## ファイルアクセス
-システムファイルを除き、ULogViewer に必要なすべてのファイルは ULogViewer ディレクトリ内に配置されます。**macOS** では、アプリケーション署名の要件により、アプリケーションデータはアプリケーションバンドル内ではなく **Application Support** ディレクトリ (`~/Library/Application Support/CarinaStudio/ULogViewer/`) に保存されます。**Windows** および **Linux** では、アプリケーションデータはアプリケーションディレクトリ自体に保存されます。ULogViewer へのデータの読み込み/インポート/保存/エクスポートを行わずに ULogViewer を実行する場合、以下を除いてその他のファイルアクセスは必要ありません。
+システムファイルを除き、ULogViewer に必要なすべてのファイルは ULogViewer ディレクトリ内に配置されます。**macOS** では、アプリケーション署名の要件により、アプリケーションデータはアプリケーションバンドル内ではなく **Application Support** ディレクトリ (`~/Library/Application Support/Carina Studio/ULogViewer/`) に保存されます。**Windows** および **Linux** では、アプリケーションデータはアプリケーションディレクトリ自体に保存されます。ULogViewer へのデータの読み込み/インポート/保存/エクスポートを行わずに ULogViewer を実行する場合、以下を除いてその他のファイルアクセスは必要ありません。
 
 + Linux で物理メモリの情報を取得するために **/proc/meminfo** を読み取ります。
 + macOS でグローバルパスを取得するために **/etc/paths** を読み取ります。

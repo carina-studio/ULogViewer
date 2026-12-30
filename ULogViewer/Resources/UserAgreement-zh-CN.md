@@ -50,7 +50,7 @@ ULogViewer 包含预设关闭的内建调试模式，您可以透过 **“关于
 
 
 ## 文件访问
-除了系统文件之外，所有 ULogViewer 所需之文件皆存放于 ULogViewer 目录内。在 **macOS** 上，由于应用程序签名之要求，应用程序数据将存放于 **Application Support** 目录（`~/Library/Application Support/CarinaStudio/ULogViewer/`）而非应用程序包内。在 **Windows** 及 **Linux** 上，应用程序数据存放于应用程序目录本身。当执行 ULogViewer 且未加载/导入/保存/导出数据至/从 ULogViewer 时不需要额外的文件访问，除了下列之外：
+除了系统文件之外，所有 ULogViewer 所需之文件皆存放于 ULogViewer 目录内。在 **macOS** 上，由于应用程序签名之要求，应用程序数据将存放于 **Application Support** 目录（`~/Library/Application Support/Carina Studio/ULogViewer/`）而非应用程序包内。在 **Windows** 及 **Linux** 上，应用程序数据存放于应用程序目录本身。当执行 ULogViewer 且未加载/导入/保存/导出数据至/从 ULogViewer 时不需要额外的文件访问，除了下列之外：
 
 + 读取 **/proc/meminfo** 以在 Linux 上获取内存信息。
 + 读取 **/etc/paths** 以在 macOS 上获取全局路径列表。

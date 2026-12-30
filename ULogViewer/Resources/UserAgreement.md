@@ -50,7 +50,7 @@ In order to use **'Apple Device Simulators Log'** and **'Specific Apple Device S
 
 
 ## File Access
-Except for system files, all necessary files of ULogViewer are placed inside the ULogViewer directory. On **macOS**, due to app signing requirements, app data is stored in the **Application Support** directory (`~/Library/Application Support/CarinaStudio/ULogViewer/`) rather than inside the app bundle. On **Windows** and **Linux**, app data is stored in the application directory itself. No other file access needed when running ULogViewer without loading/importing/saving/exporting data to/from ULogViewer except for the followings:
+Except for system files, all necessary files of ULogViewer are placed inside the ULogViewer directory. On **macOS**, due to app signing requirements, app data is stored in the **Application Support** directory (`~/Library/Application Support/Carina Studio/ULogViewer/`) rather than inside the app bundle. On **Windows** and **Linux**, app data is stored in the application directory itself. No other file access needed when running ULogViewer without loading/importing/saving/exporting data to/from ULogViewer except for the followings:
 
 + Read **/proc/meminfo** to get physical memory information on Linux.
 + Read **/etc/paths** to get global paths on macOS.
