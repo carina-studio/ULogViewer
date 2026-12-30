@@ -30,6 +30,12 @@ string[] manifestFileNames =
 [
     "PackageManifest-v2.json",
     "PackageManifest-Preview-v2.json",
+    "PackageManifest-WindowsInstaller.json",
+    "PackageManifest-WindowsInstaller-Preview.json",
+    "PackageManifest-Rpm.json",
+    "PackageManifest-Rpm-Preview.json",
+    "PackageManifest-Deb.json",
+    "PackageManifest-Deb-Preview.json",
 ];
 
 // state
