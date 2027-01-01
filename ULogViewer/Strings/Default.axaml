@@ -1034,7 +1034,6 @@ return False</sys:String>
 	<sys:String x:Key="String/MainWindow.ClearCustomSessionTitle">Reset the Title of This Tab</sys:String>
 	<sys:String x:Key="String/MainWindow.ConfirmUsingBuiltInFontAsLogFont">Do you want to use the built-in font '{0}' for logs? You can find more built-in fonts or change the log font in Options.</sys:String>
 	<sys:String x:Key="String/MainWindow.ReactivatingProVersionMayBeNeeded">Reactivating ULogViewer Pro may be required after upgrading to current version. You just need to remove the current device from the active device list if necessary, and activate ULogViewer Pro again.</sys:String>
-	<sys:String x:Key="String/MainWindow.RefreshingAppIconOnMacOSHint">For macOS users, you may notice that the application icon doesn't update on the Dock (also in the Launchpad) after upgrading. Do you want to check how to refresh the application icon?</sys:String>
 	<sys:String x:Key="String/MainWindow.Session.AllLogCount">Total: {0}</sys:String>
 	<sys:String x:Key="String/MainWindow.Session.Hibernated">Hibernated to Save Resources</sys:String>
 	<sys:String x:Key="String/MainWindow.Session.LogsMemoryUsage">Memory Usage: {0}</sys:String>

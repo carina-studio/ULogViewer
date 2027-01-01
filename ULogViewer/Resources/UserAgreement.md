@@ -1,7 +1,7 @@
 # ULogViewer User Agreement
  ---
 + Version: 2.9
-+ Update: 2026/11/17
++ Update: 2027/1/1
 
 This is the ULogViewer User Agreement which you need to read before using ULogViewer. The User Agreement may be updated in the future and you can check it on the ULogViewer website. It means that you have agreed to this User Agreement once you start using ULogViewer.
 
@@ -14,7 +14,7 @@ ULogViewer is an open-source project of Carina Studio. The ULogViewer mentioned 
 
 If you build ULogViewer from source code, your use of that build is governed solely by the [MIT](https://github.com/carina-studio/ULogViewer/blob/master/LICENSE) license, not by this User Agreement.
 
-This User Agreement will apply to ULogViewer 2026.2 and any future versions until the version specified in the next User Agreement update.
+This User Agreement will apply to ULogViewer 2027.0 and any future versions until the version specified in the next User Agreement update.
 
 
 ## Debug Mode

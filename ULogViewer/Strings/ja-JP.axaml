@@ -1059,7 +1059,6 @@
     <sys:String x:Key="String/MainWindow.ClearCustomSessionTitle">このタブのタイトルをリセット</sys:String>
     <sys:String x:Key="String/MainWindow.ConfirmUsingBuiltInFontAsLogFont">ログに組み込みフォント「{0}」を使用しますか？オプションでより多くの組み込みフォントを表示したり、ログフォントを変更できます。</sys:String>
     <sys:String x:Key="String/MainWindow.ReactivatingProVersionMayBeNeeded">現在のバージョンへのアップグレード後、ULogViewer Pro の再アクティベーションが必要になる場合があります。必要に応じてアクティブデバイスリストから現在のデバイスを削除し、ULogViewer Pro を再度アクティベートするだけです。</sys:String>
-    <sys:String x:Key="String/MainWindow.RefreshingAppIconOnMacOSHint">macOS ユーザーの場合、アップグレード後に Dock (および Launchpad)のアプリケーションアイコンが更新されないことがあります。アプリケーションアイコンを更新する方法を確認しますか？</sys:String>
     <sys:String x:Key="String/MainWindow.Session.AllLogCount">合計 : {0}</sys:String>
     <sys:String x:Key="String/MainWindow.Session.Hibernated">リソース節約のため休止中</sys:String>
     <sys:String x:Key="String/MainWindow.Session.LogsMemoryUsage">メモリ使用量 : {0}</sys:String>

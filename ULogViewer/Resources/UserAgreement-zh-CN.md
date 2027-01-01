@@ -1,7 +1,7 @@
 # ULogViewer 用户协议
  ---
 + 版本：2.9
-+ 更新时间：2026/11/17
++ 更新时间：2027/1/1
 
 这是 ULogViewer 的用户协议，您应该要在使用 ULogViewer 之前详细阅读本协议。 用户协议可能会在未来有所更新，您可以在 ULogViewer 网站中查看。 当您开始使用 ULogViewer 表示您同意本用户协议。
 
@@ -14,7 +14,7 @@ ULogViewer 为 Carina Studio 之开放源代码项目，以下所指 ULogViewer 
 
 若您通过源代码自行构建 ULogViewer，您使用该构建之版本仅受 [MIT](https://github.com/carina-studio/ULogViewer/blob/master/LICENSE) 授权之约束，不受本用户协议之约束。
 
-本用户协议适用于您使用 ULogViewer 2026.2 及下一份用户协议所指定之版本之间 (但不包括) 的所有版本。
+本用户协议适用于您使用 ULogViewer 2027.0 及下一份用户协议所指定之版本之间 (但不包括) 的所有版本。
 
 
 ## 调试模式

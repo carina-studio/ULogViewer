@@ -49,7 +49,6 @@ namespace CarinaStudio.ULogViewer
 		static readonly SettingKey<bool> IsBuiltInFontSuggestionShownKey = new("MainWindow.IsBuiltInFontSuggestionShown");
 		static bool IsLogProfileMatchingPromotionDialogShown;
 		static readonly SettingKey<bool> IsUsingAddTabButtonToSelectLogProfileTutorialShownKey = new("MainWindow.IsUsingAddTabButtonToSelectLogProfileTutorialShown");
-		static bool IsRefreshingAppIconOnMacOSHintDialogShown;
 		static readonly SettingKey<string> LogProfileMatchingPromotionShownForVersionKey = new("MainWindow.LogProfileMatchingPromotionShownForVersion", "");
 		static MainWindow? MainWindowToActivateProVersion;
 		static readonly string[] NativeMenuItemIconResourceNames =
@@ -1494,30 +1493,6 @@ namespace CarinaStudio.ULogViewer
 			{
 				this.SynchronizationContext.Post(this.ShowULogViewerInitialDialogs);
 				return;
-			}
-
-			// hint for refreshing application icon on macOS
-			var appVersion = this.Application.Assembly.GetName().Version;
-			var prevVersion = this.Application.PreviousVersion;
-			if (Platform.IsMacOS 
-			    && appVersion?.Major == 4
-				&& !this.Application.IsFirstLaunch
-				&& !IsRefreshingAppIconOnMacOSHintDialogShown)
-			{
-				if ((prevVersion?.Major).GetValueOrDefault() < 4)
-				{
-					IsRefreshingAppIconOnMacOSHintDialogShown = true;
-					var result = await new MessageDialog
-					{
-						Buttons = MessageDialogButtons.YesNo,
-						Icon = MessageDialogIcon.Information,
-						Message = this.Application.GetObservableString("MainWindow.RefreshingAppIconOnMacOSHint"),
-					}.ShowDialog(this);
-					if (result == MessageDialogResult.Yes)
-						Platform.OpenLink("https://carinastudio.net/ULogViewer/InstallAndUpgrade#Upgrade");
-					this.SynchronizationContext.Post(this.ShowULogViewerInitialDialogs);
-					return;
-				}
 			}
 
 			// suggestion of using built-in font

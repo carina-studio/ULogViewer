@@ -1,4 +1,4 @@
-﻿# Changes in ULogViewer 2026.3
+﻿# Changes in ULogViewer 2027.0
  ---
 
 ## New Features
