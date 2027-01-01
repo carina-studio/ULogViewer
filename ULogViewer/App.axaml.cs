@@ -186,6 +186,10 @@ namespace CarinaStudio.ULogViewer
 
 
 		/// <inheritdoc/>
+		protected override int CopyrightEndingYear => BuildInfo.CopyrightEndingYear;
+
+
+		/// <inheritdoc/>
         public override AppSuite.ViewModels.ApplicationInfo CreateApplicationInfoViewModel() => 
 			new AppInfo();
 

@@ -35,7 +35,7 @@
 		<CFBundlePackageType>APPL</CFBundlePackageType>
 		<NSPrincipalClass>NSApplication</NSPrincipalClass>
 		<NSHighResolutionCapable>True</NSHighResolutionCapable>
-		<NSHumanReadableCopyright>© 2021-$([System.DateTime]::Now.Year) Carina Studio</NSHumanReadableCopyright>
+		<NSHumanReadableCopyright>© 2021-$(CopyrightEndingYear) Carina Studio</NSHumanReadableCopyright>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -263,5 +263,20 @@
 		<EmbeddedResource Include="Logs/Profiles/BuiltIn/WindowsSetupEventLogs.json" />
 		<EmbeddedResource Include="Logs/Profiles/BuiltIn/WindowsSystemEventLogs.json" />
 	</ItemGroup>
+
+	<!-- Generate source file which provides information of build -->
+	<Target Name="GenerateBuildInfo" BeforeTargets="BeforeCompile;CoreCompile">
+		<PropertyGroup>
+			<BuildInfoFile>$(IntermediateOutputPath)BuildInfo.g.cs</BuildInfoFile>
+		</PropertyGroup>
+		<ItemGroup>
+			<BuildInfoLine Include="// &lt;auto-generated/&gt;" />
+			<BuildInfoLine Include="namespace CarinaStudio.ULogViewer%3B" />
+			<BuildInfoLine Include="static class BuildInfo { public const int CopyrightEndingYear = $(CopyrightEndingYear)%3B }" />
+			<Compile Include="$(BuildInfoFile)" />
+			<FileWrites Include="$(BuildInfoFile)" />
+		</ItemGroup>
+		<WriteLinesToFile File="$(BuildInfoFile)" Lines="@(BuildInfoLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+	</Target>
 
 </Project>
