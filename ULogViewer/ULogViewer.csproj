@@ -10,6 +10,7 @@
 		<TrimMode>partial</TrimMode>
 		<StartupObject>CarinaStudio.ULogViewer.App</StartupObject>
 		<ApplicationIcon>ULogViewer.ico</ApplicationIcon>
+		<NoWin32Manifest>true</NoWin32Manifest>
 		<SatelliteResourceLanguages>en;ja;zh-Hans;zh-Hant</SatelliteResourceLanguages>
 		<Configurations>Debug;Release</Configurations>
 		<PublishReadyToRun>false</PublishReadyToRun>
